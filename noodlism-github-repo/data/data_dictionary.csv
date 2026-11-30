@@ -1,0 +1,27 @@
+﻿table_name,column_name,data_type,key_or_relation,description
+branches,branch_id,string,PK,Unique branch identifier
+branches,branch_name,string,,Branch name
+branches,area,string,,Area in Padang
+branches,latitude / longitude,float,,Approximate coordinates for fictional branch map visualization
+menu_cost,menu_id,string,PK,Unique menu identifier
+menu_cost,category,string,,Menu category
+menu_cost,selling_price,integer (IDR),,Selling price per portion
+menu_cost,food_cost,integer (IDR),,Estimated ingredient cost per portion
+orders,order_id,string,PK,Unique transaction identifier; exactly 900 records
+orders,branch_id,string,FK → branches.branch_id,Branch processing the order
+orders,table_id,string / null,FK → tables.table_id,Filled for dine-in; null for takeaway
+orders,order_date / order_time,date / time,,Transaction date and time
+orders,order_type,string,,Dine-in or Takeaway only
+orders,order_status,string,,Completed or Cancelled; exclude cancelled orders from revenue
+order_items,detail_id,string,PK,Unique order-line identifier
+order_items,order_id,string,FK → orders.order_id,Parent transaction
+order_items,menu_id,string,FK → menu_cost.menu_id,Purchased menu
+order_items,quantity,integer,,Quantity purchased
+order_items,unit_price / subtotal,integer (IDR),,Price at transaction and quantity × unit price
+inventory,inventory_id,string,PK,Unique inventory snapshot row
+inventory,branch_id,string,FK → branches.branch_id,Branch holding the ingredient
+inventory,stock_date,date,,Daily stock snapshot date
+tables,table_id,string,PK,Unique physical table identifier
+tables,branch_id,string,FK → branches.branch_id,Branch containing the table
+feedback,feedback_id,string,PK,Unique feedback identifier
+feedback,order_id,string,FK → orders.order_id,Order being reviewed

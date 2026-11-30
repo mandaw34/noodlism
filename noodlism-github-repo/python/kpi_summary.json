@@ -1,0 +1,15 @@
+{
+  "revenue": 66434000,
+  "completed_orders": 876,
+  "total_orders": 900,
+  "cancelled": 24,
+  "aov": 75838,
+  "gross_profit": 37701500,
+  "margin_pct": 56.8,
+  "avg_prep_min": 12.12,
+  "delayed_completed": 174,
+  "delayed_pct": 19.9,
+  "on_time_completed": 702,
+  "avg_rating": 3.95,
+  "feedback_n": 299
+}

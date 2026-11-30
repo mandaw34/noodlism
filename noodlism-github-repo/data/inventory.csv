@@ -1,0 +1,721 @@
+﻿inventory_id,branch_id,ingredient_name,ingredient_group,stock_quantity,unit,reorder_level,stock_date
+INV00001,B001,Noodles,Noodle packs,100.69,pack,35.0,2026-09-01
+INV00002,B001,Noodles,Noodle packs,95.26,pack,35.0,2026-09-02
+INV00003,B001,Noodles,Noodle packs,90.29,pack,35.0,2026-09-03
+INV00004,B001,Noodles,Noodle packs,83.13,pack,35.0,2026-09-04
+INV00005,B001,Noodles,Noodle packs,76.58,pack,35.0,2026-09-05
+INV00006,B001,Noodles,Noodle packs,69.32,pack,35.0,2026-09-06
+INV00007,B001,Noodles,Noodle packs,64.91,pack,35.0,2026-09-07
+INV00008,B001,Noodles,Noodle packs,56.0,pack,35.0,2026-09-08
+INV00009,B001,Noodles,Noodle packs,51.37,pack,35.0,2026-09-09
+INV00010,B001,Noodles,Noodle packs,45.28,pack,35.0,2026-09-10
+INV00011,B001,Noodles,Noodle packs,35.89,pack,35.0,2026-09-11
+INV00012,B001,Noodles,Noodle packs,89.12,pack,35.0,2026-09-12
+INV00013,B001,Noodles,Noodle packs,84.83,pack,35.0,2026-09-13
+INV00014,B001,Noodles,Noodle packs,77.52,pack,35.0,2026-09-14
+INV00015,B001,Noodles,Noodle packs,69.83,pack,35.0,2026-09-15
+INV00016,B001,Noodles,Noodle packs,61.0,pack,35.0,2026-09-16
+INV00017,B001,Noodles,Noodle packs,53.59,pack,35.0,2026-09-17
+INV00018,B001,Noodles,Noodle packs,44.42,pack,35.0,2026-09-18
+INV00019,B001,Noodles,Noodle packs,39.58,pack,35.0,2026-09-19
+INV00020,B001,Noodles,Noodle packs,30.7,pack,35.0,2026-09-20
+INV00021,B001,Noodles,Noodle packs,25.45,pack,35.0,2026-09-21
+INV00022,B001,Noodles,Noodle packs,16.11,pack,35.0,2026-09-22
+INV00023,B001,Noodles,Noodle packs,6.35,pack,35.0,2026-09-23
+INV00024,B001,Noodles,Noodle packs,1.88,pack,35.0,2026-09-24
+INV00025,B001,Noodles,Noodle packs,56.96,pack,35.0,2026-09-25
+INV00026,B001,Noodles,Noodle packs,48.4,pack,35.0,2026-09-26
+INV00027,B001,Noodles,Noodle packs,39.25,pack,35.0,2026-09-27
+INV00028,B001,Noodles,Noodle packs,29.85,pack,35.0,2026-09-28
+INV00029,B001,Noodles,Noodle packs,20.4,pack,35.0,2026-09-29
+INV00030,B001,Noodles,Noodle packs,11.96,pack,35.0,2026-09-30
+INV00031,B001,Chicken,Protein,16.74,kg,6.0,2026-09-01
+INV00032,B001,Chicken,Protein,15.95,kg,6.0,2026-09-02
+INV00033,B001,Chicken,Protein,14.86,kg,6.0,2026-09-03
+INV00034,B001,Chicken,Protein,13.56,kg,6.0,2026-09-04
+INV00035,B001,Chicken,Protein,12.75,kg,6.0,2026-09-05
+INV00036,B001,Chicken,Protein,11.87,kg,6.0,2026-09-06
+INV00037,B001,Chicken,Protein,10.51,kg,6.0,2026-09-07
+INV00038,B001,Chicken,Protein,9.74,kg,6.0,2026-09-08
+INV00039,B001,Chicken,Protein,8.62,kg,6.0,2026-09-09
+INV00040,B001,Chicken,Protein,7.21,kg,6.0,2026-09-10
+INV00041,B001,Chicken,Protein,6.11,kg,6.0,2026-09-11
+INV00042,B001,Chicken,Protein,5.15,kg,6.0,2026-09-12
+INV00043,B001,Chicken,Protein,4.39,kg,6.0,2026-09-13
+INV00044,B001,Chicken,Protein,3.03,kg,6.0,2026-09-14
+INV00045,B001,Chicken,Protein,1.47,kg,6.0,2026-09-15
+INV00046,B001,Chicken,Protein,9.35,kg,6.0,2026-09-16
+INV00047,B001,Chicken,Protein,8.47,kg,6.0,2026-09-17
+INV00048,B001,Chicken,Protein,7.2,kg,6.0,2026-09-18
+INV00049,B001,Chicken,Protein,17.49,kg,6.0,2026-09-19
+INV00050,B001,Chicken,Protein,16.58,kg,6.0,2026-09-20
+INV00051,B001,Chicken,Protein,15.76,kg,6.0,2026-09-21
+INV00052,B001,Chicken,Protein,15.09,kg,6.0,2026-09-22
+INV00053,B001,Chicken,Protein,13.51,kg,6.0,2026-09-23
+INV00054,B001,Chicken,Protein,20.56,kg,6.0,2026-09-24
+INV00055,B001,Chicken,Protein,19.37,kg,6.0,2026-09-25
+INV00056,B001,Chicken,Protein,18.13,kg,6.0,2026-09-26
+INV00057,B001,Chicken,Protein,26.35,kg,6.0,2026-09-27
+INV00058,B001,Chicken,Protein,24.73,kg,6.0,2026-09-28
+INV00059,B001,Chicken,Protein,23.3,kg,6.0,2026-09-29
+INV00060,B001,Chicken,Protein,22.39,kg,6.0,2026-09-30
+INV00061,B001,Beef,Protein,7.36,kg,3.0,2026-09-01
+INV00062,B001,Beef,Protein,6.81,kg,3.0,2026-09-02
+INV00063,B001,Beef,Protein,6.36,kg,3.0,2026-09-03
+INV00064,B001,Beef,Protein,5.66,kg,3.0,2026-09-04
+INV00065,B001,Beef,Protein,5.18,kg,3.0,2026-09-05
+INV00066,B001,Beef,Protein,4.54,kg,3.0,2026-09-06
+INV00067,B001,Beef,Protein,4.1,kg,3.0,2026-09-07
+INV00068,B001,Beef,Protein,3.75,kg,3.0,2026-09-08
+INV00069,B001,Beef,Protein,3.16,kg,3.0,2026-09-09
+INV00070,B001,Beef,Protein,4.56,kg,3.0,2026-09-10
+INV00071,B001,Beef,Protein,4.24,kg,3.0,2026-09-11
+INV00072,B001,Beef,Protein,3.64,kg,3.0,2026-09-12
+INV00073,B001,Beef,Protein,2.97,kg,3.0,2026-09-13
+INV00074,B001,Beef,Protein,7.4,kg,3.0,2026-09-14
+INV00075,B001,Beef,Protein,9.54,kg,3.0,2026-09-15
+INV00076,B001,Beef,Protein,9.16,kg,3.0,2026-09-16
+INV00077,B001,Beef,Protein,8.78,kg,3.0,2026-09-17
+INV00078,B001,Beef,Protein,8.15,kg,3.0,2026-09-18
+INV00079,B001,Beef,Protein,7.66,kg,3.0,2026-09-19
+INV00080,B001,Beef,Protein,7.34,kg,3.0,2026-09-20
+INV00081,B001,Beef,Protein,11.57,kg,3.0,2026-09-21
+INV00082,B001,Beef,Protein,10.96,kg,3.0,2026-09-22
+INV00083,B001,Beef,Protein,10.62,kg,3.0,2026-09-23
+INV00084,B001,Beef,Protein,10.26,kg,3.0,2026-09-24
+INV00085,B001,Beef,Protein,9.9,kg,3.0,2026-09-25
+INV00086,B001,Beef,Protein,9.19,kg,3.0,2026-09-26
+INV00087,B001,Beef,Protein,8.61,kg,3.0,2026-09-27
+INV00088,B001,Beef,Protein,8.1,kg,3.0,2026-09-28
+INV00089,B001,Beef,Protein,7.71,kg,3.0,2026-09-29
+INV00090,B001,Beef,Protein,7.11,kg,3.0,2026-09-30
+INV00091,B001,Eggs,Protein,169.84,pcs,55.0,2026-09-01
+INV00092,B001,Eggs,Protein,160.84,pcs,55.0,2026-09-02
+INV00093,B001,Eggs,Protein,147.59,pcs,55.0,2026-09-03
+INV00094,B001,Eggs,Protein,139.84,pcs,55.0,2026-09-04
+INV00095,B001,Eggs,Protein,133.13,pcs,55.0,2026-09-05
+INV00096,B001,Eggs,Protein,120.81,pcs,55.0,2026-09-06
+INV00097,B001,Eggs,Protein,113.3,pcs,55.0,2026-09-07
+INV00098,B001,Eggs,Protein,97.77,pcs,55.0,2026-09-08
+INV00099,B001,Eggs,Protein,87.7,pcs,55.0,2026-09-09
+INV00100,B001,Eggs,Protein,74.49,pcs,55.0,2026-09-10
+INV00101,B001,Eggs,Protein,59.02,pcs,55.0,2026-09-11
+INV00102,B001,Eggs,Protein,45.99,pcs,55.0,2026-09-12
+INV00103,B001,Eggs,Protein,30.83,pcs,55.0,2026-09-13
+INV00104,B001,Eggs,Protein,20.86,pcs,55.0,2026-09-14
+INV00105,B001,Eggs,Protein,13.68,pcs,55.0,2026-09-15
+INV00106,B001,Eggs,Protein,4.26,pcs,55.0,2026-09-16
+INV00107,B001,Eggs,Protein,0.0,pcs,55.0,2026-09-17
+INV00108,B001,Eggs,Protein,0.0,pcs,55.0,2026-09-18
+INV00109,B001,Eggs,Protein,56.65,pcs,55.0,2026-09-19
+INV00110,B001,Eggs,Protein,47.73,pcs,55.0,2026-09-20
+INV00111,B001,Eggs,Protein,41.06,pcs,55.0,2026-09-21
+INV00112,B001,Eggs,Protein,29.57,pcs,55.0,2026-09-22
+INV00113,B001,Eggs,Protein,22.05,pcs,55.0,2026-09-23
+INV00114,B001,Eggs,Protein,14.63,pcs,55.0,2026-09-24
+INV00115,B001,Eggs,Protein,0.0,pcs,55.0,2026-09-25
+INV00116,B001,Eggs,Protein,0.0,pcs,55.0,2026-09-26
+INV00117,B001,Eggs,Protein,0.0,pcs,55.0,2026-09-27
+INV00118,B001,Eggs,Protein,43.71,pcs,55.0,2026-09-28
+INV00119,B001,Eggs,Protein,135.26,pcs,55.0,2026-09-29
+INV00120,B001,Eggs,Protein,123.02,pcs,55.0,2026-09-30
+INV00121,B001,Cooking Oil,Pantry,13.42,liter,4.0,2026-09-01
+INV00122,B001,Cooking Oil,Pantry,21.29,liter,4.0,2026-09-02
+INV00123,B001,Cooking Oil,Pantry,20.43,liter,4.0,2026-09-03
+INV00124,B001,Cooking Oil,Pantry,19.24,liter,4.0,2026-09-04
+INV00125,B001,Cooking Oil,Pantry,18.01,liter,4.0,2026-09-05
+INV00126,B001,Cooking Oil,Pantry,24.55,liter,4.0,2026-09-06
+INV00127,B001,Cooking Oil,Pantry,29.44,liter,4.0,2026-09-07
+INV00128,B001,Cooking Oil,Pantry,28.82,liter,4.0,2026-09-08
+INV00129,B001,Cooking Oil,Pantry,28.14,liter,4.0,2026-09-09
+INV00130,B001,Cooking Oil,Pantry,27.24,liter,4.0,2026-09-10
+INV00131,B001,Cooking Oil,Pantry,26.05,liter,4.0,2026-09-11
+INV00132,B001,Cooking Oil,Pantry,25.06,liter,4.0,2026-09-12
+INV00133,B001,Cooking Oil,Pantry,24.52,liter,4.0,2026-09-13
+INV00134,B001,Cooking Oil,Pantry,23.72,liter,4.0,2026-09-14
+INV00135,B001,Cooking Oil,Pantry,28.57,liter,4.0,2026-09-15
+INV00136,B001,Cooking Oil,Pantry,27.94,liter,4.0,2026-09-16
+INV00137,B001,Cooking Oil,Pantry,34.3,liter,4.0,2026-09-17
+INV00138,B001,Cooking Oil,Pantry,33.06,liter,4.0,2026-09-18
+INV00139,B001,Cooking Oil,Pantry,32.03,liter,4.0,2026-09-19
+INV00140,B001,Cooking Oil,Pantry,36.56,liter,4.0,2026-09-20
+INV00141,B001,Cooking Oil,Pantry,35.69,liter,4.0,2026-09-21
+INV00142,B001,Cooking Oil,Pantry,34.43,liter,4.0,2026-09-22
+INV00143,B001,Cooking Oil,Pantry,33.88,liter,4.0,2026-09-23
+INV00144,B001,Cooking Oil,Pantry,33.0,liter,4.0,2026-09-24
+INV00145,B001,Cooking Oil,Pantry,32.01,liter,4.0,2026-09-25
+INV00146,B001,Cooking Oil,Pantry,30.99,liter,4.0,2026-09-26
+INV00147,B001,Cooking Oil,Pantry,30.31,liter,4.0,2026-09-27
+INV00148,B001,Cooking Oil,Pantry,29.1,liter,4.0,2026-09-28
+INV00149,B001,Cooking Oil,Pantry,27.87,liter,4.0,2026-09-29
+INV00150,B001,Cooking Oil,Pantry,26.85,liter,4.0,2026-09-30
+INV00151,B001,Chili,Produce,6.43,kg,2.0,2026-09-01
+INV00152,B001,Chili,Produce,5.96,kg,2.0,2026-09-02
+INV00153,B001,Chili,Produce,5.5,kg,2.0,2026-09-03
+INV00154,B001,Chili,Produce,5.14,kg,2.0,2026-09-04
+INV00155,B001,Chili,Produce,4.77,kg,2.0,2026-09-05
+INV00156,B001,Chili,Produce,4.46,kg,2.0,2026-09-06
+INV00157,B001,Chili,Produce,4.06,kg,2.0,2026-09-07
+INV00158,B001,Chili,Produce,3.72,kg,2.0,2026-09-08
+INV00159,B001,Chili,Produce,3.2,kg,2.0,2026-09-09
+INV00160,B001,Chili,Produce,5.97,kg,2.0,2026-09-10
+INV00161,B001,Chili,Produce,5.55,kg,2.0,2026-09-11
+INV00162,B001,Chili,Produce,5.2,kg,2.0,2026-09-12
+INV00163,B001,Chili,Produce,4.64,kg,2.0,2026-09-13
+INV00164,B001,Chili,Produce,4.37,kg,2.0,2026-09-14
+INV00165,B001,Chili,Produce,7.32,kg,2.0,2026-09-15
+INV00166,B001,Chili,Produce,6.8,kg,2.0,2026-09-16
+INV00167,B001,Chili,Produce,6.38,kg,2.0,2026-09-17
+INV00168,B001,Chili,Produce,5.82,kg,2.0,2026-09-18
+INV00169,B001,Chili,Produce,5.27,kg,2.0,2026-09-19
+INV00170,B001,Chili,Produce,4.77,kg,2.0,2026-09-20
+INV00171,B001,Chili,Produce,8.74,kg,2.0,2026-09-21
+INV00172,B001,Chili,Produce,8.47,kg,2.0,2026-09-22
+INV00173,B001,Chili,Produce,7.86,kg,2.0,2026-09-23
+INV00174,B001,Chili,Produce,9.97,kg,2.0,2026-09-24
+INV00175,B001,Chili,Produce,12.22,kg,2.0,2026-09-25
+INV00176,B001,Chili,Produce,11.85,kg,2.0,2026-09-26
+INV00177,B001,Chili,Produce,11.27,kg,2.0,2026-09-27
+INV00178,B001,Chili,Produce,10.66,kg,2.0,2026-09-28
+INV00179,B001,Chili,Produce,13.65,kg,2.0,2026-09-29
+INV00180,B001,Chili,Produce,17.49,kg,2.0,2026-09-30
+INV00181,B001,Vegetables,Produce,18.94,kg,6.0,2026-09-01
+INV00182,B001,Vegetables,Produce,17.51,kg,6.0,2026-09-02
+INV00183,B001,Vegetables,Produce,16.12,kg,6.0,2026-09-03
+INV00184,B001,Vegetables,Produce,14.45,kg,6.0,2026-09-04
+INV00185,B001,Vegetables,Produce,13.03,kg,6.0,2026-09-05
+INV00186,B001,Vegetables,Produce,11.32,kg,6.0,2026-09-06
+INV00187,B001,Vegetables,Produce,9.88,kg,6.0,2026-09-07
+INV00188,B001,Vegetables,Produce,8.87,kg,6.0,2026-09-08
+INV00189,B001,Vegetables,Produce,19.07,kg,6.0,2026-09-09
+INV00190,B001,Vegetables,Produce,17.69,kg,6.0,2026-09-10
+INV00191,B001,Vegetables,Produce,16.83,kg,6.0,2026-09-11
+INV00192,B001,Vegetables,Produce,25.44,kg,6.0,2026-09-12
+INV00193,B001,Vegetables,Produce,23.89,kg,6.0,2026-09-13
+INV00194,B001,Vegetables,Produce,22.96,kg,6.0,2026-09-14
+INV00195,B001,Vegetables,Produce,21.75,kg,6.0,2026-09-15
+INV00196,B001,Vegetables,Produce,31.33,kg,6.0,2026-09-16
+INV00197,B001,Vegetables,Produce,29.89,kg,6.0,2026-09-17
+INV00198,B001,Vegetables,Produce,28.38,kg,6.0,2026-09-18
+INV00199,B001,Vegetables,Produce,27.64,kg,6.0,2026-09-19
+INV00200,B001,Vegetables,Produce,25.97,kg,6.0,2026-09-20
+INV00201,B001,Vegetables,Produce,25.01,kg,6.0,2026-09-21
+INV00202,B001,Vegetables,Produce,23.26,kg,6.0,2026-09-22
+INV00203,B001,Vegetables,Produce,22.53,kg,6.0,2026-09-23
+INV00204,B001,Vegetables,Produce,20.92,kg,6.0,2026-09-24
+INV00205,B001,Vegetables,Produce,19.72,kg,6.0,2026-09-25
+INV00206,B001,Vegetables,Produce,18.79,kg,6.0,2026-09-26
+INV00207,B001,Vegetables,Produce,26.0,kg,6.0,2026-09-27
+INV00208,B001,Vegetables,Produce,24.31,kg,6.0,2026-09-28
+INV00209,B001,Vegetables,Produce,23.55,kg,6.0,2026-09-29
+INV00210,B001,Vegetables,Produce,22.22,kg,6.0,2026-09-30
+INV00211,B001,Miso Paste,Seasoning,4.72,kg,1.5,2026-09-01
+INV00212,B001,Miso Paste,Seasoning,6.22,kg,1.5,2026-09-02
+INV00213,B001,Miso Paste,Seasoning,5.88,kg,1.5,2026-09-03
+INV00214,B001,Miso Paste,Seasoning,5.52,kg,1.5,2026-09-04
+INV00215,B001,Miso Paste,Seasoning,5.18,kg,1.5,2026-09-05
+INV00216,B001,Miso Paste,Seasoning,4.73,kg,1.5,2026-09-06
+INV00217,B001,Miso Paste,Seasoning,4.53,kg,1.5,2026-09-07
+INV00218,B001,Miso Paste,Seasoning,4.12,kg,1.5,2026-09-08
+INV00219,B001,Miso Paste,Seasoning,3.92,kg,1.5,2026-09-09
+INV00220,B001,Miso Paste,Seasoning,3.52,kg,1.5,2026-09-10
+INV00221,B001,Miso Paste,Seasoning,3.29,kg,1.5,2026-09-11
+INV00222,B001,Miso Paste,Seasoning,2.94,kg,1.5,2026-09-12
+INV00223,B001,Miso Paste,Seasoning,2.76,kg,1.5,2026-09-13
+INV00224,B001,Miso Paste,Seasoning,2.36,kg,1.5,2026-09-14
+INV00225,B001,Miso Paste,Seasoning,2.03,kg,1.5,2026-09-15
+INV00226,B001,Miso Paste,Seasoning,1.7,kg,1.5,2026-09-16
+INV00227,B001,Miso Paste,Seasoning,1.34,kg,1.5,2026-09-17
+INV00228,B001,Miso Paste,Seasoning,3.26,kg,1.5,2026-09-18
+INV00229,B001,Miso Paste,Seasoning,2.89,kg,1.5,2026-09-19
+INV00230,B001,Miso Paste,Seasoning,2.5,kg,1.5,2026-09-20
+INV00231,B001,Miso Paste,Seasoning,5.02,kg,1.5,2026-09-21
+INV00232,B001,Miso Paste,Seasoning,6.49,kg,1.5,2026-09-22
+INV00233,B001,Miso Paste,Seasoning,6.29,kg,1.5,2026-09-23
+INV00234,B001,Miso Paste,Seasoning,6.08,kg,1.5,2026-09-24
+INV00235,B001,Miso Paste,Seasoning,5.77,kg,1.5,2026-09-25
+INV00236,B001,Miso Paste,Seasoning,5.48,kg,1.5,2026-09-26
+INV00237,B001,Miso Paste,Seasoning,5.22,kg,1.5,2026-09-27
+INV00238,B001,Miso Paste,Seasoning,7.71,kg,1.5,2026-09-28
+INV00239,B001,Miso Paste,Seasoning,7.43,kg,1.5,2026-09-29
+INV00240,B001,Miso Paste,Seasoning,10.03,kg,1.5,2026-09-30
+INV00241,B001,Soy Sauce,Seasoning,7.39,liter,2.0,2026-09-01
+INV00242,B001,Soy Sauce,Seasoning,6.69,liter,2.0,2026-09-02
+INV00243,B001,Soy Sauce,Seasoning,10.13,liter,2.0,2026-09-03
+INV00244,B001,Soy Sauce,Seasoning,13.54,liter,2.0,2026-09-04
+INV00245,B001,Soy Sauce,Seasoning,12.82,liter,2.0,2026-09-05
+INV00246,B001,Soy Sauce,Seasoning,12.2,liter,2.0,2026-09-06
+INV00247,B001,Soy Sauce,Seasoning,11.64,liter,2.0,2026-09-07
+INV00248,B001,Soy Sauce,Seasoning,11.15,liter,2.0,2026-09-08
+INV00249,B001,Soy Sauce,Seasoning,13.48,liter,2.0,2026-09-09
+INV00250,B001,Soy Sauce,Seasoning,13.13,liter,2.0,2026-09-10
+INV00251,B001,Soy Sauce,Seasoning,12.77,liter,2.0,2026-09-11
+INV00252,B001,Soy Sauce,Seasoning,16.53,liter,2.0,2026-09-12
+INV00253,B001,Soy Sauce,Seasoning,16.11,liter,2.0,2026-09-13
+INV00254,B001,Soy Sauce,Seasoning,15.76,liter,2.0,2026-09-14
+INV00255,B001,Soy Sauce,Seasoning,19.81,liter,2.0,2026-09-15
+INV00256,B001,Soy Sauce,Seasoning,21.3,liter,2.0,2026-09-16
+INV00257,B001,Soy Sauce,Seasoning,20.77,liter,2.0,2026-09-17
+INV00258,B001,Soy Sauce,Seasoning,22.68,liter,2.0,2026-09-18
+INV00259,B001,Soy Sauce,Seasoning,22.19,liter,2.0,2026-09-19
+INV00260,B001,Soy Sauce,Seasoning,25.2,liter,2.0,2026-09-20
+INV00261,B001,Soy Sauce,Seasoning,24.74,liter,2.0,2026-09-21
+INV00262,B001,Soy Sauce,Seasoning,24.08,liter,2.0,2026-09-22
+INV00263,B001,Soy Sauce,Seasoning,23.38,liter,2.0,2026-09-23
+INV00264,B001,Soy Sauce,Seasoning,22.98,liter,2.0,2026-09-24
+INV00265,B001,Soy Sauce,Seasoning,22.6,liter,2.0,2026-09-25
+INV00266,B001,Soy Sauce,Seasoning,22.21,liter,2.0,2026-09-26
+INV00267,B001,Soy Sauce,Seasoning,21.79,liter,2.0,2026-09-27
+INV00268,B001,Soy Sauce,Seasoning,21.23,liter,2.0,2026-09-28
+INV00269,B001,Soy Sauce,Seasoning,20.71,liter,2.0,2026-09-29
+INV00270,B001,Soy Sauce,Seasoning,20.37,liter,2.0,2026-09-30
+INV00271,B001,Milk,Dairy,11.01,liter,4.0,2026-09-01
+INV00272,B001,Milk,Dairy,9.96,liter,4.0,2026-09-02
+INV00273,B001,Milk,Dairy,14.42,liter,4.0,2026-09-03
+INV00274,B001,Milk,Dairy,13.79,liter,4.0,2026-09-04
+INV00275,B001,Milk,Dairy,12.95,liter,4.0,2026-09-05
+INV00276,B001,Milk,Dairy,18.38,liter,4.0,2026-09-06
+INV00277,B001,Milk,Dairy,17.83,liter,4.0,2026-09-07
+INV00278,B001,Milk,Dairy,17.0,liter,4.0,2026-09-08
+INV00279,B001,Milk,Dairy,16.05,liter,4.0,2026-09-09
+INV00280,B001,Milk,Dairy,15.22,liter,4.0,2026-09-10
+INV00281,B001,Milk,Dairy,14.54,liter,4.0,2026-09-11
+INV00282,B001,Milk,Dairy,14.0,liter,4.0,2026-09-12
+INV00283,B001,Milk,Dairy,13.53,liter,4.0,2026-09-13
+INV00284,B001,Milk,Dairy,12.99,liter,4.0,2026-09-14
+INV00285,B001,Milk,Dairy,19.62,liter,4.0,2026-09-15
+INV00286,B001,Milk,Dairy,18.83,liter,4.0,2026-09-16
+INV00287,B001,Milk,Dairy,18.3,liter,4.0,2026-09-17
+INV00288,B001,Milk,Dairy,17.26,liter,4.0,2026-09-18
+INV00289,B001,Milk,Dairy,21.8,liter,4.0,2026-09-19
+INV00290,B001,Milk,Dairy,28.81,liter,4.0,2026-09-20
+INV00291,B001,Milk,Dairy,27.94,liter,4.0,2026-09-21
+INV00292,B001,Milk,Dairy,26.92,liter,4.0,2026-09-22
+INV00293,B001,Milk,Dairy,26.23,liter,4.0,2026-09-23
+INV00294,B001,Milk,Dairy,25.37,liter,4.0,2026-09-24
+INV00295,B001,Milk,Dairy,32.03,liter,4.0,2026-09-25
+INV00296,B001,Milk,Dairy,31.43,liter,4.0,2026-09-26
+INV00297,B001,Milk,Dairy,30.45,liter,4.0,2026-09-27
+INV00298,B001,Milk,Dairy,29.56,liter,4.0,2026-09-28
+INV00299,B001,Milk,Dairy,28.75,liter,4.0,2026-09-29
+INV00300,B001,Milk,Dairy,28.24,liter,4.0,2026-09-30
+INV00301,B001,Cheese,Dairy,4.78,kg,1.5,2026-09-01
+INV00302,B001,Cheese,Dairy,4.35,kg,1.5,2026-09-02
+INV00303,B001,Cheese,Dairy,6.5,kg,1.5,2026-09-03
+INV00304,B001,Cheese,Dairy,6.21,kg,1.5,2026-09-04
+INV00305,B001,Cheese,Dairy,5.97,kg,1.5,2026-09-05
+INV00306,B001,Cheese,Dairy,8.74,kg,1.5,2026-09-06
+INV00307,B001,Cheese,Dairy,8.56,kg,1.5,2026-09-07
+INV00308,B001,Cheese,Dairy,8.22,kg,1.5,2026-09-08
+INV00309,B001,Cheese,Dairy,7.98,kg,1.5,2026-09-09
+INV00310,B001,Cheese,Dairy,9.55,kg,1.5,2026-09-10
+INV00311,B001,Cheese,Dairy,9.32,kg,1.5,2026-09-11
+INV00312,B001,Cheese,Dairy,11.96,kg,1.5,2026-09-12
+INV00313,B001,Cheese,Dairy,11.72,kg,1.5,2026-09-13
+INV00314,B001,Cheese,Dairy,11.35,kg,1.5,2026-09-14
+INV00315,B001,Cheese,Dairy,10.92,kg,1.5,2026-09-15
+INV00316,B001,Cheese,Dairy,10.66,kg,1.5,2026-09-16
+INV00317,B001,Cheese,Dairy,10.42,kg,1.5,2026-09-17
+INV00318,B001,Cheese,Dairy,9.98,kg,1.5,2026-09-18
+INV00319,B001,Cheese,Dairy,9.73,kg,1.5,2026-09-19
+INV00320,B001,Cheese,Dairy,9.42,kg,1.5,2026-09-20
+INV00321,B001,Cheese,Dairy,9.05,kg,1.5,2026-09-21
+INV00322,B001,Cheese,Dairy,8.84,kg,1.5,2026-09-22
+INV00323,B001,Cheese,Dairy,8.57,kg,1.5,2026-09-23
+INV00324,B001,Cheese,Dairy,8.2,kg,1.5,2026-09-24
+INV00325,B001,Cheese,Dairy,7.91,kg,1.5,2026-09-25
+INV00326,B001,Cheese,Dairy,7.62,kg,1.5,2026-09-26
+INV00327,B001,Cheese,Dairy,7.36,kg,1.5,2026-09-27
+INV00328,B001,Cheese,Dairy,9.07,kg,1.5,2026-09-28
+INV00329,B001,Cheese,Dairy,10.09,kg,1.5,2026-09-29
+INV00330,B001,Cheese,Dairy,9.85,kg,1.5,2026-09-30
+INV00331,B001,Tea,Beverage,9.38,pack,3.0,2026-09-01
+INV00332,B001,Tea,Beverage,8.6,pack,3.0,2026-09-02
+INV00333,B001,Tea,Beverage,7.99,pack,3.0,2026-09-03
+INV00334,B001,Tea,Beverage,7.12,pack,3.0,2026-09-04
+INV00335,B001,Tea,Beverage,6.7,pack,3.0,2026-09-05
+INV00336,B001,Tea,Beverage,6.07,pack,3.0,2026-09-06
+INV00337,B001,Tea,Beverage,5.67,pack,3.0,2026-09-07
+INV00338,B001,Tea,Beverage,5.24,pack,3.0,2026-09-08
+INV00339,B001,Tea,Beverage,7.15,pack,3.0,2026-09-09
+INV00340,B001,Tea,Beverage,6.51,pack,3.0,2026-09-10
+INV00341,B001,Tea,Beverage,6.07,pack,3.0,2026-09-11
+INV00342,B001,Tea,Beverage,5.53,pack,3.0,2026-09-12
+INV00343,B001,Tea,Beverage,5.07,pack,3.0,2026-09-13
+INV00344,B001,Tea,Beverage,4.35,pack,3.0,2026-09-14
+INV00345,B001,Tea,Beverage,3.73,pack,3.0,2026-09-15
+INV00346,B001,Tea,Beverage,2.87,pack,3.0,2026-09-16
+INV00347,B001,Tea,Beverage,2.49,pack,3.0,2026-09-17
+INV00348,B001,Tea,Beverage,4.6,pack,3.0,2026-09-18
+INV00349,B001,Tea,Beverage,4.04,pack,3.0,2026-09-19
+INV00350,B001,Tea,Beverage,3.2,pack,3.0,2026-09-20
+INV00351,B001,Tea,Beverage,2.31,pack,3.0,2026-09-21
+INV00352,B001,Tea,Beverage,1.82,pack,3.0,2026-09-22
+INV00353,B001,Tea,Beverage,0.99,pack,3.0,2026-09-23
+INV00354,B001,Tea,Beverage,4.18,pack,3.0,2026-09-24
+INV00355,B001,Tea,Beverage,3.59,pack,3.0,2026-09-25
+INV00356,B001,Tea,Beverage,9.19,pack,3.0,2026-09-26
+INV00357,B001,Tea,Beverage,13.95,pack,3.0,2026-09-27
+INV00358,B001,Tea,Beverage,13.24,pack,3.0,2026-09-28
+INV00359,B001,Tea,Beverage,12.76,pack,3.0,2026-09-29
+INV00360,B001,Tea,Beverage,12.21,pack,3.0,2026-09-30
+INV00361,B002,Noodles,Noodle packs,90.23,pack,35.0,2026-09-01
+INV00362,B002,Noodles,Noodle packs,80.72,pack,35.0,2026-09-02
+INV00363,B002,Noodles,Noodle packs,74.32,pack,35.0,2026-09-03
+INV00364,B002,Noodles,Noodle packs,98.16,pack,35.0,2026-09-04
+INV00365,B002,Noodles,Noodle packs,88.51,pack,35.0,2026-09-05
+INV00366,B002,Noodles,Noodle packs,81.1,pack,35.0,2026-09-06
+INV00367,B002,Noodles,Noodle packs,71.89,pack,35.0,2026-09-07
+INV00368,B002,Noodles,Noodle packs,62.78,pack,35.0,2026-09-08
+INV00369,B002,Noodles,Noodle packs,58.85,pack,35.0,2026-09-09
+INV00370,B002,Noodles,Noodle packs,107.83,pack,35.0,2026-09-10
+INV00371,B002,Noodles,Noodle packs,98.28,pack,35.0,2026-09-11
+INV00372,B002,Noodles,Noodle packs,89.06,pack,35.0,2026-09-12
+INV00373,B002,Noodles,Noodle packs,81.13,pack,35.0,2026-09-13
+INV00374,B002,Noodles,Noodle packs,101.07,pack,35.0,2026-09-14
+INV00375,B002,Noodles,Noodle packs,93.28,pack,35.0,2026-09-15
+INV00376,B002,Noodles,Noodle packs,84.34,pack,35.0,2026-09-16
+INV00377,B002,Noodles,Noodle packs,112.95,pack,35.0,2026-09-17
+INV00378,B002,Noodles,Noodle packs,104.98,pack,35.0,2026-09-18
+INV00379,B002,Noodles,Noodle packs,99.21,pack,35.0,2026-09-19
+INV00380,B002,Noodles,Noodle packs,89.63,pack,35.0,2026-09-20
+INV00381,B002,Noodles,Noodle packs,84.7,pack,35.0,2026-09-21
+INV00382,B002,Noodles,Noodle packs,76.88,pack,35.0,2026-09-22
+INV00383,B002,Noodles,Noodle packs,68.11,pack,35.0,2026-09-23
+INV00384,B002,Noodles,Noodle packs,60.98,pack,35.0,2026-09-24
+INV00385,B002,Noodles,Noodle packs,53.21,pack,35.0,2026-09-25
+INV00386,B002,Noodles,Noodle packs,45.47,pack,35.0,2026-09-26
+INV00387,B002,Noodles,Noodle packs,36.49,pack,35.0,2026-09-27
+INV00388,B002,Noodles,Noodle packs,32.08,pack,35.0,2026-09-28
+INV00389,B002,Noodles,Noodle packs,23.49,pack,35.0,2026-09-29
+INV00390,B002,Noodles,Noodle packs,16.71,pack,35.0,2026-09-30
+INV00391,B002,Chicken,Protein,15.07,kg,6.0,2026-09-01
+INV00392,B002,Chicken,Protein,14.39,kg,6.0,2026-09-02
+INV00393,B002,Chicken,Protein,13.15,kg,6.0,2026-09-03
+INV00394,B002,Chicken,Protein,11.87,kg,6.0,2026-09-04
+INV00395,B002,Chicken,Protein,11.04,kg,6.0,2026-09-05
+INV00396,B002,Chicken,Protein,10.15,kg,6.0,2026-09-06
+INV00397,B002,Chicken,Protein,9.42,kg,6.0,2026-09-07
+INV00398,B002,Chicken,Protein,8.77,kg,6.0,2026-09-08
+INV00399,B002,Chicken,Protein,7.63,kg,6.0,2026-09-09
+INV00400,B002,Chicken,Protein,6.88,kg,6.0,2026-09-10
+INV00401,B002,Chicken,Protein,6.17,kg,6.0,2026-09-11
+INV00402,B002,Chicken,Protein,4.78,kg,6.0,2026-09-12
+INV00403,B002,Chicken,Protein,3.97,kg,6.0,2026-09-13
+INV00404,B002,Chicken,Protein,2.88,kg,6.0,2026-09-14
+INV00405,B002,Chicken,Protein,1.89,kg,6.0,2026-09-15
+INV00406,B002,Chicken,Protein,0.86,kg,6.0,2026-09-16
+INV00407,B002,Chicken,Protein,5.36,kg,6.0,2026-09-17
+INV00408,B002,Chicken,Protein,12.79,kg,6.0,2026-09-18
+INV00409,B002,Chicken,Protein,18.12,kg,6.0,2026-09-19
+INV00410,B002,Chicken,Protein,16.61,kg,6.0,2026-09-20
+INV00411,B002,Chicken,Protein,15.02,kg,6.0,2026-09-21
+INV00412,B002,Chicken,Protein,23.53,kg,6.0,2026-09-22
+INV00413,B002,Chicken,Protein,22.52,kg,6.0,2026-09-23
+INV00414,B002,Chicken,Protein,21.51,kg,6.0,2026-09-24
+INV00415,B002,Chicken,Protein,20.16,kg,6.0,2026-09-25
+INV00416,B002,Chicken,Protein,23.32,kg,6.0,2026-09-26
+INV00417,B002,Chicken,Protein,22.37,kg,6.0,2026-09-27
+INV00418,B002,Chicken,Protein,21.55,kg,6.0,2026-09-28
+INV00419,B002,Chicken,Protein,20.24,kg,6.0,2026-09-29
+INV00420,B002,Chicken,Protein,19.37,kg,6.0,2026-09-30
+INV00421,B002,Beef,Protein,10.85,kg,3.0,2026-09-01
+INV00422,B002,Beef,Protein,10.43,kg,3.0,2026-09-02
+INV00423,B002,Beef,Protein,9.84,kg,3.0,2026-09-03
+INV00424,B002,Beef,Protein,9.41,kg,3.0,2026-09-04
+INV00425,B002,Beef,Protein,13.77,kg,3.0,2026-09-05
+INV00426,B002,Beef,Protein,13.08,kg,3.0,2026-09-06
+INV00427,B002,Beef,Protein,12.69,kg,3.0,2026-09-07
+INV00428,B002,Beef,Protein,12.31,kg,3.0,2026-09-08
+INV00429,B002,Beef,Protein,11.96,kg,3.0,2026-09-09
+INV00430,B002,Beef,Protein,11.44,kg,3.0,2026-09-10
+INV00431,B002,Beef,Protein,13.56,kg,3.0,2026-09-11
+INV00432,B002,Beef,Protein,17.72,kg,3.0,2026-09-12
+INV00433,B002,Beef,Protein,17.23,kg,3.0,2026-09-13
+INV00434,B002,Beef,Protein,16.79,kg,3.0,2026-09-14
+INV00435,B002,Beef,Protein,16.23,kg,3.0,2026-09-15
+INV00436,B002,Beef,Protein,18.69,kg,3.0,2026-09-16
+INV00437,B002,Beef,Protein,18.28,kg,3.0,2026-09-17
+INV00438,B002,Beef,Protein,17.79,kg,3.0,2026-09-18
+INV00439,B002,Beef,Protein,22.29,kg,3.0,2026-09-19
+INV00440,B002,Beef,Protein,21.65,kg,3.0,2026-09-20
+INV00441,B002,Beef,Protein,21.27,kg,3.0,2026-09-21
+INV00442,B002,Beef,Protein,20.65,kg,3.0,2026-09-22
+INV00443,B002,Beef,Protein,20.37,kg,3.0,2026-09-23
+INV00444,B002,Beef,Protein,19.73,kg,3.0,2026-09-24
+INV00445,B002,Beef,Protein,19.11,kg,3.0,2026-09-25
+INV00446,B002,Beef,Protein,18.83,kg,3.0,2026-09-26
+INV00447,B002,Beef,Protein,18.16,kg,3.0,2026-09-27
+INV00448,B002,Beef,Protein,17.61,kg,3.0,2026-09-28
+INV00449,B002,Beef,Protein,17.21,kg,3.0,2026-09-29
+INV00450,B002,Beef,Protein,16.67,kg,3.0,2026-09-30
+INV00451,B002,Eggs,Protein,154.49,pcs,55.0,2026-09-01
+INV00452,B002,Eggs,Protein,145.42,pcs,55.0,2026-09-02
+INV00453,B002,Eggs,Protein,138.82,pcs,55.0,2026-09-03
+INV00454,B002,Eggs,Protein,127.7,pcs,55.0,2026-09-04
+INV00455,B002,Eggs,Protein,117.35,pcs,55.0,2026-09-05
+INV00456,B002,Eggs,Protein,104.25,pcs,55.0,2026-09-06
+INV00457,B002,Eggs,Protein,88.99,pcs,55.0,2026-09-07
+INV00458,B002,Eggs,Protein,79.19,pcs,55.0,2026-09-08
+INV00459,B002,Eggs,Protein,67.37,pcs,55.0,2026-09-09
+INV00460,B002,Eggs,Protein,56.37,pcs,55.0,2026-09-10
+INV00461,B002,Eggs,Protein,126.82,pcs,55.0,2026-09-11
+INV00462,B002,Eggs,Protein,116.26,pcs,55.0,2026-09-12
+INV00463,B002,Eggs,Protein,106.41,pcs,55.0,2026-09-13
+INV00464,B002,Eggs,Protein,98.05,pcs,55.0,2026-09-14
+INV00465,B002,Eggs,Protein,89.21,pcs,55.0,2026-09-15
+INV00466,B002,Eggs,Protein,76.85,pcs,55.0,2026-09-16
+INV00467,B002,Eggs,Protein,61.94,pcs,55.0,2026-09-17
+INV00468,B002,Eggs,Protein,103.41,pcs,55.0,2026-09-18
+INV00469,B002,Eggs,Protein,96.78,pcs,55.0,2026-09-19
+INV00470,B002,Eggs,Protein,87.71,pcs,55.0,2026-09-20
+INV00471,B002,Eggs,Protein,80.38,pcs,55.0,2026-09-21
+INV00472,B002,Eggs,Protein,72.85,pcs,55.0,2026-09-22
+INV00473,B002,Eggs,Protein,62.42,pcs,55.0,2026-09-23
+INV00474,B002,Eggs,Protein,52.65,pcs,55.0,2026-09-24
+INV00475,B002,Eggs,Protein,150.21,pcs,55.0,2026-09-25
+INV00476,B002,Eggs,Protein,141.45,pcs,55.0,2026-09-26
+INV00477,B002,Eggs,Protein,129.6,pcs,55.0,2026-09-27
+INV00478,B002,Eggs,Protein,116.06,pcs,55.0,2026-09-28
+INV00479,B002,Eggs,Protein,104.39,pcs,55.0,2026-09-29
+INV00480,B002,Eggs,Protein,96.54,pcs,55.0,2026-09-30
+INV00481,B002,Cooking Oil,Pantry,11.87,liter,4.0,2026-09-01
+INV00482,B002,Cooking Oil,Pantry,10.85,liter,4.0,2026-09-02
+INV00483,B002,Cooking Oil,Pantry,10.27,liter,4.0,2026-09-03
+INV00484,B002,Cooking Oil,Pantry,9.76,liter,4.0,2026-09-04
+INV00485,B002,Cooking Oil,Pantry,9.1,liter,4.0,2026-09-05
+INV00486,B002,Cooking Oil,Pantry,13.7,liter,4.0,2026-09-06
+INV00487,B002,Cooking Oil,Pantry,12.75,liter,4.0,2026-09-07
+INV00488,B002,Cooking Oil,Pantry,12.03,liter,4.0,2026-09-08
+INV00489,B002,Cooking Oil,Pantry,11.19,liter,4.0,2026-09-09
+INV00490,B002,Cooking Oil,Pantry,10.15,liter,4.0,2026-09-10
+INV00491,B002,Cooking Oil,Pantry,9.16,liter,4.0,2026-09-11
+INV00492,B002,Cooking Oil,Pantry,8.32,liter,4.0,2026-09-12
+INV00493,B002,Cooking Oil,Pantry,7.46,liter,4.0,2026-09-13
+INV00494,B002,Cooking Oil,Pantry,6.46,liter,4.0,2026-09-14
+INV00495,B002,Cooking Oil,Pantry,5.67,liter,4.0,2026-09-15
+INV00496,B002,Cooking Oil,Pantry,10.46,liter,4.0,2026-09-16
+INV00497,B002,Cooking Oil,Pantry,9.71,liter,4.0,2026-09-17
+INV00498,B002,Cooking Oil,Pantry,8.57,liter,4.0,2026-09-18
+INV00499,B002,Cooking Oil,Pantry,11.5,liter,4.0,2026-09-19
+INV00500,B002,Cooking Oil,Pantry,10.99,liter,4.0,2026-09-20
+INV00501,B002,Cooking Oil,Pantry,10.1,liter,4.0,2026-09-21
+INV00502,B002,Cooking Oil,Pantry,9.21,liter,4.0,2026-09-22
+INV00503,B002,Cooking Oil,Pantry,8.3,liter,4.0,2026-09-23
+INV00504,B002,Cooking Oil,Pantry,14.81,liter,4.0,2026-09-24
+INV00505,B002,Cooking Oil,Pantry,17.76,liter,4.0,2026-09-25
+INV00506,B002,Cooking Oil,Pantry,16.71,liter,4.0,2026-09-26
+INV00507,B002,Cooking Oil,Pantry,16.08,liter,4.0,2026-09-27
+INV00508,B002,Cooking Oil,Pantry,15.23,liter,4.0,2026-09-28
+INV00509,B002,Cooking Oil,Pantry,13.99,liter,4.0,2026-09-29
+INV00510,B002,Cooking Oil,Pantry,13.4,liter,4.0,2026-09-30
+INV00511,B002,Chili,Produce,5.7,kg,2.0,2026-09-01
+INV00512,B002,Chili,Produce,5.38,kg,2.0,2026-09-02
+INV00513,B002,Chili,Produce,4.95,kg,2.0,2026-09-03
+INV00514,B002,Chili,Produce,4.48,kg,2.0,2026-09-04
+INV00515,B002,Chili,Produce,4.0,kg,2.0,2026-09-05
+INV00516,B002,Chili,Produce,7.2,kg,2.0,2026-09-06
+INV00517,B002,Chili,Produce,6.86,kg,2.0,2026-09-07
+INV00518,B002,Chili,Produce,6.51,kg,2.0,2026-09-08
+INV00519,B002,Chili,Produce,8.8,kg,2.0,2026-09-09
+INV00520,B002,Chili,Produce,8.3,kg,2.0,2026-09-10
+INV00521,B002,Chili,Produce,12.29,kg,2.0,2026-09-11
+INV00522,B002,Chili,Produce,11.76,kg,2.0,2026-09-12
+INV00523,B002,Chili,Produce,11.49,kg,2.0,2026-09-13
+INV00524,B002,Chili,Produce,11.13,kg,2.0,2026-09-14
+INV00525,B002,Chili,Produce,13.93,kg,2.0,2026-09-15
+INV00526,B002,Chili,Produce,13.55,kg,2.0,2026-09-16
+INV00527,B002,Chili,Produce,12.95,kg,2.0,2026-09-17
+INV00528,B002,Chili,Produce,12.53,kg,2.0,2026-09-18
+INV00529,B002,Chili,Produce,11.96,kg,2.0,2026-09-19
+INV00530,B002,Chili,Produce,11.43,kg,2.0,2026-09-20
+INV00531,B002,Chili,Produce,13.19,kg,2.0,2026-09-21
+INV00532,B002,Chili,Produce,15.37,kg,2.0,2026-09-22
+INV00533,B002,Chili,Produce,14.79,kg,2.0,2026-09-23
+INV00534,B002,Chili,Produce,14.28,kg,2.0,2026-09-24
+INV00535,B002,Chili,Produce,13.72,kg,2.0,2026-09-25
+INV00536,B002,Chili,Produce,13.29,kg,2.0,2026-09-26
+INV00537,B002,Chili,Produce,12.76,kg,2.0,2026-09-27
+INV00538,B002,Chili,Produce,12.39,kg,2.0,2026-09-28
+INV00539,B002,Chili,Produce,11.96,kg,2.0,2026-09-29
+INV00540,B002,Chili,Produce,11.36,kg,2.0,2026-09-30
+INV00541,B002,Vegetables,Produce,16.81,kg,6.0,2026-09-01
+INV00542,B002,Vegetables,Produce,15.19,kg,6.0,2026-09-02
+INV00543,B002,Vegetables,Produce,13.94,kg,6.0,2026-09-03
+INV00544,B002,Vegetables,Produce,12.96,kg,6.0,2026-09-04
+INV00545,B002,Vegetables,Produce,11.97,kg,6.0,2026-09-05
+INV00546,B002,Vegetables,Produce,17.25,kg,6.0,2026-09-06
+INV00547,B002,Vegetables,Produce,16.0,kg,6.0,2026-09-07
+INV00548,B002,Vegetables,Produce,26.42,kg,6.0,2026-09-08
+INV00549,B002,Vegetables,Produce,24.78,kg,6.0,2026-09-09
+INV00550,B002,Vegetables,Produce,23.82,kg,6.0,2026-09-10
+INV00551,B002,Vegetables,Produce,22.68,kg,6.0,2026-09-11
+INV00552,B002,Vegetables,Produce,21.83,kg,6.0,2026-09-12
+INV00553,B002,Vegetables,Produce,20.96,kg,6.0,2026-09-13
+INV00554,B002,Vegetables,Produce,28.03,kg,6.0,2026-09-14
+INV00555,B002,Vegetables,Produce,27.04,kg,6.0,2026-09-15
+INV00556,B002,Vegetables,Produce,26.01,kg,6.0,2026-09-16
+INV00557,B002,Vegetables,Produce,24.59,kg,6.0,2026-09-17
+INV00558,B002,Vegetables,Produce,23.83,kg,6.0,2026-09-18
+INV00559,B002,Vegetables,Produce,29.9,kg,6.0,2026-09-19
+INV00560,B002,Vegetables,Produce,28.93,kg,6.0,2026-09-20
+INV00561,B002,Vegetables,Produce,28.1,kg,6.0,2026-09-21
+INV00562,B002,Vegetables,Produce,27.2,kg,6.0,2026-09-22
+INV00563,B002,Vegetables,Produce,26.05,kg,6.0,2026-09-23
+INV00564,B002,Vegetables,Produce,24.48,kg,6.0,2026-09-24
+INV00565,B002,Vegetables,Produce,23.61,kg,6.0,2026-09-25
+INV00566,B002,Vegetables,Produce,21.97,kg,6.0,2026-09-26
+INV00567,B002,Vegetables,Produce,20.87,kg,6.0,2026-09-27
+INV00568,B002,Vegetables,Produce,20.02,kg,6.0,2026-09-28
+INV00569,B002,Vegetables,Produce,18.66,kg,6.0,2026-09-29
+INV00570,B002,Vegetables,Produce,28.76,kg,6.0,2026-09-30
+INV00571,B002,Miso Paste,Seasoning,4.08,kg,1.5,2026-09-01
+INV00572,B002,Miso Paste,Seasoning,6.55,kg,1.5,2026-09-02
+INV00573,B002,Miso Paste,Seasoning,8.18,kg,1.5,2026-09-03
+INV00574,B002,Miso Paste,Seasoning,7.73,kg,1.5,2026-09-04
+INV00575,B002,Miso Paste,Seasoning,7.47,kg,1.5,2026-09-05
+INV00576,B002,Miso Paste,Seasoning,7.03,kg,1.5,2026-09-06
+INV00577,B002,Miso Paste,Seasoning,6.59,kg,1.5,2026-09-07
+INV00578,B002,Miso Paste,Seasoning,6.14,kg,1.5,2026-09-08
+INV00579,B002,Miso Paste,Seasoning,5.78,kg,1.5,2026-09-09
+INV00580,B002,Miso Paste,Seasoning,5.45,kg,1.5,2026-09-10
+INV00581,B002,Miso Paste,Seasoning,5.06,kg,1.5,2026-09-11
+INV00582,B002,Miso Paste,Seasoning,4.72,kg,1.5,2026-09-12
+INV00583,B002,Miso Paste,Seasoning,4.44,kg,1.5,2026-09-13
+INV00584,B002,Miso Paste,Seasoning,7.27,kg,1.5,2026-09-14
+INV00585,B002,Miso Paste,Seasoning,7.08,kg,1.5,2026-09-15
+INV00586,B002,Miso Paste,Seasoning,6.75,kg,1.5,2026-09-16
+INV00587,B002,Miso Paste,Seasoning,6.54,kg,1.5,2026-09-17
+INV00588,B002,Miso Paste,Seasoning,6.09,kg,1.5,2026-09-18
+INV00589,B002,Miso Paste,Seasoning,8.76,kg,1.5,2026-09-19
+INV00590,B002,Miso Paste,Seasoning,8.52,kg,1.5,2026-09-20
+INV00591,B002,Miso Paste,Seasoning,10.34,kg,1.5,2026-09-21
+INV00592,B002,Miso Paste,Seasoning,10.15,kg,1.5,2026-09-22
+INV00593,B002,Miso Paste,Seasoning,9.72,kg,1.5,2026-09-23
+INV00594,B002,Miso Paste,Seasoning,9.37,kg,1.5,2026-09-24
+INV00595,B002,Miso Paste,Seasoning,9.18,kg,1.5,2026-09-25
+INV00596,B002,Miso Paste,Seasoning,8.91,kg,1.5,2026-09-26
+INV00597,B002,Miso Paste,Seasoning,11.67,kg,1.5,2026-09-27
+INV00598,B002,Miso Paste,Seasoning,11.49,kg,1.5,2026-09-28
+INV00599,B002,Miso Paste,Seasoning,11.23,kg,1.5,2026-09-29
+INV00600,B002,Miso Paste,Seasoning,10.8,kg,1.5,2026-09-30
+INV00601,B002,Soy Sauce,Seasoning,6.79,liter,2.0,2026-09-01
+INV00602,B002,Soy Sauce,Seasoning,6.11,liter,2.0,2026-09-02
+INV00603,B002,Soy Sauce,Seasoning,5.62,liter,2.0,2026-09-03
+INV00604,B002,Soy Sauce,Seasoning,8.28,liter,2.0,2026-09-04
+INV00605,B002,Soy Sauce,Seasoning,7.81,liter,2.0,2026-09-05
+INV00606,B002,Soy Sauce,Seasoning,11.35,liter,2.0,2026-09-06
+INV00607,B002,Soy Sauce,Seasoning,10.78,liter,2.0,2026-09-07
+INV00608,B002,Soy Sauce,Seasoning,13.44,liter,2.0,2026-09-08
+INV00609,B002,Soy Sauce,Seasoning,12.72,liter,2.0,2026-09-09
+INV00610,B002,Soy Sauce,Seasoning,12.43,liter,2.0,2026-09-10
+INV00611,B002,Soy Sauce,Seasoning,12.11,liter,2.0,2026-09-11
+INV00612,B002,Soy Sauce,Seasoning,11.79,liter,2.0,2026-09-12
+INV00613,B002,Soy Sauce,Seasoning,11.37,liter,2.0,2026-09-13
+INV00614,B002,Soy Sauce,Seasoning,10.9,liter,2.0,2026-09-14
+INV00615,B002,Soy Sauce,Seasoning,10.42,liter,2.0,2026-09-15
+INV00616,B002,Soy Sauce,Seasoning,9.78,liter,2.0,2026-09-16
+INV00617,B002,Soy Sauce,Seasoning,9.38,liter,2.0,2026-09-17
+INV00618,B002,Soy Sauce,Seasoning,8.85,liter,2.0,2026-09-18
+INV00619,B002,Soy Sauce,Seasoning,12.41,liter,2.0,2026-09-19
+INV00620,B002,Soy Sauce,Seasoning,11.87,liter,2.0,2026-09-20
+INV00621,B002,Soy Sauce,Seasoning,11.56,liter,2.0,2026-09-21
+INV00622,B002,Soy Sauce,Seasoning,11.24,liter,2.0,2026-09-22
+INV00623,B002,Soy Sauce,Seasoning,10.95,liter,2.0,2026-09-23
+INV00624,B002,Soy Sauce,Seasoning,10.36,liter,2.0,2026-09-24
+INV00625,B002,Soy Sauce,Seasoning,9.94,liter,2.0,2026-09-25
+INV00626,B002,Soy Sauce,Seasoning,9.4,liter,2.0,2026-09-26
+INV00627,B002,Soy Sauce,Seasoning,10.91,liter,2.0,2026-09-27
+INV00628,B002,Soy Sauce,Seasoning,12.66,liter,2.0,2026-09-28
+INV00629,B002,Soy Sauce,Seasoning,12.0,liter,2.0,2026-09-29
+INV00630,B002,Soy Sauce,Seasoning,11.28,liter,2.0,2026-09-30
+INV00631,B002,Milk,Dairy,9.95,liter,4.0,2026-09-01
+INV00632,B002,Milk,Dairy,9.37,liter,4.0,2026-09-02
+INV00633,B002,Milk,Dairy,8.5,liter,4.0,2026-09-03
+INV00634,B002,Milk,Dairy,7.71,liter,4.0,2026-09-04
+INV00635,B002,Milk,Dairy,6.72,liter,4.0,2026-09-05
+INV00636,B002,Milk,Dairy,5.76,liter,4.0,2026-09-06
+INV00637,B002,Milk,Dairy,10.29,liter,4.0,2026-09-07
+INV00638,B002,Milk,Dairy,9.73,liter,4.0,2026-09-08
+INV00639,B002,Milk,Dairy,9.17,liter,4.0,2026-09-09
+INV00640,B002,Milk,Dairy,8.21,liter,4.0,2026-09-10
+INV00641,B002,Milk,Dairy,11.7,liter,4.0,2026-09-11
+INV00642,B002,Milk,Dairy,11.09,liter,4.0,2026-09-12
+INV00643,B002,Milk,Dairy,10.09,liter,4.0,2026-09-13
+INV00644,B002,Milk,Dairy,9.62,liter,4.0,2026-09-14
+INV00645,B002,Milk,Dairy,9.0,liter,4.0,2026-09-15
+INV00646,B002,Milk,Dairy,8.39,liter,4.0,2026-09-16
+INV00647,B002,Milk,Dairy,7.42,liter,4.0,2026-09-17
+INV00648,B002,Milk,Dairy,6.77,liter,4.0,2026-09-18
+INV00649,B002,Milk,Dairy,5.94,liter,4.0,2026-09-19
+INV00650,B002,Milk,Dairy,5.33,liter,4.0,2026-09-20
+INV00651,B002,Milk,Dairy,4.32,liter,4.0,2026-09-21
+INV00652,B002,Milk,Dairy,3.37,liter,4.0,2026-09-22
+INV00653,B002,Milk,Dairy,2.55,liter,4.0,2026-09-23
+INV00654,B002,Milk,Dairy,2.0,liter,4.0,2026-09-24
+INV00655,B002,Milk,Dairy,7.12,liter,4.0,2026-09-25
+INV00656,B002,Milk,Dairy,9.83,liter,4.0,2026-09-26
+INV00657,B002,Milk,Dairy,9.35,liter,4.0,2026-09-27
+INV00658,B002,Milk,Dairy,8.69,liter,4.0,2026-09-28
+INV00659,B002,Milk,Dairy,8.24,liter,4.0,2026-09-29
+INV00660,B002,Milk,Dairy,7.28,liter,4.0,2026-09-30
+INV00661,B002,Cheese,Dairy,4.09,kg,1.5,2026-09-01
+INV00662,B002,Cheese,Dairy,3.8,kg,1.5,2026-09-02
+INV00663,B002,Cheese,Dairy,3.37,kg,1.5,2026-09-03
+INV00664,B002,Cheese,Dairy,5.41,kg,1.5,2026-09-04
+INV00665,B002,Cheese,Dairy,5.08,kg,1.5,2026-09-05
+INV00666,B002,Cheese,Dairy,4.89,kg,1.5,2026-09-06
+INV00667,B002,Cheese,Dairy,4.7,kg,1.5,2026-09-07
+INV00668,B002,Cheese,Dairy,4.31,kg,1.5,2026-09-08
+INV00669,B002,Cheese,Dairy,5.67,kg,1.5,2026-09-09
+INV00670,B002,Cheese,Dairy,5.23,kg,1.5,2026-09-10
+INV00671,B002,Cheese,Dairy,4.89,kg,1.5,2026-09-11
+INV00672,B002,Cheese,Dairy,4.48,kg,1.5,2026-09-12
+INV00673,B002,Cheese,Dairy,6.22,kg,1.5,2026-09-13
+INV00674,B002,Cheese,Dairy,6.04,kg,1.5,2026-09-14
+INV00675,B002,Cheese,Dairy,8.48,kg,1.5,2026-09-15
+INV00676,B002,Cheese,Dairy,10.06,kg,1.5,2026-09-16
+INV00677,B002,Cheese,Dairy,9.75,kg,1.5,2026-09-17
+INV00678,B002,Cheese,Dairy,11.48,kg,1.5,2026-09-18
+INV00679,B002,Cheese,Dairy,11.2,kg,1.5,2026-09-19
+INV00680,B002,Cheese,Dairy,10.89,kg,1.5,2026-09-20
+INV00681,B002,Cheese,Dairy,10.49,kg,1.5,2026-09-21
+INV00682,B002,Cheese,Dairy,10.2,kg,1.5,2026-09-22
+INV00683,B002,Cheese,Dairy,9.75,kg,1.5,2026-09-23
+INV00684,B002,Cheese,Dairy,9.37,kg,1.5,2026-09-24
+INV00685,B002,Cheese,Dairy,8.94,kg,1.5,2026-09-25
+INV00686,B002,Cheese,Dairy,8.52,kg,1.5,2026-09-26
+INV00687,B002,Cheese,Dairy,8.2,kg,1.5,2026-09-27
+INV00688,B002,Cheese,Dairy,8.02,kg,1.5,2026-09-28
+INV00689,B002,Cheese,Dairy,7.82,kg,1.5,2026-09-29
+INV00690,B002,Cheese,Dairy,7.54,kg,1.5,2026-09-30
+INV00691,B002,Tea,Beverage,8.13,pack,3.0,2026-09-01
+INV00692,B002,Tea,Beverage,7.75,pack,3.0,2026-09-02
+INV00693,B002,Tea,Beverage,7.4,pack,3.0,2026-09-03
+INV00694,B002,Tea,Beverage,6.81,pack,3.0,2026-09-04
+INV00695,B002,Tea,Beverage,6.44,pack,3.0,2026-09-05
+INV00696,B002,Tea,Beverage,6.0,pack,3.0,2026-09-06
+INV00697,B002,Tea,Beverage,5.16,pack,3.0,2026-09-07
+INV00698,B002,Tea,Beverage,7.94,pack,3.0,2026-09-08
+INV00699,B002,Tea,Beverage,7.5,pack,3.0,2026-09-09
+INV00700,B002,Tea,Beverage,6.86,pack,3.0,2026-09-10
+INV00701,B002,Tea,Beverage,6.38,pack,3.0,2026-09-11
+INV00702,B002,Tea,Beverage,5.96,pack,3.0,2026-09-12
+INV00703,B002,Tea,Beverage,5.44,pack,3.0,2026-09-13
+INV00704,B002,Tea,Beverage,4.64,pack,3.0,2026-09-14
+INV00705,B002,Tea,Beverage,3.92,pack,3.0,2026-09-15
+INV00706,B002,Tea,Beverage,3.04,pack,3.0,2026-09-16
+INV00707,B002,Tea,Beverage,7.58,pack,3.0,2026-09-17
+INV00708,B002,Tea,Beverage,7.09,pack,3.0,2026-09-18
+INV00709,B002,Tea,Beverage,6.66,pack,3.0,2026-09-19
+INV00710,B002,Tea,Beverage,6.21,pack,3.0,2026-09-20
+INV00711,B002,Tea,Beverage,5.45,pack,3.0,2026-09-21
+INV00712,B002,Tea,Beverage,4.7,pack,3.0,2026-09-22
+INV00713,B002,Tea,Beverage,4.08,pack,3.0,2026-09-23
+INV00714,B002,Tea,Beverage,3.33,pack,3.0,2026-09-24
+INV00715,B002,Tea,Beverage,2.75,pack,3.0,2026-09-25
+INV00716,B002,Tea,Beverage,1.99,pack,3.0,2026-09-26
+INV00717,B002,Tea,Beverage,1.46,pack,3.0,2026-09-27
+INV00718,B002,Tea,Beverage,5.52,pack,3.0,2026-09-28
+INV00719,B002,Tea,Beverage,4.96,pack,3.0,2026-09-29
+INV00720,B002,Tea,Beverage,4.13,pack,3.0,2026-09-30

@@ -1,0 +1,1716 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light"/>
+<link rel="icon" href="data:,"/>
+<title>NOODLISM Dashboard — Manajemen Restoran</title>
+<style>
+:root{
+  --chili:#542333; --chili-dark:#3A1622; --cream:#F8F5F1; --soy:#542333;
+  --olive:#A96D78; --olive-dark:#7E4A54; --beige:#E9DCCB; --card:#FFFFFF; --line:#E9DCCB;
+  --gold:#C6A15B; --gold-dark:#96762F;
+  --muted:#7A5A63; --redbg:#F6E8EA; --olivebg:#F3E9EC; --amber:#8A6A24; --amberbg:#F7EEDD;
+  --radius:14px; --shadow:0 2px 10px rgba(84,35,51,.08);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--soy);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:14.5px;line-height:1.5}
+button,select,input{font-family:inherit;font-size:14px}
+button{cursor:pointer}
+h1,h2,h3{margin:0;line-height:1.2}
+svg{display:block}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:228px;flex:0 0 228px;background:var(--soy);color:#F3E9DC;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:20px 14px;z-index:40;overflow-y:auto}
+.main{flex:1;min-width:0;padding:0 22px 30px}
+.logo{display:flex;flex-direction:column;gap:2px;align-items:center;text-align:center;padding:4px 4px 16px;border-bottom:1px solid rgba(255,255,255,.16)}
+.logo-mark{display:flex;align-items:center;justify-content:center}
+.logo h1{font-size:22px;letter-spacing:.14em;color:#fff;margin-top:2px}
+.logo p{margin:2px 0 0;font-size:9.5px;color:var(--gold);letter-spacing:.22em;text-transform:uppercase;font-weight:700}
+.nav{margin-top:16px;display:flex;flex-direction:column;gap:5px}
+.nav button{display:flex;align-items:center;gap:11px;width:100%;background:transparent;border:none;color:#EFE3D8;padding:10px 14px;border-radius:999px;font-size:14px;font-weight:600;text-align:left}
+.nav button svg{flex:0 0 20px;opacity:.85}
+.nav button:hover{background:rgba(255,255,255,.10);color:#fff}
+.nav button.active{background:var(--gold);color:var(--soy)}
+.nav .nbadge{margin-left:auto;background:var(--gold);color:var(--soy);font-size:11px;font-weight:800;min-width:21px;height:21px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 6px}
+.nav button.active .nbadge{background:var(--soy);color:#fff}
+.side-spacer{flex:1;min-height:14px}
+.branch-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px;width:100%;text-align:left;color:#F3E9DC}
+.branch-card:hover{background:rgba(255,255,255,.12)}
+.branch-card .bc-name{font-weight:800;color:#fff;font-size:13.5px}
+.branch-card .bc-sub{font-size:11.5px;color:var(--beige);margin-top:2px}
+.branch-menu{display:none;background:#fff;border-radius:10px;padding:6px;margin-top:8px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.branch-menu.open{display:block}
+.branch-menu button{display:block;width:100%;background:none;border:none;text-align:left;padding:8px 10px;border-radius:7px;color:var(--soy);font-weight:600}
+.branch-menu button:hover{background:var(--cream)}
+.side-actions{margin-top:12px;display:flex;flex-direction:column;gap:3px}
+.side-actions button{display:flex;align-items:center;gap:11px;background:transparent;border:none;color:#E9DCC9;padding:9px 12px;border-radius:10px;font-size:14px;font-weight:600;text-align:left}
+.side-actions button:hover{background:rgba(255,255,255,.08);color:#fff}
+.topbar{position:sticky;top:0;z-index:30;background:var(--cream);display:flex;align-items:center;gap:14px;padding:14px 0 12px;flex-wrap:wrap}
+.searchbox{flex:1;min-width:200px;max-width:460px;position:relative}
+.searchbox svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.55}
+.searchbox input{width:100%;padding:11px 14px 11px 40px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--soy);outline:none}
+.searchbox input:focus{border-color:var(--chili)}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top-date{font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap}
+.bell-wrap{position:relative}
+.bell{width:42px;height:42px;border-radius:12px;border:1.5px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;position:relative}
+.bell:hover{border-color:var(--chili)}
+.bell .bdot{position:absolute;top:-6px;right:-6px;background:var(--chili);color:#fff;font-size:10.5px;font-weight:800;min-width:19px;height:19px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.notif-panel{position:absolute;right:0;top:52px;width:330px;max-width:88vw;background:#fff;border:1.5px solid var(--line);border-radius:14px;box-shadow:0 18px 44px rgba(73,53,44,.22);padding:8px;display:none;z-index:60}
+.notif-panel.open{display:block}
+.notif-panel h3{font-size:12px;padding:8px 10px 4px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.notif-item{display:flex;gap:10px;padding:10px;border-radius:10px;width:100%;background:none;border:none;text-align:left;color:inherit;font:inherit;cursor:pointer;align-items:flex-start}
+.notif-item:hover{background:var(--cream)}
+.notif-item .ni-ic{width:34px;height:34px;border-radius:9px;flex:0 0 34px;display:flex;align-items:center;justify-content:center}
+.notif-item p{margin:0;font-size:13px}
+.notif-item small{color:var(--muted)}
+.notif-item .ni-unread{width:8px;height:8px;border-radius:50%;background:var(--gold);flex:0 0 8px;margin-top:6px}
+.notif-item.read{opacity:.55}
+.notif-item.read .ni-unread{display:none}
+.notif-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:2px 4px 0}
+.notif-head h3{padding:8px 6px 4px}
+.userchip{display:flex;align-items:center;gap:10px}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--chili);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:16px}
+.userchip .un{font-weight:800;font-size:14px;line-height:1.15}
+.userchip .ur{font-size:12px;color:var(--muted)}
+.page{display:none}
+.page.active{display:block;animation:fadein .25s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.page.active{animation:none}}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+.card h2{font-size:16.5px}
+.card .card-sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+.grid{display:grid;gap:14px}
+.btn{border:none;border-radius:10px;padding:10px 16px;font-weight:700;background:var(--chili);color:#fff}
+.btn:hover{filter:brightness(1.08)}
+.btn.olive{background:var(--olive)} .btn.soy{background:var(--soy)} .btn.ghost{background:#fff;color:var(--soy);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--chili);color:var(--chili)}
+.btn.small{padding:7px 12px;font-size:13px}
+.pill{border:1.5px solid var(--line);background:#fff;color:var(--soy);border-radius:999px;padding:8px 15px;font-weight:700;font-size:13px}
+.pill:hover{border-color:var(--chili)}
+.pill.active{background:var(--gold);border-color:var(--gold);color:var(--soy)}
+.pill .cnt{opacity:.75;font-weight:600}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tag{display:inline-block;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px}
+.tag.red{background:var(--redbg);color:var(--chili-dark)}
+.tag.green{background:var(--olivebg);color:var(--olive-dark)}
+.tag.amber{background:var(--amberbg);color:var(--amber)}
+.tag.beige{background:#F3EAD9;color:var(--soy)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:9px 10px;border-bottom:2px solid var(--line);white-space:nowrap}
+td{padding:10px;border-bottom:1px solid #F1EAD9;vertical-align:top}
+tbody tr.clickable{cursor:pointer}
+tbody tr.clickable:hover,tbody tr.selected{background:#FBF6EE}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.empty-note{padding:22px;text-align:center;color:var(--muted);font-size:13.5px}
+.progress{height:8px;background:#F0E7D3;border-radius:99px;overflow:hidden;margin-top:9px}
+.progress>i{display:block;height:100%;border-radius:99px;background:var(--olive)}
+.progress>i.red{background:var(--chili)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px;font-size:12.5px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.hero{border-radius:18px;padding:26px 28px;color:#fff;background:var(--soy);position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero .noodle-pattern{position:absolute;right:-10px;top:0;height:100%;opacity:.20;pointer-events:none}
+.hero h2{font-size:27px;position:relative}
+.hero p{margin:6px 0 0;position:relative;color:#EFE0D2;font-size:14.5px}
+.hero .hero-date{position:relative;display:inline-block;margin-top:14px;background:rgba(255,255,255,.12);border:1px solid rgba(198,161,91,.55);padding:6px 13px;border-radius:999px;font-size:12.5px;font-weight:700}
+.owner-qs{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px;max-width:860px}
+.owner-q{background:rgba(255,255,255,.08);border:1px solid rgba(198,161,91,.5);color:#fff;border-radius:12px;padding:12px 14px;text-align:left;font-weight:700;font-size:13.5px}
+.owner-q:hover{background:var(--gold);color:var(--soy);border-color:var(--gold)}
+.owner-q small{display:block;font-weight:600;opacity:.75;font-size:12px;margin-top:2px}
+.branch-pick{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:16px}
+.branch-pick-card{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:16px 18px;text-align:left;box-shadow:var(--shadow);color:var(--soy);width:100%}
+.branch-pick-card:hover{border-color:var(--gold)}
+.branch-pick-card.selected{border-color:var(--gold);outline:2px solid var(--gold);outline-offset:0}
+.branch-pick-card .bp-name{font-size:16px;font-weight:800}
+.branch-pick-card .bp-code{font-size:11.5px;font-weight:800;letter-spacing:.06em;color:var(--gold-dark);text-transform:uppercase}
+.branch-pick-card .bp-stats{display:flex;gap:18px;margin-top:8px;flex-wrap:wrap}
+.branch-pick-card .bp-stats b{font-size:15px}
+.branch-pick-card .bp-stats span{display:block;font-size:11.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.attention-card{background:#fff;border:1.5px solid var(--line);border-top:4px solid var(--gold);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.attention-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.attention-item:last-of-type{border-bottom:none}
+.attention-item .at-ic{width:36px;height:36px;border-radius:10px;flex:0 0 36px;display:flex;align-items:center;justify-content:center}
+.attention-item p{margin:0;font-size:13.5px}
+.attention-item small{color:var(--muted)}
+.pager{display:flex;align-items:center;gap:10px;padding:12px 10px;flex-wrap:wrap}
+.pager .pager-info{font-size:13px;color:var(--muted);font-weight:600}
+.pager button:disabled{opacity:.45;cursor:not-allowed}
+.kpi-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:13px;margin-top:16px}
+.kpi{background:#fff;border:1.5px solid var(--line);border-top:4px solid var(--gold);border-radius:var(--radius);padding:15px;box-shadow:var(--shadow);text-align:left;width:100%;color:var(--soy)}
+button.kpi{cursor:pointer}
+button.kpi:hover{border-color:var(--chili)}
+.kpi .k-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.kpi .k-label{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.kpi .k-ic{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:0 0 36px}
+.kpi .k-value{font-size:21px;font-weight:800;margin-top:8px;line-height:1.15}
+.kpi .k-sub{font-size:12px;color:var(--muted);margin-top:3px}
+.kpi.alert{border-color:#EFC4B8;background:#FFF9F7}
+.kpi.alert .k-value{color:var(--chili-dark)}
+.filters{background:var(--soy);color:#fff;border-radius:16px;padding:15px 16px;display:grid;grid-template-columns:repeat(4,1fr) auto;gap:12px;align-items:end;margin-top:16px;box-shadow:var(--shadow)}
+.filters label{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--beige);display:block;margin-bottom:5px}
+.filters select{width:100%;border:none;border-radius:9px;padding:9px 10px;background:#fff;color:var(--soy)}
+.filter-note{font-size:12.5px;color:var(--muted);margin:8px 2px 0}
+.qa-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.qa{display:flex;align-items:center;gap:11px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;font-weight:700;color:var(--soy);text-align:left;box-shadow:var(--shadow)}
+.qa:hover{border-color:var(--chili);color:var(--chili)}
+.qa .qa-ic{width:36px;height:36px;border-radius:10px;background:var(--redbg);display:flex;align-items:center;justify-content:center;flex:0 0 36px}
+.insight-card{background:var(--soy);color:#fff;border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.insight-card h2{color:#fff}
+.insight-card p{color:#EFE0D2;font-size:13.5px}
+.insight-card .btn{background:var(--gold);color:var(--soy)}
+.activity-item{display:flex;gap:12px;padding:11px 4px;border-bottom:1px solid #F1EAD9;align-items:flex-start}
+.activity-item:last-child{border-bottom:none}
+.activity-item .a-ic{width:34px;height:34px;border-radius:9px;flex:0 0 34px;display:flex;align-items:center;justify-content:center}
+.activity-item p{margin:0;font-size:13.5px}
+.activity-item small{color:var(--muted)}
+.qo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.qo{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px;text-align:left;box-shadow:var(--shadow);color:var(--soy);width:100%}
+.qo:hover{border-color:var(--chili)}
+.qo .qo-v{font-size:19px;font-weight:800;margin-top:6px}
+.qo .qo-l{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.split{display:grid;grid-template-columns:1fr 340px;gap:14px;align-items:start}
+.floor-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.floor-table{border-radius:10px;border:1.5px solid var(--line);padding:9px 6px;text-align:center;background:#fff;cursor:pointer;color:var(--soy);width:100%}
+.floor-table:hover{border-color:var(--soy)}
+.floor-table .ft-n{font-weight:800;font-size:13.5px}
+.floor-table .ft-u{font-size:11px;color:var(--muted)}
+.floor-table.hot{background:#EFD9DC;border-color:#E4A08C}
+.floor-table.mid{background:#F3EAD9}
+.floor-table.cleaned{background:var(--olivebg);border-color:var(--olive)}
+.floor-table.selected{outline:2.5px solid var(--chili);outline-offset:1px}
+.detail-list{display:flex;flex-direction:column;gap:7px;font-size:13.5px;margin-top:10px}
+.detail-list .dl-row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed #F0E8D5;padding-bottom:6px}
+.detail-list .dl-row b{text-align:right}
+.detail-list .dl-k{color:var(--muted)}
+.tables-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.floor-big{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+.floor-big .floor-table{padding:18px 8px}
+.floor-big .ft-n{font-size:17px}
+.floor-big .ft-u{font-size:12px}
+.kanban{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px;align-items:start}
+.kcol{background:#FBF7EF;border:1.5px solid var(--line);border-radius:14px;padding:12px;min-height:110px}
+.kcol.done{background:var(--olivebg);border-color:#CBD3B2}
+.kcol h3{font-size:13.5px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.kcol h3 .kcount{background:var(--soy);color:#fff;font-size:11px;border-radius:999px;min-width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;padding:0 7px;font-weight:800}
+.kcard{background:#fff;border:1.5px solid var(--line);border-radius:11px;padding:11px;margin-top:10px;cursor:pointer;text-align:left;width:100%;color:var(--soy)}
+.kcard:hover{border-color:var(--chili)}
+.kcard.selected{outline:2.5px solid var(--chili)}
+.kcard .kc-id{font-weight:800;font-size:13.5px}
+.kcard .kc-items{font-size:12px;color:var(--muted);margin-top:2px}
+.kcard .kc-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.steps{display:flex;margin:14px 0}
+.step{flex:1;text-align:center;position:relative}
+.step .s-dot{width:30px;height:30px;border-radius:50%;background:#F0E7D3;color:var(--muted);display:flex;align-items:center;justify-content:center;margin:0 auto;font-size:12px;font-weight:800;position:relative;z-index:1}
+.step.on .s-dot{background:var(--olive);color:#fff}
+.step .s-l{font-size:11px;color:var(--muted);margin-top:5px;font-weight:700}
+.step.on .s-l{color:var(--olive-dark)}
+.step::before{content:"";position:absolute;top:15px;left:-50%;width:100%;height:3px;background:#F0E7D3}
+.step:first-child::before{display:none}
+.step.on::before{background:var(--olive)}
+.modal-back{position:fixed;inset:0;background:rgba(46,32,25,.55);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+.modal-back.open{display:flex}
+.modal{background:#fff;border-radius:18px;width:520px;max-width:100%;max-height:92vh;overflow:auto;padding:24px}
+.modal h2{font-size:19px}
+.modal .f-row{margin-top:13px}
+.modal label{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);display:block;margin-bottom:5px}
+.modal select,.modal input{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--soy)}
+.modal .f-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(90px);background:var(--soy);color:#fff;padding:13px 20px;border-radius:12px;font-weight:600;font-size:14px;box-shadow:0 14px 34px rgba(0,0,0,.3);z-index:200;transition:transform .3s ease;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.seg{display:inline-flex;background:#fff;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:none;background:#fff;padding:8px 16px;font-weight:700;color:var(--soy)}
+.seg button.active{background:var(--gold);color:var(--soy)}
+.rate-row{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:13px}
+.rate-row .rbar{flex:1;height:10px;background:#F0E7D3;border-radius:99px;overflow:hidden}
+.rate-row .rbar>i{display:block;height:100%;background:var(--chili)}
+blockquote.quote{margin:10px 0 0;padding:11px 14px;background:#FBF7EF;border-radius:10px;font-size:13.5px;font-style:italic;color:var(--soy)}
+.chart-wrap{width:100%;overflow:hidden}
+.chart-wrap svg{width:100%;height:auto}
+@media (max-width:1180px){
+  .kpi-grid{grid-template-columns:repeat(3,1fr)}
+  .filters{grid-template-columns:repeat(2,1fr)}
+  .split{grid-template-columns:1fr}
+  .tables-summary{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:860px){
+  .layout{flex-direction:column}
+  .sidebar{width:100%;flex:none;height:auto;position:static;padding:14px}
+  .nav{flex-direction:row;flex-wrap:wrap}
+  .nav button{width:auto;padding:9px 11px}
+  .nav .nbadge{margin-left:6px}
+  .side-spacer{display:none}
+  .main{padding:0 13px 24px}
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .qa-grid{grid-template-columns:1fr 1fr}
+  .qo-grid{grid-template-columns:1fr 1fr}
+  .hero h2{font-size:22px}
+  .floor-big{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:860px){
+  #dashMid,#dashMid2,#dashMid3,#salesMid,#salesMid2,#salesMid3,#fcOvGrid,#fcAnGrid,#fcInsights{grid-template-columns:1fr !important}
+  .owner-qs{grid-template-columns:1fr}
+  .branch-pick{grid-template-columns:1fr}
+  .kpi-grid{grid-template-columns:repeat(2,1fr) !important}
+}
+@media (max-width:520px){
+  .kpi-grid,.qa-grid,.qo-grid,.tables-summary{grid-template-columns:1fr}
+  .filters{grid-template-columns:1fr}
+  .floor-big,.floor-grid{grid-template-columns:repeat(3,1fr)}
+  table{font-size:12.5px}
+  th,td{padding:8px 6px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-mark" aria-hidden="true">
+        <svg width="86" height="62" viewBox="0 0 86 62" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M30 14c2.5-3 2.5-6 0-9M43 15c2.5-3.5 2.5-7 0-10.5M56 14c2.5-3 2.5-6 0-9" stroke="#C6A15B" stroke-width="3"/>
+          <path d="M55 8l14 20M62 6l13 19" stroke="#C6A15B" stroke-width="3"/>
+          <path d="M14 32h58" stroke="#FFFFFF" stroke-width="3.5"/>
+          <path d="M17 32c1.5 13 11 22 26 22s24.5-9 26-22" stroke="#FFFFFF" stroke-width="3.5"/>
+          <path d="M24 42c6 3.5 12-3.5 19 0s13-3.5 19 0" stroke="#C6A15B" stroke-width="3"/>
+          <path d="M35 58h16" stroke="#FFFFFF" stroke-width="3"/>
+        </svg>
+      </div>
+      <h1>NOODLISM</h1>
+      <p>Twirl. Slurp. Repeat.</p>
+    </div>
+
+    <nav class="nav" id="mainNav" aria-label="Menu utama">
+      <button data-page="dashboard" class="active"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>Dashboard</button>
+      <button data-page="orders"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 12h6"/></svg>Orders<span class="nbadge" id="navAlertBadge" title="Notifikasi belum dibaca">5</span></button>
+      <button data-page="tables"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>Tables</button>
+      <button data-page="kitchen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3v7M4.5 3v4a2.5 2.5 0 0 0 5 0V3M7 10v11M17 3c-1.8 1.2-2.7 3.4-2.7 6 0 1.7.9 3 2.7 3v9"/></svg>Kitchen</button>
+      <button data-page="inventory"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Inventory</button>
+      <button data-page="sales"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Sales</button>
+      <button data-page="sales"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>Reports</button>
+      <button data-page="foodcost"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15.5 9.2c-.7-1-2-1.5-3.5-1.5-2 0-3.3 1-3.3 2.3 0 3 6.8 1.6 6.8 4.4 0 1.3-1.5 2.3-3.5 2.3-1.6 0-3-.6-3.8-1.7"/></svg>Food Cost &amp; Profit</button>
+    </nav>
+
+    <div class="side-spacer"></div>
+
+    <div class="side-actions">
+      <button id="btnSettings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6a7 7 0 0 0 0 2.4l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.06-.4.1-.8.1-1.2z"/></svg>Pengaturan</button>
+      <button id="btnLogout"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Keluar</button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="searchbox">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#542333" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+        <input type="search" id="globalSearch" placeholder="Cari order, menu, bahan, meja…" aria-label="Pencarian"/>
+      </div>
+      <div class="top-right">
+        <span class="top-date">30 September 2026</span>
+        <div class="bell-wrap">
+          <button class="bell" id="bellBtn" aria-label="Notifikasi">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#542333" stroke-width="2" stroke-linecap="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10.3 21a2 2 0 0 0 3.4 0"/></svg>
+            <span class="bdot" id="bellBadge">5</span>
+          </button>
+          <div class="notif-panel" id="notifPanel">
+            <div class="notif-head">
+              <h3>Notifikasi</h3>
+              <button class="btn ghost small" id="btnMarkAllRead">Tandai semua dibaca</button>
+            </div>
+            <div id="notifList">
+            <button class="notif-item" data-notif-page="inventory"><span class="ni-ic" style="background:var(--redbg)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#542333" stroke-width="2" stroke-linecap="round"><path d="M12 3L2 20h20z"/><path d="M12 10v4M12 17.5v.5"/></svg></span><span><p><b>Stok Noodles kritis — B001 Padang Center</b> tersisa 11,96 pack, jauh di bawah titik reorder 35 pack.</p><small>Inventory • 30 Sep 2026</small></span><span class="ni-unread" aria-hidden="true"></span></button>
+            <button class="notif-item" data-notif-page="inventory"><span class="ni-ic" style="background:var(--redbg)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#542333" stroke-width="2" stroke-linecap="round"><path d="M12 3L2 20h20z"/><path d="M12 10v4M12 17.5v.5"/></svg></span><span><p><b>Stok Noodles kritis — B002 Padang Campus</b> tersisa 16,71 pack, jauh di bawah titik reorder 35 pack.</p><small>Inventory • 30 Sep 2026</small></span><span class="ni-unread" aria-hidden="true"></span></button>
+            <button class="notif-item" data-notif-page="kitchen"><span class="ni-ic" style="background:var(--amberbg)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#8A6A24" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><p><b>174 order terlambat</b> (19,9% dari 876 order selesai) — di atas target &lt;10%. B001 paling lambat: 25,0%.</p><small>Kitchen • Sep 2026</small></span><span class="ni-unread" aria-hidden="true"></span></button>
+            <button class="notif-item" data-notif-page="sales"><span class="ni-ic" style="background:var(--olivebg)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#7E4A54" stroke-width="2" stroke-linecap="round"><path d="M3 17l5-6 4 3 6-8 3 4"/></svg></span><span><p><b>Jam puncak 19.00</b> — 134 order, jam tersibuk bulan ini. Siapkan staf pada 18.00–20.00.</p><small>Reports • Sep 2026</small></span><span class="ni-unread" aria-hidden="true"></span></button>
+            <button class="notif-item" data-notif-page="sales"><span class="ni-ic" style="background:#F3EAD9"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#542333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.2 9.4l6.1-.8z"/></svg></span><span><p><b>35 ulasan rating ≤2</b> (11,7% dari 299 ulasan) — keluhan soal waktu tunggu ("lama") berulang.</p><small>Ulasan • Sep 2026</small></span><span class="ni-unread" aria-hidden="true"></span></button>
+            </div>
+          </div>
+        </div>
+        <div class="userchip">
+          <div class="avatar" style="background:var(--soy);border:2px solid var(--gold)">D</div>
+          <div><div class="un">Devina</div><div class="ur">Owner</div></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== PAGE: DASHBOARD ==================== -->
+    <section class="page active" id="page-dashboard">
+      <div class="hero">
+        <svg class="noodle-pattern" width="340" height="220" viewBox="0 0 340 220" fill="none" stroke="#C6A15B" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M20 40c40-24 80 24 120 0s80 24 120 0 60 18 80 4"/><path d="M10 90c40-24 80 24 120 0s80 24 120 0 70 20 90 2"/><path d="M20 140c40-24 80 24 120 0s80 24 120 0 60 18 80 4"/><path d="M10 190c40-24 80 24 120 0s80 24 120 0 70 20 90 2"/></svg>
+        <h2>Selamat pagi, Devina</h2>
+        <p>NOODLISM — Modern Asian Noodle House, Padang. Semua angka dari order Selesai 1–30 September 2026.</p>
+        <span class="hero-date">30 September 2026 • NOODLISM — Twirl. Slurp. Repeat.</span>
+        <button class="btn" id="qaNewOrder" style="background:var(--gold);color:var(--soy);margin-left:8px;vertical-align:middle">+ Order Baru</button>
+      </div>
+
+      <div class="branch-pick" role="group" aria-label="Pilih cabang">
+        <button class="branch-pick-card selected" data-bpick="B001">
+          <span class="bp-code">B001 • Cabang Utama</span>
+          <div class="bp-name">Padang Center</div>
+          <div class="bp-stats"><div><span>Pendapatan Sep</span><b id="bpRevB001">Rp 36.708.000</b></div><div><span>Order Selesai</span><b id="bpOrdB001">476</b></div><div><span>Terlambat</span><b id="bpLateB001">119 (25,0%)</b></div></div>
+        </button>
+        <button class="branch-pick-card" data-bpick="B002">
+          <span class="bp-code">B002 • Cabang Kampus</span>
+          <div class="bp-name">Padang Campus</div>
+          <div class="bp-stats"><div><span>Pendapatan Sep</span><b id="bpRevB002">Rp 29.726.000</b></div><div><span>Order Selesai</span><b id="bpOrdB002">400</b></div><div><span>Terlambat</span><b id="bpLateB002">55 (13,8%)</b></div></div>
+        </button>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filter global">
+        <div><label for="fStart">Tanggal Mulai</label><select id="fStart"></select></div>
+        <div><label for="fEnd">Tanggal Akhir</label><select id="fEnd"></select></div>
+        <div><label for="fBranch">Cabang</label><select id="fBranch"><option value="ALL">Semua Cabang</option><option value="B001">B001 — Padang Center</option><option value="B002">B002 — Padang Campus</option></select></div>
+        <div><label for="fCategory">Kategori</label><select id="fCategory"><option value="ALL">Semua Kategori</option><option>Korean Noodles</option><option>Indomie Series</option><option>Japanese Noodles</option><option>Indonesian Noodles</option><option>Side Dish</option><option>Beverages</option></select></div>
+        <button class="btn" id="btnResetFilter">Reset Filter</button>
+      </div>
+      <p class="filter-note" id="filterNote"></p>
+
+      <div class="kpi-grid" id="dashKpis"></div>
+
+      <div class="grid" style="grid-template-columns:1.9fr 1fr;margin-top:16px" id="dashMid">
+        <div class="card">
+          <h2 id="dashDailyTitle">Tren Pendapatan Harian — September 2026</h2>
+          <p class="card-sub">Ikut berubah mengikuti filter tanggal, cabang, dan kategori di atas</p>
+          <div class="chart-wrap" id="dashDailyChart" style="margin-top:10px"></div>
+        </div>
+        <div class="attention-card">
+          <h2>Perlu Perhatian</h2>
+          <div class="attention-item">
+            <div class="at-ic" style="background:var(--redbg)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#542333" stroke-width="2" stroke-linecap="round"><path d="M12 3L2 20h20z"/><path d="M12 10v4M12 17.5v.5"/></svg></div>
+            <div><p><b>Stok Noodles kritis</b> di kedua cabang — B001 tersisa 11,96 pack dan B002 16,71 pack, jauh di bawah titik reorder 35 pack.</p><button class="btn small" data-goto="inventory" style="margin-top:7px">Isi Ulang Sekarang</button></div>
+          </div>
+          <div class="attention-item">
+            <div class="at-ic" style="background:var(--amberbg)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#542333" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+            <div><p><b>Dapur B001 paling lambat:</b> 119 dari 476 order terlambat (25,0%), hampir dua kali B002 yang 55 dari 400 (13,8%). Total terlambat 174 dari 876 (19,9%), target &lt;10%.</p><button class="btn small" data-goto="kitchen" style="margin-top:7px">Lihat Dapur</button></div>
+          </div>
+          <div class="attention-item">
+            <div class="at-ic" style="background:var(--olivebg)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#542333" stroke-width="2" stroke-linecap="round"><path d="M3 17l5-6 4 3 6-8 3 4"/></svg></div>
+            <div><p><b>Jam puncak 19.00</b> — 134 order selesai, jam tersibuk bulan ini. Siapkan staf dapur ekstra pada 18.00–20.00.</p><button class="btn small" data-goto="sales" style="margin-top:7px">Lihat Pola Jam Sibuk</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid" style="grid-template-columns:1.9fr 1fr;margin-top:14px" id="dashMid2">
+        <div class="card" style="padding:6px 10px;overflow-x:auto">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 8px 4px">
+            <div><h2>Pesanan Terbaru</h2><p class="card-sub">5 order terakhir, 30 Sep 2026 — klik baris untuk detail</p></div>
+            <button class="btn ghost small" data-goto="orders">Lihat Semua</button>
+          </div>
+          <table>
+            <thead><tr><th>Order</th><th>Waktu</th><th>Cabang</th><th>Prep</th><th class="num">Total</th><th>Status</th></tr></thead>
+            <tbody id="recentTbody"></tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h2>Menu Terlaris</h2>
+          <p class="card-sub">5 menu pendapatan tertinggi, Sep 2026</p>
+          <div id="topMenuList"></div>
+          <button class="btn ghost small" data-goto="sales" style="margin-top:12px">Lihat 10 Besar di Reports</button>
+        </div>
+      </div>
+
+      <div class="grid" style="grid-template-columns:1.9fr 1fr;margin-top:14px" id="dashMid3">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
+            <div><h2 id="hourlyTitle">Ringkasan Penjualan — September 2026</h2><p class="card-sub">Order selesai per jam operasional (11.00–21.00), total September 2026</p></div>
+            <select id="hourlyMode" aria-label="Mode grafik jam" style="padding:8px 10px;border:1.5px solid var(--line);border-radius:9px;background:#fff;color:var(--soy)">
+              <option value="sep">September 2026</option>
+              <option value="today">Hari Ini (30 Sep)</option>
+            </select>
+          </div>
+          <div class="chart-wrap" id="hourlyChart" style="margin-top:12px"></div>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+            <div><h2>Aktivitas Terbaru</h2><p class="card-sub">Aktivitas terbaru dari data order &amp; stok Sep 2026</p></div>
+            <button class="btn ghost small" data-goto="orders">Lihat Semua</button>
+          </div>
+          <div id="activityList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE: ORDERS ==================== -->
+    <section class="page" id="page-orders">
+      <h2 style="font-size:21px">Orders</h2>
+      <p style="color:var(--muted);margin:4px 0 0">876 order selesai dari 900 order (1–30 Sep 2026). Tabel menampilkan 14 order terakhir tanggal 30 Sep 2026, 5 baris per halaman — klik baris untuk detail, gunakan tombol Sebelumnya/Berikutnya untuk berpindah halaman.</p>
+      <div id="ordersTableFilterNote"></div>
+      <div class="pills" id="orderPills">
+        <button class="pill active" data-ofilter="all">Semua Order <span class="cnt">876</span></button>
+        <button class="pill" data-ofilter="ontime">Selesai Tepat Waktu <span class="cnt">702</span></button>
+        <button class="pill" data-ofilter="late">Terlambat <span class="cnt">174</span></button>
+        <button class="pill" data-ofilter="cancelled">Dibatalkan <span class="cnt">24</span></button>
+      </div>
+      <div class="split">
+        <div class="card" style="padding:6px 10px;overflow-x:auto">
+          <table>
+            <thead><tr><th>Order</th><th>Waktu</th><th>Cabang / Meja</th><th>Tipe</th><th>Pembayaran</th><th>Prep</th><th class="num">Total</th><th>Status</th></tr></thead>
+            <tbody id="ordersTbody"></tbody>
+          </table>
+          <div class="empty-note" id="ordersEmpty" style="display:none"></div>
+          <div class="pager" id="ordersPager">
+            <button class="btn ghost small" id="btnPagePrev">← Sebelumnya</button>
+            <span class="pager-info" id="ordersPageInfo">Halaman 1 dari 3</span>
+            <button class="btn ghost small" id="btnPageNext">Berikutnya →</button>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="card" id="orderDetailCard">
+            <h2>Detail Order</h2>
+            <div id="orderDetail"><p class="card-sub">Klik salah satu baris order untuk melihat item, total, meja, pembayaran, waktu prep, dan statusnya di sini.</p></div>
+          </div>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+              <div><h2>Denah Restoran</h2><p class="card-sub" id="floorBranchLabel">Cabang B001 — warna menurut pemakaian Sep 2026</p></div>
+              <div class="seg" id="floorBranchSeg">
+                <button data-fbranch="B001" class="active">B001</button>
+                <button data-fbranch="B002">B002</button>
+              </div>
+            </div>
+            <div class="floor-grid" id="ordersFloor"></div>
+            <div class="legend"><span><i style="background:#EFD9DC"></i>Sibuk (≥30×)</span><span><i style="background:#F3EAD9"></i>Sedang (20–29×)</span><span><i style="background:#fff;border:1px solid #E9DCCB"></i>Sepi (&lt;20×)</span></div>
+            <div id="floorTableDetail"></div>
+          </div>
+          <div class="card" style="background:var(--redbg);border-color:#EFC4B8">
+            <h2 style="color:var(--chili-dark)">Keterlambatan Dapur Terdeteksi</h2>
+            <p style="font-size:13.5px;margin:6px 0 12px">174 order (19,9%) selesai dengan prep &gt;15 menit selama September. Terburuk pada contoh order terakhir: ORD00888 — 21 menit (B002, Takeaway).</p>
+            <button class="btn" data-goto="kitchen">Buka Dapur</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE: TABLES ==================== -->
+    <section class="page" id="page-tables">
+      <h2 style="font-size:21px">Tables</h2>
+      <p style="color:var(--muted);margin:4px 0 14px">Denah &amp; pemakaian meja berdasarkan order Sep 2026, bukan status langsung.</p>
+      <div class="tables-summary">
+        <div class="card"><div class="k-label" style="font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)">Meja Paling Sibuk</div><div style="font-size:21px;font-weight:800;margin-top:6px">T01 — B001</div><div class="card-sub">33× dipakai selama Sep 2026</div></div>
+        <div class="card"><div style="font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)">Total Meja</div><div style="font-size:21px;font-weight:800;margin-top:6px">24 meja</div><div class="card-sub">12 meja × 2 cabang</div></div>
+        <div class="card"><div style="font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)">Dine-in</div><div style="font-size:21px;font-weight:800;margin-top:6px">596 order selesai</div><div class="card-sub">order Dine-in Selesai, Sep 2026</div></div>
+        <div class="card"><div style="font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)">Takeaway</div><div style="font-size:21px;font-weight:800;margin-top:6px">284 order</div><div class="card-sub">order Takeaway tercatat, Sep 2026</div></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center">
+        <div class="seg" id="tablesBranchSeg">
+          <button data-tbranch="B001" class="active">B001 — Padang Center</button>
+          <button data-tbranch="B002">B002 — Padang Campus</button>
+        </div>
+        <div class="seg" id="tablesCapSeg">
+          <button data-cap="all" class="active">Semua</button>
+          <button data-cap="2">Kapasitas 2</button>
+          <button data-cap="4">Kapasitas 4</button>
+          <button data-cap="6">Kapasitas 6</button>
+        </div>
+      </div>
+      <div class="split" style="margin-top:14px">
+        <div class="card">
+          <h2 id="tablesFloorTitle">Denah Lantai — B001 Padang Center</h2>
+          <p class="card-sub">Klik meja untuk detail. Warna menurut jumlah pemakaian Sep 2026.</p>
+          <div class="floor-big" id="tablesFloor"></div>
+          <div class="legend"><span><i style="background:#EFD9DC"></i>Sibuk (≥30×)</span><span><i style="background:#F3EAD9"></i>Sedang (20–29×)</span><span><i style="background:#fff;border:1px solid #E9DCCB"></i>Sepi (&lt;20×)</span><span><i style="background:#EEF1E2"></i>Sudah dibersihkan</span></div>
+        </div>
+        <div class="card" id="tableDetailCard">
+          <h2>Detail Meja</h2>
+          <div id="tableDetail"><p class="card-sub">Klik salah satu meja pada denah untuk melihat kapasitas, jumlah pemakaian, dan order terakhirnya.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE: KITCHEN ==================== -->
+    <section class="page" id="page-kitchen">
+      <h2 style="font-size:21px">Kitchen</h2>
+      <p style="color:var(--muted);margin:4px 0 0">Papan dapur per stasiun (kategori menu), diisi 14 order terakhir 30 Sep 2026 menurut kategori item pertamanya. Klik kartu untuk detail, lalu tandai siap.</p>
+      <div class="pills" id="kitchenPills">
+        <button class="pill active" data-station="all">Semua Stasiun</button>
+        <button class="pill" data-station="Korean Noodles">Korean Noodles</button>
+        <button class="pill" data-station="Indomie Series">Indomie Series</button>
+        <button class="pill" data-station="Japanese Noodles">Japanese Noodles</button>
+        <button class="pill" data-station="Indonesian Noodles">Indonesian Noodles</button>
+        <button class="pill" data-station="Side Dish">Side Dish</button>
+        <button class="pill" data-station="Beverages">Beverages</button>
+      </div>
+      <div class="split">
+        <div class="kanban" id="kanban"></div>
+        <div class="card" id="kitchenDetailCard">
+          <h2>Detail Order Dapur</h2>
+          <div id="kitchenDetail"><p class="card-sub">Klik kartu order di papan dapur untuk melihat progres dan menandainya siap.</p></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <h2>Performa Dapur — September 2026</h2>
+        <div class="qo-grid" style="margin-top:10px">
+          <div class="qo" style="cursor:default"><div class="qo-l">Rata-Rata Waktu Prep</div><div class="qo-v">12,1 mnt</div><div class="card-sub">target ≤15 menit — tercapai</div></div>
+          <div class="qo" style="cursor:default"><div class="qo-l">Tepat Waktu</div><div class="qo-v">80,1%</div><div class="card-sub">702 dari 876 order selesai</div></div>
+          <div class="qo" style="cursor:default"><div class="qo-l">Terlambat</div><div class="qo-v" style="color:var(--chili-dark)">174 order</div><div class="card-sub">prep &gt;15 menit — target &lt;10%</div></div>
+          <div class="qo" style="cursor:default"><div class="qo-l">Jam Puncak</div><div class="qo-v">19.00</div><div class="card-sub">134 order selesai dalam sebulan</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE: INVENTORY ==================== -->
+    <section class="page" id="page-inventory">
+      <h2 style="font-size:21px">Inventory</h2>
+      <p style="color:var(--muted);margin:4px 0 14px">Snapshot stok per 30 September 2026 — 12 bahan × 2 cabang. Status kritis bila stok di bawah 50% titik reorder.</p>
+      <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr)" id="invKpis"></div>
+      <div class="pills" id="invPills">
+        <button class="pill active" data-icat="all">Semua</button>
+        <button class="pill" data-icat="Noodle packs">Noodle packs</button>
+        <button class="pill" data-icat="Protein">Protein</button>
+        <button class="pill" data-icat="Produce">Produce</button>
+        <button class="pill" data-icat="Dairy">Dairy</button>
+        <button class="pill" data-icat="Seasoning">Seasoning</button>
+        <button class="pill" data-icat="Pantry">Pantry</button>
+        <button class="pill" data-icat="Beverage">Beverage</button>
+      </div>
+      <div class="split">
+        <div class="card" style="padding:6px 10px;overflow-x:auto">
+          <table>
+            <thead><tr><th>Bahan</th><th>Cabang</th><th>Kategori</th><th class="num">Stok</th><th class="num">Reorder</th><th>Status</th><th></th></tr></thead>
+            <tbody id="invTbody"></tbody>
+          </table>
+          <div class="empty-note" id="invEmpty" style="display:none">Tidak ada bahan pada kategori ini yang cocok dengan pencarian.</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="card">
+            <h2>Ringkasan Stok</h2>
+            <p class="card-sub">Ikut berubah mengikuti filter kategori &amp; isi ulang</p>
+            <div class="chart-wrap" id="invDonut" style="max-width:230px;margin:12px auto 0"></div>
+            <div class="legend" id="invDonutLegend" style="justify-content:center"></div>
+          </div>
+          <div class="card" style="background:var(--amberbg);border-color:#EAD9A0">
+            <h2 style="color:var(--amber)">Perlu Tindakan</h2>
+            <p style="font-size:13.5px;margin:6px 0 12px">Noodles hampir habis di kedua cabang — B001 tersisa 11,96 pack dan B002 16,71 pack, jauh di bawah titik reorder 35 pack.</p>
+            <button class="btn soy" id="btnPO">Buat Pesanan Pembelian</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE: SALES / REPORTS ==================== -->
+    <section class="page" id="page-sales">
+      <h2 style="font-size:21px">Sales &amp; Reports</h2>
+      <p style="color:var(--muted);margin:4px 0 0">Laporan penjualan September 2026. Filter global di Dashboard ikut berlaku di halaman ini.</p>
+      <p class="filter-note" id="salesFilterNote" style="margin-left:0"></p>
+      <div class="kpi-grid" style="grid-template-columns:repeat(5,1fr)" id="salesKpis"></div>
+
+      <div class="card" style="margin-top:16px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
+          <div><h2 id="revChartTitle">Pendapatan Harian — September 2026</h2><p class="card-sub">Pendapatan order Selesai per hari (Rp)</p></div>
+          <div class="seg" id="revModeSeg">
+            <button data-rmode="daily" class="active">Harian</button>
+            <button data-rmode="weekly">Mingguan</button>
+          </div>
+        </div>
+        <div class="chart-wrap" id="revChart" style="margin-top:12px"></div>
+      </div>
+
+      <div class="grid" style="grid-template-columns:1fr 1.9fr;margin-top:14px" id="salesMid">
+        <div class="card">
+          <h2>Penjualan per Kategori</h2>
+          <p class="card-sub">Klik segmen untuk memfilter tabel Item Terlaris</p>
+          <div class="chart-wrap" id="catDonut" style="max-width:250px;margin:12px auto 0"></div>
+          <div class="legend" id="catDonutLegend"></div>
+          <div id="catFilterNote" style="margin-top:8px"></div>
+        </div>
+        <div class="card" style="padding:6px 10px;overflow-x:auto">
+          <div style="padding:12px 8px 4px"><h2>Item Terlaris</h2><p class="card-sub">10 menu dengan pendapatan tertinggi, Sep 2026</p></div>
+          <table>
+            <thead><tr><th>Menu</th><th>Kategori</th><th class="num">Terjual</th><th class="num">Pendapatan</th></tr></thead>
+            <tbody id="topTbody"></tbody>
+          </table>
+          <div class="empty-note" id="topEmpty" style="display:none">Tidak ada menu pada kategori terpilih di 10 besar.</div>
+        </div>
+      </div>
+
+      <div class="grid" style="grid-template-columns:1.9fr 1fr;margin-top:14px" id="salesMid2">
+        <div class="card">
+          <h2>Tren Order — Dine-in vs Takeaway per Minggu</h2>
+          <p class="card-sub">Order selesai per minggu, Sep 2026 (total Dine-in 596 • Takeaway 284)</p>
+          <div class="chart-wrap" id="trendChart" style="margin-top:12px"></div>
+          <div class="legend"><span><i style="background:#542333"></i>Dine-in</span><span><i style="background:#A96D78"></i>Takeaway</span></div>
+        </div>
+        <div class="card">
+          <h2>Cabang Berkinerja Terbaik</h2>
+          <div class="detail-list">
+            <div class="dl-row"><span class="dl-k">B001 — Padang Center</span><b id="sbRevB001">Rp 36.708.000</b></div>
+            <div class="dl-row"><span class="dl-k">Order / AOV B001</span><b id="sbOrdB001">476 order • Rp 77.118</b></div>
+            <div class="dl-row"><span class="dl-k">B002 — Padang Campus</span><b id="sbRevB002">Rp 29.726.000</b></div>
+            <div class="dl-row"><span class="dl-k">Order / AOV B002</span><b id="sbOrdB002">400 order • Rp 74.315</b></div>
+          </div>
+          <div class="progress" style="margin-top:14px"><i id="sbBar" style="width:55.3%;background:var(--chili)"></i></div>
+          <p class="card-sub" style="margin-top:6px" id="sbNote">B001 menyumbang 55,3% pendapatan — cabang utama tetap yang terkuat, AOV-nya juga lebih tinggi Rp 2.803.</p>
+        </div>
+      </div>
+
+      <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:14px" id="salesMid3">
+        <div class="card">
+          <h2>Ulasan Pelanggan</h2>
+          <p class="card-sub">299 ulasan • rata-rata <b>3,95 / 5</b></p>
+          <div id="ratingBars"></div>
+          <blockquote class="quote">“Enak, mungkin bisa sedikit lebih cepat.”</blockquote>
+          <blockquote class="quote">“Waktu tunggu agak lama.”</blockquote>
+          <blockquote class="quote">“Pelayanan cepat, bakal balik lagi.”</blockquote>
+        </div>
+        <div class="card">
+          <h2>Wawasan &amp; Saran</h2>
+          <div class="activity-list">
+            <button class="qo" data-goto="kitchen" style="margin-top:10px"><div class="qo-l">Dapur</div><p style="margin:4px 0 0;font-size:13.5px">174 order terlambat (19,9%) — tambah staf dapur pukul 18.00–20.00, terutama B001 (25,0% terlambat vs 13,8% di B002).</p></button>
+            <button class="qo" data-goto="inventory" style="margin-top:10px"><div class="qo-l">Inventaris</div><p style="margin:4px 0 0;font-size:13.5px">Stok Noodles kritis di kedua cabang — buat pesanan pembelian sebelum stok habis.</p></button>
+            <button class="qo" data-goto="foodcost" style="margin-top:10px"><div class="qo-l">Biaya Bahan</div><p style="margin:4px 0 0;font-size:13.5px">Margin keseluruhan sehat 56,8%; Beverages bermargin tertinggi — dorong bundling minuman.</p></button>
+            <button class="qo" data-goto="tables" style="margin-top:10px"><div class="qo-l">Meja</div><p style="margin:4px 0 0;font-size:13.5px">Meja kapasitas 2 di B001 paling padat (T01 33×) — pertimbangkan menambah meja kecil.</p></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE: FOOD COST & PROFIT ==================== -->
+    <section class="page" id="page-foodcost">
+      <h2 style="font-size:21px">Food Cost &amp; Profit</h2>
+      <p style="color:var(--muted);margin:4px 0 0">Analisis biaya bahan per menu — hanya biaya bahan, tanpa biaya tenaga kerja/overhead (tidak ada di dataset).</p>
+      <div class="pills" id="fcTabs">
+        <button class="pill active" data-fctab="overview">Ringkasan</button>
+        <button class="pill" data-fctab="menu">Item Menu</button>
+        <button class="pill" data-fctab="ingredients">Bahan</button>
+        <button class="pill" data-fctab="analysis">Analisis Biaya</button>
+      </div>
+
+      <div id="fc-overview">
+        <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr)">
+          <div class="kpi"><div class="k-head"><span class="k-label">Total Penjualan</span></div><div class="k-value">Rp 66.434.000</div><div class="k-sub">pendapatan order Selesai, Sep 2026</div></div>
+          <div class="kpi"><div class="k-head"><span class="k-label">Total Biaya Bahan</span></div><div class="k-value">Rp 28.732.500</div><div class="k-sub">43,2% dari penjualan</div><div class="progress"><i style="width:43.2%;background:var(--chili)"></i></div></div>
+          <div class="kpi"><div class="k-head"><span class="k-label">Margin Keuntungan</span></div><div class="k-value">56,8%</div><div class="k-sub">di atas target internal 25%</div><div class="progress"><i style="width:56.8%"></i></div></div>
+          <div class="kpi"><div class="k-head"><span class="k-label">Laba Kotor</span></div><div class="k-value">Rp 37.701.500</div><div class="k-sub">penjualan − biaya bahan</div></div>
+        </div>
+        <div class="grid" style="grid-template-columns:1.9fr 1fr;margin-top:14px" id="fcOvGrid">
+          <div class="card">
+            <h2>Penjualan vs Biaya Bahan — Harian</h2>
+            <p class="card-sub">Biaya bahan harian = 43,2% dari penjualan harian (rasio agregat Sep 2026)</p>
+            <div class="chart-wrap" id="fcLineChart" style="margin-top:12px"></div>
+            <div class="legend"><span><i style="background:#542333"></i>Penjualan</span><span><i style="background:#A96D78"></i>Biaya Bahan</span></div>
+          </div>
+          <div class="card">
+            <h2>Rincian Biaya</h2>
+            <p class="card-sub">Biaya bahan per kategori menu</p>
+            <div class="chart-wrap" id="fcDonut" style="max-width:250px;margin:12px auto 0"></div>
+            <div class="legend" id="fcDonutLegend"></div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:14px">
+          <h2>Insight Pintar</h2>
+          <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:10px" id="fcInsights">
+            <div style="background:var(--olivebg);border-radius:12px;padding:14px"><b>Aman — tidak ada menu di bawah target margin 25%</b><p style="margin:4px 0 0;font-size:13.5px">Margin terendah pun 51,2% (Beef Bulgogi), jauh di atas ambang 25%.</p></div>
+            <div style="background:var(--amberbg);border-radius:12px;padding:14px"><b>Beef Bulgogi biaya bahan tertinggi</b><p style="margin:4px 0 0;font-size:13.5px">Rp 20.500 per porsi dengan margin 51,2% — pantau harga daging sapi.</p></div>
+            <div style="background:#FBF7EF;border-radius:12px;padding:14px"><b>Beverages margin tertinggi</b><p style="margin:4px 0 0;font-size:13.5px">Lemon Tea 73,3% dan Lychee Tea 72,2% — dorong bundling minuman dengan mie.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="fc-menu" style="display:none">
+        <div class="pills" id="fcMenuPills" style="margin-top:2px">
+          <button class="pill active" data-fcfilter="all">Semua Item</button>
+          <button class="pill" data-fcfilter="top">Profit Tertinggi</button>
+          <button class="pill" data-fcfilter="low">Margin Terendah</button>
+        </div>
+        <div class="card" style="padding:6px 10px;overflow-x:auto">
+          <table>
+            <thead><tr><th>Menu</th><th>Kategori</th><th class="num">Harga Jual</th><th class="num">Biaya Bahan</th><th class="num">Laba / Porsi</th><th style="min-width:170px">Margin</th></tr></thead>
+            <tbody id="fcTbody"></tbody>
+          </table>
+          <p class="card-sub" style="padding:10px 8px">Profit Tertinggi = 8 margin tertinggi • Margin Terendah = 8 margin terendah dari 25 menu.</p>
+        </div>
+      </div>
+
+      <div id="fc-ingredients" style="display:none">
+        <div class="card" style="padding:6px 10px;overflow-x:auto">
+          <div style="padding:12px 8px 4px"><h2>Bahan — Ringkasan 12 Bahan</h2><p class="card-sub">Stok gabungan dua cabang per 30 Sep 2026 (detail per cabang ada di halaman Inventory)</p></div>
+          <table>
+            <thead><tr><th>Bahan</th><th>Kategori</th><th class="num">Stok B001</th><th class="num">Stok B002</th><th class="num">Titik Reorder</th><th>Status</th></tr></thead>
+            <tbody id="fcIngTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="fc-analysis" style="display:none">
+        <div class="grid" style="grid-template-columns:1fr 1fr" id="fcAnGrid">
+          <div class="card">
+            <h2>Rasio Biaya Bahan per Kategori</h2>
+            <p class="card-sub">Biaya bahan ÷ penjualan per kategori — semakin rendah semakin efisien</p>
+            <div id="fcCatBars" style="margin-top:8px"></div>
+          </div>
+          <div class="card">
+            <h2>Analisis Biaya</h2>
+            <div class="detail-list">
+              <div class="dl-row"><span class="dl-k">Rasio biaya bahan keseluruhan</span><b>43,2%</b></div>
+              <div class="dl-row"><span class="dl-k">Kategori paling efisien</span><b>Beverages (32,7%)</b></div>
+              <div class="dl-row"><span class="dl-k">Kategori paling boros</span><b>Korean Noodles (45,6%)</b></div>
+              <div class="dl-row"><span class="dl-k">Menu margin tertinggi</span><b>Lemon Tea — 73,3%</b></div>
+              <div class="dl-row"><span class="dl-k">Menu margin terendah</span><b>Beef Bulgogi — 51,2%</b></div>
+              <div class="dl-row"><span class="dl-k">Menu di bawah target 25%</span><b>Tidak ada</b></div>
+            </div>
+            <p style="font-size:13.5px;margin-top:12px">Seluruh 25 menu berada di atas target margin 25%. Risiko utama bukan margin per menu, melainkan harga bahan protein: Beef Bulgogi memakai biaya bahan Rp 20.500/porsi, tertinggi di menu. Menjaga rasio Korean Noodles (kategori pendapatan terbesar, 31%) di bawah 45% akan mengangkat margin keseluruhan paling besar.</p>
+            <button class="btn olive" data-goto="inventory" style="margin-top:6px">Cek Stok Bahan</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /main -->
+</div><!-- /layout -->
+
+<!-- ==================== MODAL NEW ORDER ==================== -->
+<div class="modal-back" id="orderModalBack">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <h2 id="modalTitle">Order Baru</h2>
+      <button class="btn ghost small" id="modalClose">Tutup ✕</button>
+    </div>
+    <p class="card-sub">Order baru akan masuk ke tabel Orders, menambah KPI, dan tercatat di Aktivitas Terbaru.</p>
+    <div class="f-2">
+      <div class="f-row"><label for="noBranch">Cabang</label><select id="noBranch"><option value="B001">B001 — Padang Center</option><option value="B002">B002 — Padang Campus</option></select></div>
+      <div class="f-row"><label for="noTable">Meja / Tipe</label><select id="noTable"></select></div>
+    </div>
+    <div class="f-row"><label for="noMenu">Menu</label><select id="noMenu"></select></div>
+    <div class="f-2">
+      <div class="f-row"><label for="noQty">Jumlah</label><input type="number" id="noQty" value="1" min="1" max="50"/></div>
+      <div class="f-row"><label for="noPay">Pembayaran</label><select id="noPay"><option>QRIS</option><option>Cash</option><option>Debit</option></select></div>
+    </div>
+    <div class="f-row" style="background:#FBF7EF;border-radius:10px;padding:12px 14px">
+      <span style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)">Total</span>
+      <div style="font-size:21px;font-weight:800" id="noTotal">Rp 0</div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:16px;justify-content:flex-end">
+      <button class="btn ghost" id="modalCancel">Batal</button>
+      <button class="btn" id="modalSave">Simpan Order</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ================= DATA (dataset NOODLISM, Sep 2026) ================= */
+var DAILY_TOTAL=[2544000,1676000,2308000,1908000,2583000,2522000,2119000,1782000,1985000,2455000,2006000,2962000,2480000,1972000,2578000,2212000,2148000,2103000,2661000,1950000,2009000,2089000,1865000,1752000,2327000,2319000,2384000,2245000,2399000,2091000];
+var DAILY_B001=[1302000,931000,1283000,1274000,1752000,1084000,995000,965000,1094000,1049000,1167000,1758000,960000,1153000,1517000,1482000,1331000,1492000,1615000,1162000,856000,1447000,1124000,914000,1316000,1650000,1262000,726000,1222000,825000];
+var DAILY_B002=[1242000,745000,1025000,634000,831000,1438000,1124000,817000,891000,1406000,839000,1204000,1520000,819000,1061000,730000,817000,611000,1046000,788000,1153000,642000,741000,838000,1011000,669000,1122000,1519000,1177000,1266000];
+var HOURLY_LABELS=["11","12","13","14","15","16","17","18","19","20","21"];
+var HOURLY_SEP=[71,93,82,84,33,28,64,100,134,113,74];
+var HOURLY_TODAY=[3,4,4,3,1,1,2,4,5,4,3];
+var CAT_SALES=[["Korean Noodles",20599000],["Indomie Series",14160000],["Japanese Noodles",9088000],["Side Dish",8393000],["Beverages",7866000],["Indonesian Noodles",6328000]];
+var CAT_COST=[["Korean Noodles",9386500],["Indomie Series",6272000],["Japanese Noodles",4088000],["Side Dish",3661500],["Beverages",2570000],["Indonesian Noodles",2754500]];
+var CAT_COLORS={"Korean Noodles":"#542333","Indomie Series":"#C6A15B","Japanese Noodles":"#A96D78","Side Dish":"#542333","Beverages":"#D9B98A","Indonesian Noodles":"#8C5A68"};
+var MENU=[
+["Korean Spicy Ramyeon","Korean Noodles",35000,15200],["Jajangmyeon","Korean Noodles",38000,16800],["Buldak Creamy","Korean Noodles",35000,15500],["Cheese Tteok-Ramyeon","Korean Noodles",40000,18200],["Kimchi Ramyeon","Korean Noodles",36000,15800],
+["Indomie Carbonara","Indomie Series",25000,10800],["Indomie Geprek","Indomie Series",28000,13500],["Indomie Chili Oil","Indomie Series",23000,10200],["Indomie Tek-Tek","Indomie Series",25000,11000],["Indomie Kuah Susu","Indomie Series",25000,11200],
+["Chicken Shoyu Ramen","Japanese Noodles",38000,16500],["Spicy Miso Ramen","Japanese Noodles",42000,18500],["Tonkotsu Ramen","Japanese Noodles",45000,19800],
+["Mie Goreng Jawa","Indonesian Noodles",28000,12400],["Mie Godok Jawa","Indonesian Noodles",28000,12300],["Mie Aceh","Indonesian Noodles",30000,13400],
+["Beef Bulgogi","Side Dish",42000,20500],["Korean Soy Garlic Wings","Side Dish",35000,15600],["Chicken Karaage","Side Dish",28000,12600],["Korean Fried Chicken","Side Dish",28000,13000],["Gyoza","Side Dish",25000,11300],["Crispy Enoki","Side Dish",18000,7900],
+["Lemon Tea","Beverages",15000,4000],["Lychee Tea","Beverages",15000,4170],["Matcha Latte","Beverages",25000,9000]];
+var MENU_CAT={}; MENU.forEach(function(m){MENU_CAT[m[0]]=m[1];});
+var MENU_PRICE={}; MENU.forEach(function(m){MENU_PRICE[m[0]]=m[2];});
+var MENU_COST={}; MENU.forEach(function(m){MENU_COST[m[0]]=m[3];});
+var TOP_SELLING=[["Chicken Shoyu Ramen","Japanese Noodles",122,4636000],["Spicy Miso Ramen","Japanese Noodles",106,4452000],["Korean Spicy Ramyeon","Korean Noodles",123,4305000],["Mie Goreng Jawa","Indonesian Noodles",141,3948000],["Buldak Creamy","Korean Noodles",105,3675000],["Indomie Carbonara","Indomie Series",143,3575000],["Jajangmyeon","Korean Noodles",94,3572000],["Korean Soy Garlic Wings","Side Dish",93,3255000],["Beef Bulgogi","Side Dish",76,3192000],["Indomie Geprek","Indomie Series",103,2884000]];
+var ORDERS=[
+{id:"ORD00898",time:"21:38",branch:"B002",table:"T01",type:"Dine-in",pay:"QRIS",prep:9,total:149000,items:[["Jajangmyeon",2],["Indomie Chili Oil",1],["Indomie Tek-Tek",2]]},
+{id:"ORD00878",time:"21:37",branch:"B002",table:"T01",type:"Dine-in",pay:"Cash",prep:11,total:124000,items:[["Beef Bulgogi",2],["Cheese Tteok-Ramyeon",1]]},
+{id:"ORD00882",time:"21:27",branch:"B002",table:"T01",type:"Dine-in",pay:"Debit",prep:12,total:60000,items:[["Korean Spicy Ramyeon",1],["Indomie Kuah Susu",1]]},
+{id:"ORD00900",time:"21:06",branch:"B001",table:"T04",type:"Dine-in",pay:"Cash",prep:8,total:116000,items:[["Mie Godok Jawa",2],["Korean Spicy Ramyeon",1],["Matcha Latte",1]]},
+{id:"ORD00885",time:"20:50",branch:"B001",table:"T06",type:"Dine-in",pay:"Cash",prep:11,total:63000,items:[["Jajangmyeon",1],["Matcha Latte",1]]},
+{id:"ORD00899",time:"19:41",branch:"B001",table:"T02",type:"Dine-in",pay:"Cash",prep:9,total:116000,items:[["Jajangmyeon",1],["Chicken Karaage",1],["Lychee Tea",1],["Korean Soy Garlic Wings",1]]},
+{id:"ORD00884",time:"19:37",branch:"B001",table:"T03",type:"Dine-in",pay:"QRIS",prep:13,total:38000,items:[["Chicken Shoyu Ramen",1]]},
+{id:"ORD00889",time:"19:21",branch:"B001",table:"-",type:"Takeaway",pay:"QRIS",prep:11,total:53000,items:[["Indomie Tek-Tek",1],["Mie Goreng Jawa",1]]},
+{id:"ORD00886",time:"19:19",branch:"B002",table:"-",type:"Takeaway",pay:"QRIS",prep:17,total:68000,items:[["Mie Godok Jawa",1],["Lychee Tea",1],["Gyoza",1]]},
+{id:"ORD00875",time:"19:04",branch:"B001",table:"T12",type:"Dine-in",pay:"Cash",prep:7,total:80000,items:[["Lemon Tea",1],["Beef Bulgogi",1],["Indomie Chili Oil",1]]},
+{id:"ORD00880",time:"19:01",branch:"B002",table:"T02",type:"Dine-in",pay:"QRIS",prep:5,total:28000,items:[["Mie Godok Jawa",1]]},
+{id:"ORD00881",time:"18:30",branch:"B002",table:"T11",type:"Dine-in",pay:"QRIS",prep:13,total:78000,items:[["Indomie Kuah Susu",2],["Korean Fried Chicken",1]]},
+{id:"ORD00888",time:"18:28",branch:"B002",table:"-",type:"Takeaway",pay:"QRIS",prep:21,total:53000,items:[["Lemon Tea",1],["Jajangmyeon",1]]},
+{id:"ORD00897",time:"18:05",branch:"B002",table:"-",type:"Takeaway",pay:"QRIS",prep:17,total:61000,items:[["Indomie Carbonara",1],["Crispy Enoki",2]]}];
+var TABLE_USE={B001:[33,31,30,31,28,30,23,22,21,23,24,25],B002:[29,32,15,26,17,24,25,18,19,21,19,30]};
+var INV=[
+["Noodles","B001","Noodle packs",11.96,35,"pack"],["Beef","B001","Protein",7.11,3,"kg"],["Cheese","B001","Dairy",9.85,1.5,"kg"],["Miso Paste","B001","Seasoning",10.03,1.5,"kg"],["Tea","B001","Beverage",12.21,3,"kg"],["Chili","B001","Seasoning",17.49,2,"kg"],["Soy Sauce","B001","Seasoning",20.37,2,"liter"],["Vegetables","B001","Produce",22.22,6,"kg"],["Chicken","B001","Protein",22.39,6,"kg"],["Cooking Oil","B001","Pantry",26.85,4,"liter"],["Milk","B001","Dairy",28.24,4,"liter"],["Eggs","B001","Produce",123.02,55,"pcs"],
+["Noodles","B002","Noodle packs",16.71,35,"pack"],["Tea","B002","Beverage",4.13,3,"kg"],["Milk","B002","Dairy",7.28,4,"liter"],["Cheese","B002","Dairy",7.54,1.5,"kg"],["Miso Paste","B002","Seasoning",10.80,1.5,"kg"],["Soy Sauce","B002","Seasoning",11.28,2,"liter"],["Chili","B002","Seasoning",11.36,2,"kg"],["Cooking Oil","B002","Pantry",13.40,4,"liter"],["Beef","B002","Protein",16.67,3,"kg"],["Chicken","B002","Protein",19.37,6,"kg"],["Vegetables","B002","Produce",28.76,6,"kg"],["Eggs","B002","Produce",96.54,55,"pcs"]];
+var RATINGS=[[5,107],[4,116],[3,41],[2,23],[1,12]];
+var STATIONS=["Korean Noodles","Indomie Series","Japanese Noodles","Indonesian Noodles","Side Dish","Beverages"];
+/* v5: 876 order Completed mentah — [hari, cabang(0=B001,1=B002), tipe(0=Dine-in,1=Takeaway), prep, revenue, food_cost, catRev[6], catCost[6], rating|null] */
+var CAT_NAMES=["Korean Noodles","Indomie Series","Japanese Noodles","Indonesian Noodles","Side Dish","Beverages"];
+var ORDERS_V5=[[1,1,0,5,15000,4000,[0,0,0,0,0,15000],[0,0,0,0,0,4000],null],[1,1,0,13,114000,51000,[38000,0,76000,0,0,0],[17000,0,34000,0,0,0],null],[1,1,0,8,135000,62000,[84000,0,0,28000,0,23000],[41000,0,0,12500,0,8500],null],[1,0,0,14,151000,73000,[126000,0,0,0,25000,0],[61500,0,0,0,11500,0],null],[1,0,0,11,81000,34000,[35000,28000,0,0,0,18000],[15500,13500,0,0,0,5000],null],[1,1,0,9,106000,45000,[35000,0,0,56000,0,15000],[16000,0,0,25000,0,4000],null],[1,1,0,16,82000,39000,[82000,0,0,0,0,0],[39000,0,0,0,0,0],5],[1,0,0,8,131000,56500,[35000,73000,0,0,0,23000],[15500,32500,0,0,0,8500],2],[1,0,1,16,128000,52500,[35000,50000,0,28000,0,15000],[15500,21000,0,12000,0,4000],null],[1,1,1,13,109000,45000,[38000,25000,0,28000,0,18000],[17000,11000,0,12000,0,5000],4],[1,1,0,7,50000,21000,[0,50000,0,0,0,0],[0,21000,0,0,0,0],null],[1,0,0,22,86000,36000,[0,50000,0,0,36000,0],[0,21000,0,0,15000,0],null],[1,0,1,13,18000,7000,[0,0,0,0,18000,0],[0,0,0,0,7000,0],3],[1,0,1,11,74000,32000,[0,0,38000,0,36000,0],[0,0,17000,0,15000,0],null],[1,0,0,22,73000,32500,[35000,0,38000,0,0,0],[15500,0,17000,0,0,0],null],[1,1,1,6,53000,22500,[0,25000,0,28000,0,0],[0,10500,0,12000,0,0],4],[1,1,1,5,84000,39500,[42000,0,42000,0,0,0],[20500,0,19000,0,0,0],null],[1,0,0,10,38000,17000,[0,0,38000,0,0,0],[0,0,17000,0,0,0],null],[1,1,0,14,38000,17000,[38000,0,0,0,0,0],[17000,0,0,0,0,0],null],[1,0,1,15,121000,56000,[40000,81000,0,0,0,0],[18500,37500,0,0,0,0],3],[1,1,0,8,45000,19000,[0,23000,0,0,22000,0],[0,9500,0,0,9500,0],null],[1,1,0,11,88000,39500,[0,28000,42000,0,18000,0],[0,13500,19000,0,7000,0],null],[1,1,0,10,136000,62000,[70000,28000,38000,0,0,0],[31500,13500,17000,0,0,0],4],[1,0,1,17,91000,40000,[38000,25000,0,28000,0,0],[17000,11000,0,12000,0,0],null],[1,1,0,6,56000,22000,[38000,0,0,0,0,18000],[17000,0,0,0,0,5000],null],[1,0,0,12,182000,78000,[76000,0,0,0,56000,50000],[34000,0,0,0,26000,18000],5],[1,0,1,11,70000,31000,[0,0,42000,28000,0,0],[0,0,19000,12000,0,0],null],[1,0,1,16,58000,19500,[0,0,0,0,22000,36000],[0,0,0,0,9500,10000],null],[1,1,0,8,131000,55000,[0,53000,0,0,28000,50000],[0,24000,0,0,13000,18000],null],[2,1,0,18,38000,17000,[38000,0,0,0,0,0],[17000,0,0,0,0,0],null],[2,1,1,10,88000,39000,[70000,0,0,0,18000,0],[31500,0,0,0,7500,0],null],[2,0,1,8,35000,15500,[35000,0,0,0,0,0],[15500,0,0,0,0,0],3],[2,0,0,9,65000,30000,[40000,25000,0,0,0,0],[18500,11500,0,0,0,0],null],[2,1,0,10,163000,76000,[40000,81000,42000,0,0,0],[18500,38500,19000,0,0,0],null],[2,1,0,5,18000,7500,[0,0,0,0,18000,0],[0,0,0,0,7500,0],3],[2,0,0,8,137000,59000,[35000,0,84000,0,0,18000],[16000,0,38000,0,0,5000],5],[2,0,1,9,43000,16500,[0,0,0,0,25000,18000],[0,0,0,0,11500,5000],3],[2,1,0,11,50000,21000,[0,50000,0,0,0,0],[0,21000,0,0,0,0],5],[2,0,1,16,22000,9500,[0,0,0,0,22000,0],[0,0,0,0,9500,0],4],[2,0,0,5,48000,17500,[0,0,0,0,0,48000],[0,0,0,0,0,17500],null],[2,1,1,13,18000,7500,[0,0,0,0,18000,0],[0,0,0,0,7500,0],null],[2,0,1,14,84000,39500,[42000,0,42000,0,0,0],[20500,0,19000,0,0,0],null],[2,0,0,15,38000,17000,[0,0,38000,0,0,0],[0,0,17000,0,0,0],null],[2,0,0,6,40000,18500,[40000,0,0,0,0,0],[18500,0,0,0,0,0],null],[2,1,0,9,53000,23500,[0,25000,0,28000,0,0],[0,11000,0,12500,0,0],null],[2,0,1,20,36000,12500,[0,0,0,0,18000,18000],[0,0,0,0,7500,5000],null],[2,1,1,12,58000,25500,[40000,0,0,0,18000,0],[18500,0,0,0,7000,0],null],[2,0,1,11,61000,25500,[0,25000,0,0,36000,0],[0,10500,0,0,15000,0],null],[2,1,0,5,48000,19000,[0,25000,0,0,0,23000],[0,10500,0,0,0,8500],null],[2,1,1,13,93000,43500,[42000,51000,0,0,0,0],[20500,23000,0,0,0,0],null],[2,0,0,6,119000,54000,[35000,0,84000,0,0,0],[16000,0,38000,0,0,0],4],[2,0,0,5,95000,42500,[70000,25000,0,0,0,0],[31000,11500,0,0,0,0],null],[2,1,1,13,93000,36500,[35000,0,0,0,28000,30000],[15500,0,0,0,13000,8000],null],[2,0,1,15,58000,24500,[35000,0,0,0,0,23000],[16000,0,0,0,0,8500],null],[2,0,0,11,50000,22500,[0,50000,0,0,0,0],[0,22500,0,0,0,0],5],[2,1,0,11,25000,10500,[0,25000,0,0,0,0],[0,10500,0,0,0,0],null],[3,0,1,13,74000,31000,[0,23000,0,0,28000,23000],[0,9500,0,0,13000,8500],null],[3,0,0,9,105000,46500,[105000,0,0,0,0,0],[46500,0,0,0,0,0],null],[3,0,0,13,156000,67500,[0,50000,0,84000,22000,0],[0,22000,0,36000,9500,0],null],[3,0,0,8,45000,12000,[0,0,0,0,0,45000],[0,0,0,0,0,12000],null],[3,0,0,13,53000,20500,[35000,0,0,0,0,18000],[15500,0,0,0,0,5000],null],[3,1,0,12,100000,46000,[75000,25000,0,0,0,0],[34500,11500,0,0,0,0],null],[3,0,1,18,113000,51000,[35000,50000,0,28000,0,0],[15500,23000,0,12500,0,0],null],[3,0,0,14,139000,61000,[78000,0,38000,0,0,23000],[35500,0,17000,0,0,8500],null],[3,1,0,10,105000,47000,[35000,0,42000,28000,0,0],[15500,0,19000,12500,0,0],null],[3,1,0,15,84000,38000,[0,0,84000,0,0,0],[0,0,38000,0,0,0],null],[3,1,0,9,81000,36000,[0,25000,0,56000,0,0],[0,11000,0,25000,0,0],null],[3,1,0,15,53000,20500,[35000,0,0,0,0,18000],[15500,0,0,0,0,5000],null],[3,0,1,14,114000,50000,[70000,0,0,0,44000,0],[31000,0,0,0,19000,0],null],[3,0,1,13,23000,8500,[0,0,0,0,0,23000],[0,0,0,0,0,8500],null],[3,0,1,8,66000,30000,[0,0,38000,0,28000,0],[0,0,17000,0,13000,0],null],[3,0,0,5,145000,66000,[42000,75000,0,28000,0,0],[20500,33000,0,12500,0,0],null],[3,1,1,13,180000,79500,[105000,75000,0,0,0,0],[46500,33000,0,0,0,0],null],[3,1,0,15,53000,24500,[0,25000,0,0,28000,0],[0,11500,0,0,13000,0],null],[3,0,0,8,79000,35000,[35000,0,0,0,44000,0],[16000,0,0,0,19000,0],4],[3,1,1,13,28000,12000,[0,0,0,28000,0,0],[0,0,0,12000,0,0],null],[3,0,0,7,25000,11000,[0,25000,0,0,0,0],[0,11000,0,0,0,0],null],[3,1,0,5,28000,13500,[0,28000,0,0,0,0],[0,13500,0,0,0,0],null],[3,1,0,10,113000,50000,[70000,25000,0,0,18000,0],[32000,10500,0,0,7500,0],2],[3,1,0,5,18000,7000,[0,0,0,0,18000,0],[0,0,0,0,7000,0],null],[3,0,0,9,65000,27500,[0,0,42000,0,0,23000],[0,0,19000,0,0,8500],1],[3,1,0,13,35000,15500,[35000,0,0,0,0,0],[15500,0,0,0,0,0],2],[3,1,1,14,35000,15500,[35000,0,0,0,0,0],[15500,0,0,0,0,0],null],[3,1,0,9,112000,48000,[0,0,76000,0,36000,0],[0,0,34000,0,14000,0],null],[3,0,1,8,81000,35500,[0,25000,0,56000,0,0],[0,11500,0,24000,0,0],null],[4,1,0,17,45000,17500,[0,23000,0,0,0,22000],[0,9500,0,0,0,8000],null],[4,0,0,12,53000,16500,[0,0,0,0,0,53000],[0,0,0,0,0,16500],4],[4,0,0,16,58000,25500,[35000,23000,0,0,0,0],[16000,9500,0,0,0,0],null],[4,0,0,19,35000,15500,[35000,0,0,0,0,0],[15500,0,0,0,0,0],null],[4,1,0,11,92000,41000,[0,50000,42000,0,0,0],[0,22000,19000,0,0,0],null],[4,0,0,11,70000,31000,[70000,0,0,0,0,0],[31000,0,0,0,0,0],null],[4,1,0,5,54000,22000,[0,0,0,0,54000,0],[0,0,0,0,22000,0],5],[4,0,0,17,123000,53000,[35000,28000,42000,0,0,18000],[15500,13500,19000,0,0,5000],null],[4,0,0,7,64000,28000,[0,0,0,0,64000,0],[0,0,0,0,28000,0],null],[4,1,0,15,85000,36500,[0,25000,38000,0,0,22000],[0,11500,17000,0,0,8000],2],[4,1,0,19,40000,18500,[40000,0,0,0,0,0],[18500,0,0,0,0,0],null],[4,1,1,8,18000,7500,[0,0,0,0,18000,0],[0,0,0,0,7500,0],3],[4,0,1,6,106000,42000,[0,0,38000,28000,0,40000],[0,0,17000,12000,0,13000],null],[4,0,1,10,40000,18500,[40000,0,0,0,0,0],[18500,0,0,0,0,0],null],[4,1,1,13,53000,24000,[0,53000,0,0,0,0],[0,24000,0,0,0,0],null],[4,0,0,15,107000,47500,[35000,0,0,0,72000,0],[15500,0,0,0,32000,0],null],[4,0,1,10,64000,24000,[0,0,0,0,18000,46000],[0,0,0,0,7000,17000],null],[4,0,0,14,67000,29500,[42000,0,0,0,0,25000],[20500,0,0,0,0,9000],null],[4,0,0,11,53000,21000,[0,0,0,28000,0,25000],[0,0,0,12000,0,9000],null],[4,0,1,12,116000,53500,[35000,0,0,0,81000,0],[16000,0,0,0,37500,0],5],[4,0,0,19,204000,88000,[0,0,160000,0,0,44000],[0,0,72000,0,0,16000],2],[4,1,0,10,53000,23500,[0,25000,0,28000,0,0],[0,11500,0,12000,0,0],null],[4,0,0,6,114000,50500,[0,28000,0,0,86000,0],[0,13500,0,0,37000,0],null],[4,1,0,5,64000,24500,[0,0,0,0,18000,46000],[0,0,0,0,7500,17000],null],[4,1,0,14,67000,30000,[0,25000,42000,0,0,0],[0,11000,19000,0,0,0],null],[4,1,1,14,63000,28000,[35000,0,0,28000,0,0],[16000,0,0,12000,0,0],4],[5,0,1,16,86000,36000,[35000,0,0,28000,0,23000],[15500,0,0,12000,0,8500],2],[5,1,1,15,72000,28500,[0,0,0,0,72000,0],[0,0,0,0,28500,0],null],[5,1,0,9,107000,48000,[35000,0,0,0,72000,0],[15500,0,0,0,32500,0],null],[5,1,1,8,88000,40000,[35000,25000,0,28000,0,0],[16000,11500,0,12500,0,0],4],[5,0,1,21,103000,44500,[0,75000,0,28000,0,0],[0,32000,0,12500,0,0],3],[5,1,0,17,88000,40500,[35000,53000,0,0,0,0],[15500,25000,0,0,0,0],null],[5,1,0,14,67000,30000,[0,25000,42000,0,0,0],[0,11000,19000,0,0,0],null],[5,0,0,11,94000,41500,[0,50000,0,0,44000,0],[0,22500,0,0,19000,0],null],[5,1,0,17,98000,44000,[73000,0,0,0,25000,0],[32500,0,0,0,11500,0],null],[5,0,0,12,60000,27000,[35000,0,0,0,25000,0],[15500,0,0,0,11500,0],2],[5,0,1,13,38000,17000,[38000,0,0,0,0,0],[17000,0,0,0,0,0],null],[5,0,0,12,35000,15500,[35000,0,0,0,0,0],[15500,0,0,0,0,0],null],[5,0,1,11,53000,23000,[0,25000,0,28000,0,0],[0,11000,0,12000,0,0],5],[5,0,0,11,45000,16500,[0,0,0,0,0,45000],[0,0,0,0,0,16500],null],[5,0,0,17,85000,37500,[35000,25000,0,0,25000,0],[15500,10500,0,0,11500,0],null],[5,1,0,10,70000,32000,[70000,0,0,0,0,0],[32000,0,0,0,0,0],null],[5,0,0,12,60000,25000,[35000,0,0,0,0,25000],[16000,0,0,0,0,9000],null],[5,0,1,11,99000,42000,[0,71000,0,28000,0,0],[0,29500,0,12500,0,0],null],[5,0,0,17,99000,43000,[35000,0,42000,0,0,22000],[16000,0,19000,0,0,8000],4],[5,0,1,20,75000,34500,[0,0,0,0,75000,0],[0,0,0,0,34500,0],null],[5,0,1,5,68000,28000,[0,28000,0,0,22000,18000],[0,13500,0,0,9500,5000],4],[5,0,1,15,182000,78000,[76000,25000,0,56000,0,25000],[34000,11000,0,24000,0,9000],null],[5,0,0,14,108000,48000,[108000,0,0,0,0,0],[48000,0,0,0,0,0],null],[5,0,0,20,85000,38000,[35000,25000,0,0,25000,0],[15500,11000,0,0,11500,0],null],[5,0,0,15,112000,47500,[0,28000,38000,0,0,46000],[0,13500,17000,0,0,17000],null],[5,0,0,15,25000,11000,[0,25000,0,0,0,0],[0,11000,0,0,0,0],3],[5,1,1,12,22000,9500,[0,0,0,0,22000,0],[0,0,0,0,9500,0],5],[5,1,0,13,103000,47500,[0,81000,0,0,22000,0],[0,38000,0,0,9500,0],3],[5,1,0,10,53000,23000,[35000,0,0,0,18000,0],[15500,0,0,0,7500,0],null],[5,0,0,8,63000,29000,[35000,28000,0,0,0,0],[15500,13500,0,0,0,0],4],[5,0,0,8,53000,21000,[0,0,38000,0,0,15000],[0,0,17000,0,0,4000],4],[5,1,1,9,63000,28000,[0,25000,38000,0,0,0],[0,11000,17000,0,0,0],null],[5,0,1,15,81000,32500,[0,25000,38000,0,0,18000],[0,10500,17000,0,0,5000],null],[5,0,0,12,43000,16000,[0,25000,0,0,0,18000],[0,11000,0,0,0,5000],null],[6,1,0,17,43000,18000,[0,25000,0,0,18000,0],[0,11000,0,0,7000,0],5],[6,1,1,14,80000,36000,[38000,0,42000,0,0,0],[17000,0,19000,0,0,0],4],[6,0,0,5,103000,41500,[35000,0,0,0,28000,40000],[15500,0,0,0,13000,13000],null],[6,0,0,11,100000,41000,[0,0,0,56000,0,44000],[0,0,0,25000,0,16000],5],[6,1,1,15,95000,43000,[70000,25000,0,0,0,0],[32000,11000,0,0,0,0],null],[6,1,0,10,120000,51500,[0,0,38000,28000,54000,0],[0,0,17000,12000,22500,0],null],[6,1,0,17,120000,49000,[38000,0,0,0,36000,46000],[17000,0,0,0,15000,17000],null],[6,0,0,17,79000,31500,[0,25000,0,0,54000,0],[0,10500,0,0,21000,0],4],[6,1,0,12,63000,28500,[0,25000,38000,0,0,0],[0,11500,17000,0,0,0],null],[6,1,0,16,60000,26500,[0,0,42000,0,18000,0],[0,0,19000,0,7500,0],null],[6,1,1,14,56000,26500,[0,28000,0,0,28000,0],[0,13500,0,0,13000,0],null],[6,0,0,18,76000,33500,[0,23000,0,28000,25000,0],[0,9500,0,12500,11500,0],null],[6,0,0,11,73000,33000,[73000,0,0,0,0,0],[33000,0,0,0,0,0],null],[6,1,0,8,122000,57500,[122000,0,0,0,0,0],[57500,0,0,0,0,0],5],[6,0,0,15,83000,32500,[0,0,42000,0,0,41000],[0,0,19000,0,0,13500],null],[6,0,0,18,144000,63500,[0,50000,76000,0,18000,0],[0,22000,34000,0,7500,0],null],[6,1,0,13,120000,54500,[70000,50000,0,0,0,0],[31500,23000,0,0,0,0],4],[6,1,1,6,104000,42500,[38000,23000,0,28000,0,15000],[17000,9500,0,12000,0,4000],null],[6,0,0,14,25000,10500,[0,25000,0,0,0,0],[0,10500,0,0,0,0],null],[6,0,1,16,22000,8000,[0,0,0,0,0,22000],[0,0,0,0,0,8000],null],[6,0,0,15,43000,16500,[0,25000,0,0,0,18000],[0,11500,0,0,0,5000],4],[6,0,0,21,141000,62500,[105000,0,0,0,36000,0],[47500,0,0,0,15000,0],null],[6,0,0,14,35000,15500,[35000,0,0,0,0,0],[15500,0,0,0,0,0],3],[6,1,0,12,100000,40500,[0,28000,42000,0,0,30000],[0,13500,19000,0,0,8000],3],[6,1,1,17,75000,33000,[0,75000,0,0,0,0],[0,33000,0,0,0,0],null],[6,1,0,14,63000,24000,[0,48000,0,0,0,15000],[0,20000,0,0,0,4000],null],[6,0,0,16,92000,40500,[70000,0,0,0,22000,0],[31000,0,0,0,9500,0],null],[6,1,0,13,55000,17000,[0,0,0,0,0,55000],[0,0,0,0,0,17000],null],[6,1,0,7,60000,26000,[35000,25000,0,0,0,0],[15500,10500,0,0,0,0],null],[6,1,0,14,40000,15500,[0,0,0,0,18000,22000],[0,0,0,0,7500,8000],null],[6,1,1,15,62000,23000,[0,25000,0,0,0,37000],[0,11000,0,0,0,12000],null],[6,0,1,8,50000,23000,[0,50000,0,0,0,0],[0,23000,0,0,0,0],3],[6,0,0,16,18000,7500,[0,0,0,0,18000,0],[0,0,0,0,7500,0],5],[7,0,1,13,53000,23500,[0,0,0,28000,25000,0],[0,0,0,12000,11500,0],4],[7,0,0,10,126000,58000,[70000,0,0,0,56000,0],[32000,0,0,0,26000,0],null],[7,1,0,15,106000,45000,[0,53000,0,28000,0,25000],[0,24000,0,12000,0,9000],null],[7,1,0,15,179000,80500,[0,0,126000,28000,25000,0],[0,0,57000,12000,11500,0],null],[7,0,0,17,25000,10500,[0,25000,0,0,0,0],[0,10500,0,0,0,0],null],[7,1,1,16,87000,35000,[0,23000,0,0,46000,18000],[0,9500,0,0,20500,5000],5],[7,1,0,5,84000,36000,[0,0,0,84000,0,0],[0,0,0,36000,0,0],4],[7,1,0,12,50000,22000,[0,50000,0,0,0,0],[0,22000,0,0,0,0],5],[7,0,1,13,53000,23000,[35000,0,0,0,18000,0],[15500,0,0,0,7500,0],4],[7,1,0,10,35000,15500,[35000,0,0,0,0,0],[15500,0,0,0,0,0],null],[7,1,0,11,23000,8500,[0,0,0,0,0,23000],[0,0,0,0,0,8500],4],[7,1,0,13,35000,15500,[35000,0,0,0,0,0],[15500,0,0,0,0,0],5],[7,0,0,14,98000,43000,[70000,0,0,28000,0,0],[31000,0,0,12000,0,0],3],[7,0,1,10,56000,25000,[0,0,0,56000,0,0],[0,0,0,25000,0,0],5],[7,0,0,13,99000,42000,[35000,46000,0,0,18000,0],[15500,19000,0,0,7500,0],null],[7,1,0,13,137000,60500,[0,25000,0,56000,56000,0],[0,10500,0,24000,26000,0],null],[7,0,0,14,91000,41000,[35000,0,0,56000,0,0],[16000,0,0,25000,0,0],null],[7,1,0,15,96000,44500,[40000,0,0,0,56000,0],[18500,0,0,0,26000,0],null],[7,0,1,6,102000,47500,[77000,0,0,0,25000,0],[36000,0,0,0,11500,0],4],[7,1,1,8,152000,66500,[40000,46000,38000,28000,0,0],[18500,19000,17000,12000,0,0],5],[7,1,0,10,51000,21500,[0,23000,0,28000,0,0],[0,9500,0,12000,0,0],null],[7,0,0,9,67000,30500,[0,25000,42000,0,0,0],[0,11500,19000,0,0,0],null],[7,1,0,16,61000,25500,[0,0,38000,0,0,23000],[0,0,17000,0,0,8500],4],[7,0,0,15,51000,21000,[0,0,0,28000,0,23000],[0,0,0,12500,0,8500],5],[7,0,0,14,74000,29500,[0,0,0,56000,0,18000],[0,0,0,24500,0,5000],null],[7,1,0,17,28000,12500,[0,0,0,28000,0,0],[0,0,0,12500,0,0],null],[7,0,0,12,78000,32000,[38000,0,0,0,18000,22000],[17000,0,0,0,7000,8000],null],[7,0,0,7,22000,8000,[0,0,0,0,0,22000],[0,0,0,0,0,8000],null],[8,0,0,12,15000,4000,[0,0,0,0,0,15000],[0,0,0,0,0,4000],null],[8,0,1,17,55000,19000,[0,25000,0,0,0,30000],[0,11000,0,0,0,8000],null],[8,1,0,5,98000,42000,[80000,0,0,0,0,18000],[37000,0,0,0,0,5000],4],[8,0,1,11,76000,34000,[0,0,76000,0,0,0],[0,0,34000,0,0,0],5],[8,1,1,15,46000,20500,[0,0,0,0,46000,0],[0,0,0,0,20500,0],null],[8,1,0,21,25000,10500,[0,25000,0,0,0,0],[0,10500,0,0,0,0],null],[8,0,1,10,60000,26500,[0,0,42000,0,18000,0],[0,0,19000,0,7500,0],null],[8,0,0,18,117000,54000,[42000,50000,0,0,25000,0],[20500,22000,0,0,11500,0],null],[8,0,1,14,55000,19000,[0,25000,0,0,0,30000],[0,11000,0,0,0,8000],null],[8,0,0,7,43000,18500,[0,25000,0,0,18000,0],[0,11000,0,0,7500,0],null],[8,1,0,7,60000,26000,[35000,25000,0,0,0,0],[15500,10500,0,0,0,0],null],[8,0,0,7,35000,15500,[35000,0,0,0,0,0],[15500,0,0,0,0,0],null],[8,1,0,8,54000,21500,[0,0,0,0,54000,0],[0,0,0,0,21500,0],null],[8,0,0,9,63000,29000,[35000,28000,0,0,0,0],[15500,13500,0,0,0,0],5],[8,1,0,7,78000,33500,[0,50000,0,28000,0,0],[0,21500,0,12000,0,0],4],[8,0,0,15,38000,17000,[0,0,38000,0,0,0],[0,0,17000,0,0,0],null],[8,1,0,18,58000,21500,[0,25000,0,0,18000,15000],[0,10500,0,0,7000,4000],null],[8,0,1,14,197000,86000,[70000,25000,84000,0,0,18000],[32000,11000,38000,0,0,5000],null],[8,1,0,15,25000,10500,[0,25000,0,0,0,0],[0,10500,0,0,0,0],null],[8,0,0,22,61000,25500,[38000,0,0,0,0,23000],[17000,0,0,0,0,8500],2],[8,1,0,8,68000,31500,[40000,0,0,0,28000,0],[18500,0,0,0,13000,0],null],[8,1,0,16,99000,44500,[0,53000,0,28000,18000,0],[0,25000,0,12500,7000,0],null],[8,0,0,9,42000,20500,[42000,0,0,0,0,0],[20500,0,0,0,0,0],null],[8,0,0,11,66000,30500,[0,28000,38000,0,0,0],[0,13500,17000,0,0,0],4],[8,0,1,18,42000,19000,[0,0,42000,0,0,0],[0,0,19000,0,0,0],null],[8,1,1,16,18000,7000,[0,0,0,0,18000,0],[0,0,0,0,7000,0],null],[8,1,0,13,80000,32000,[35000,0,0,0,0,45000],[15500,0,0,0,0,16500],null],[8,1,1,11,108000,38000,[0,0,0,28000,0,80000],[0,0,0,12000,0,26000],2],[9,1,0,9,75000,33500,[0,75000,0,0,0,0],[0,33500,0,0,0,0],null],[9,1,1,18,63000,28000,[40000,23000,0,0,0,0],[18500,9500,0,0,0,0],5],[9,0,1,6,96000,40500,[0,78000,0,0,0,18000],[0,35500,0,0,0,5000],4],[9,1,1,6,130000,60000,[80000,0,0,0,50000,0],[37000,0,0,0,23000,0],null],[9,1,0,16,22000,8000,[0,0,0,0,0,22000],[0,0,0,0,0,8000],null],[9,1,0,15,15000,4000,[0,0,0,0,0,15000],[0,0,0,0,0,4000],null],[9,0,1,16,28000,12000,[0,0,0,28000,0,0],[0,0,0,12000,0,0],null],[9,0,0,5,67000,24500,[0,0,0,0,0,67000],[0,0,0,0,0,24500],null],[9,1,0,9,38000,17000,[0,0,38000,0,0,0],[0,0,17000,0,0,0],5],[9,0,0,13,53000,24000,[0,25000,0,28000,0,0],[0,11500,0,12500,0,0],2],[9,0,0,12,67000,30000,[0,25000,42000,0,0,0],[0,11000,19000,0,0,0],null],[9,0,1,19,95000,43000,[70000,25000,0,0,0,0],[32000,11000,0,0,0,0],null],[9,0,0,17,100000,45000,[75000,25000,0,0,0,0],[34000,11000,0,0,0,0],null],[9,0,1,13,56000,25500,[0,0,0,28000,28000,0],[0,0,0,12500,13000,0],null],[9,1,0,11,102000,43500,[38000,46000,0,0,18000,0],[17000,19000,0,0,7500,0],null],[9,0,0,16,86000,31000,[0,0,0,0,28000,58000],[0,0,0,0,13000,18000],null],[9,0,1,21,43000,18000,[0,25000,0,0,18000,0],[0,10500,0,0,7500,0],5],[9,0,1,12,108000,48000,[70000,0,38000,0,0,0],[31000,0,17000,0,0,0],null],[9,1,0,16,81000,37500,[0,25000,0,0,56000,0],[0,11500,0,0,26000,0],null],[9,1,0,10,74000,27000,[0,0,38000,0,0,36000],[0,0,17000,0,0,10000],5],[9,0,1,9,25000,11000,[0,25000,0,0,0,0],[0,11000,0,0,0,0],4],[9,0,1,11,76000,33000,[0,48000,0,0,28000,0],[0,20000,0,0,13000,0],5],[9,1,0,11,53000,22500,[0,25000,0,28000,0,0],[0,10500,0,12000,0,0],null],[9,0,1,17,60000,25000,[35000,0,0,0,0,25000],[16000,0,0,0,0,9000],null],[9,0,0,17,28000,12500,[0,0,0,28000,0,0],[0,0,0,12500,0,0],3],[9,0,0,11,106000,45000,[0,50000,38000,0,0,18000],[0,23000,17000,0,0,5000],null],[9,1,0,9,180000,81500,[76000,28000,76000,0,0,0],[34000,13500,34000,0,0,0],null],[9,1,0,10,58000,24000,[35000,0,0,0,0,23000],[15500,0,0,0,0,8500],5],[10,1,0,7,108000,48000,[70000,0,38000,0,0,0],[31000,0,17000,0,0,0],null],[10,1,0,8,76000,34000,[0,0,76000,0,0,0],[0,0,34000,0,0,0],null],[10,0,1,17,151000,66500,[115000,0,0,0,36000,0],[52500,0,0,0,14000,0],1],[10,0,0,17,28000,13500,[0,28000,0,0,0,0],[0,13500,0,0,0,0],null],[10,0,0,12,50000,19500,[35000,0,0,0,0,15000],[15500,0,0,0,0,4000],null],[10,0,0,15,22000,8000,[0,0,0,0,0,22000],[0,0,0,0,0,8000],null],[10,0,0,14,78000,35500,[40000,0,38000,0,0,0],[18500,0,17000,0,0,0],null],[10,0,0,27,83000,37500,[40000,0,0,0,43000,0],[18500,0,0,0,19000,0],2],[10,0,1,12,93000,36000,[0,25000,0,0,0,68000],[0,11000,0,0,0,25000],null],[10,0,1,14,35000,15500,[35000,0,0,0,0,0],[15500,0,0,0,0,0],4],[10,1,0,15,183000,83000,[76000,84000,0,0,0,23000],[34000,40500,0,0,0,8500],null],[10,1,1,13,140000,62000,[140000,0,0,0,0,0],[62000,0,0,0,0,0],null],[10,1,1,14,145000,62500,[0,0,84000,0,46000,15000],[0,0,38000,0,20500,4000],4],[10,0,0,9,92000,42000,[0,50000,42000,0,0,0],[0,23000,19000,0,0,0],null],[10,1,0,10,91000,42000,[35000,28000,0,0,28000,0],[15500,13500,0,0,13000,0],null],[10,1,0,14,126000,48500,[0,23000,0,28000,0,75000],[0,9500,0,12000,0,27000],null],[10,0,0,10,68000,24500,[0,25000,0,0,0,43000],[0,10500,0,0,0,14000],null],[10,1,1,9,82000,33500,[42000,0,0,0,0,40000],[20500,0,0,0,0,13000],null],[10,0,0,11,68000,27500,[0,0,0,28000,25000,15000],[0,0,0,12000,11500,4000],null],[10,0,1,17,81000,34000,[0,0,38000,0,28000,15000],[0,0,17000,0,13000,4000],4],[10,0,0,17,18000,7000,[0,0,0,0,18000,0],[0,0,0,0,7000,0],4],[10,1,0,10,50000,23000,[0,50000,0,0,0,0],[0,23000,0,0,0,0],null],[10,0,1,11,84000,41000,[84000,0,0,0,0,0],[41000,0,0,0,0,0],null],[10,1,0,13,140000,63500,[42000,0,42000,56000,0,0],[20500,0,19000,24000,0,0],null],[10,1,1,10,109000,51000,[42000,25000,42000,0,0,0],[20500,11500,19000,0,0,0],null],[10,0,0,6,35000,15500,[35000,0,0,0,0,0],[15500,0,0,0,0,0],3],[10,0,0,21,63000,28500,[35000,0,0,0,28000,0],[15500,0,0,0,13000,0],null],[10,1,1,7,120000,52000,[70000,50000,0,0,0,0],[31000,21000,0,0,0,0],null],[10,1,0,14,36000,10000,[0,0,0,0,0,36000],[0,0,0,0,0,10000],null],[11,0,1,18,92000,41000,[0,25000,42000,0,25000,0],[0,10500,19000,0,11500,0],4],[11,0,1,11,140000,63500,[112000,0,0,28000,0,0],[51500,0,0,12000,0,0],null],[11,1,0,17,25000,11500,[0,25000,0,0,0,0],[0,11500,0,0,0,0],null],[11,1,1,15,68000,26500,[0,0,0,28000,22000,18000],[0,0,0,12000,9500,5000],3],[11,0,1,14,22000,9500,[0,0,0,0,22000,0],[0,0,0,0,9500,0],null],[11,0,0,13,53000,20500,[35000,0,0,0,0,18000],[15500,0,0,0,0,5000],null],[11,0,0,10,116000,51500,[42000,46000,0,28000,0,0],[20500,19000,0,12000,0,0],null],[11,0,0,17,25000,11500,[0,0,0,0,25000,0],[0,0,0,0,11500,0],5],[11,0,0,10,114000,47000,[70000,0,0,0,0,44000],[31000,0,0,0,0,16000],null],[11,1,0,11,96000,44500,[40000,0,0,0,56000,0],[18500,0,0,0,26000,0],4],[11,1,0,17,22000,9500,[0,0,0,0,22000,0],[0,0,0,0,9500,0],null],[11,1,0,10,18000,7500,[0,0,0,0,18000,0],[0,0,0,0,7500,0],5],[11,0,1,11,43000,14000,[0,0,0,0,0,43000],[0,0,0,0,0,14000],5],[11,1,0,10,38000,17000,[38000,0,0,0,0,0],[17000,0,0,0,0,0],null],[11,1,1,12,78000,34500,[0,50000,0,28000,0,0],[0,22000,0,12500,0,0],2],[11,0,0,17,81000,36500,[0,25000,0,56000,0,0],[0,11500,0,25000,0,0],null],[11,0,0,7,84000,40000,[0,56000,0,0,28000,0],[0,27000,0,0,13000,0],4],[11,1,0,9,163000,71000,[35000,50000,0,56000,22000,0],[15500,21000,0,25000,9500,0],null],[11,0,1,8,43000,16000,[0,0,0,28000,0,15000],[0,0,0,12000,0,4000],null],[11,1,0,9,141000,56500,[105000,0,0,0,0,36000],[46500,0,0,0,0,10000],4],[11,1,0,14,116000,52500,[40000,0,76000,0,0,0],[18500,0,34000,0,0,0],4],[11,0,0,15,56000,24500,[0,0,38000,0,18000,0],[0,0,17000,0,7500,0],5],[11,1,0,10,74000,29000,[0,0,0,56000,0,18000],[0,0,0,24000,0,5000],null],[11,0,0,12,57000,25000,[35000,0,0,0,22000,0],[15500,0,0,0,9500,0],null],[11,0,0,16,63000,28500,[35000,0,0,0,28000,0],[15500,0,0,0,13000,0],null],[11,0,0,16,60000,26000,[35000,25000,0,0,0,0],[15500,10500,0,0,0,0],4],[11,0,0,13,68000,23000,[0,0,0,0,0,68000],[0,0,0,0,0,23000],2],[11,0,0,18,50000,20500,[0,0,0,28000,0,22000],[0,0,0,12500,0,8000],null],[12,0,1,17,112000,50000,[70000,0,42000,0,0,0],[31000,0,19000,0,0,0],null],[12,1,0,13,63000,28000,[40000,23000,0,0,0,0],[18500,9500,0,0,0,0],4],[12,1,1,11,53000,24500,[0,53000,0,0,0,0],[0,24500,0,0,0,0],null],[12,0,1,18,99000,43500,[76000,23000,0,0,0,0],[34000,9500,0,0,0,0],1],[12,0,1,13,56000,24500,[38000,0,0,0,18000,0],[17000,0,0,0,7500,0],null],[12,1,0,14,125000,57500,[77000,23000,0,0,25000,0],[36500,9500,0,0,11500,0],null],[12,1,0,7,83000,36000,[35000,48000,0,0,0,0],[15500,20500,0,0,0,0],null],[12,0,0,14,92000,42000,[0,0,42000,0,50000,0],[0,0,19000,0,23000,0],null],[12,0,0,7,22000,9500,[0,0,0,0,22000,0],[0,0,0,0,9500,0],4],[12,0,1,14,122000,54500,[0,100000,0,0,22000,0],[0,45000,0,0,9500,0],4],[12,1,0,11,95000,43000,[70000,0,0,0,25000,0],[31500,0,0,0,11500,0],5],[12,0,0,8,63000,26000,[38000,0,0,0,0,25000],[17000,0,0,0,0,9000],2],[12,0,0,15,53000,16500,[0,0,0,0,0,53000],[0,0,0,0,0,16500],3],[12,0,1,10,167000,75000,[0,75000,42000,28000,22000,0],[0,34500,19000,12000,9500,0],null],[12,1,1,12,113000,45000,[70000,0,0,0,0,43000],[31000,0,0,0,0,14000],null],[12,1,0,8,144000,65500,[70000,56000,0,0,18000,0],[31000,27000,0,0,7500,0],null],[12,0,0,16,60000,27500,[35000,0,0,0,25000,0],[16000,0,0,0,11500,0],null],[12,0,0,9,28000,12000,[0,0,0,28000,0,0],[0,0,0,12000,0,0],4],[12,1,0,14,115000,47500,[70000,0,0,0,0,45000],[31000,0,0,0,0,16500],null],[12,0,0,17,172000,78000,[105000,0,42000,0,25000,0],[47500,0,19000,0,11500,0],null],[12,1,1,8,28000,13000,[0,0,0,0,28000,0],[0,0,0,0,13000,0],null],[12,0,1,19,51000,23000,[0,51000,0,0,0,0],[0,23000,0,0,0,0],null],[12,0,1,23,94000,41000,[38000,0,0,56000,0,0],[17000,0,0,24000,0,0],null],[12,0,1,7,126000,54000,[40000,50000,0,0,36000,0],[18500,21000,0,0,14500,0],null],[12,1,1,10,136000,60500,[70000,0,38000,28000,0,0],[31500,0,17000,12000,0,0],null],[12,0,0,8,164000,71000,[35000,73000,0,56000,0,0],[15500,31500,0,24000,0,0],5],[12,0,0,13,64000,27000,[0,0,0,28000,36000,0],[0,0,0,12000,15000,0],null],[12,1,0,15,40000,14500,[0,25000,0,0,0,15000],[0,10500,0,0,0,4000],null],[12,1,0,11,28000,13500,[0,28000,0,0,0,0],[0,13500,0,0,0,0],4],[12,0,0,16,70000,32000,[70000,0,0,0,0,0],[32000,0,0,0,0,0],null],[12,1,1,17,107000,46500,[42000,50000,0,0,0,15000],[20500,22000,0,0,0,4000],null],[12,0,0,13,143000,65000,[115000,0,0,28000,0,0],[52500,0,0,12500,0,0],null],[12,1,1,12,74000,31000,[0,0,0,0,56000,18000],[0,0,0,0,26000,5000],null],[13,0,0,12,35000,16000,[35000,0,0,0,0,0],[16000,0,0,0,0,0],4],[13,1,1,10,72000,25000,[0,0,0,0,36000,36000],[0,0,0,0,15000,10000],null],[13,1,0,19,15000,4000,[0,0,0,0,0,15000],[0,0,0,0,0,4000],null],[13,1,0,15,40000,15000,[0,25000,0,0,0,15000],[0,11000,0,0,0,4000],null],[13,1,0,9,38000,17000,[38000,0,0,0,0,0],[17000,0,0,0,0,0],4],[13,1,1,14,132000,52000,[0,0,38000,28000,36000,30000],[0,0,17000,12000,15000,8000],null],[13,1,0,8,63000,28000,[40000,23000,0,0,0,0],[18500,9500,0,0,0,0],null],[13,1,0,7,15000,4000,[0,0,0,0,0,15000],[0,0,0,0,0,4000],null],[13,1,1,10,48000,20500,[0,48000,0,0,0,0],[0,20500,0,0,0,0],null],[13,0,0,5,18000,7000,[0,0,0,0,18000,0],[0,0,0,0,7000,0],null],[13,0,1,12,180000,76000,[84000,0,0,0,0,96000],[41000,0,0,0,0,35000],null],[13,1,1,11,53000,23000,[35000,0,0,0,18000,0],[16000,0,0,0,7000,0],3],[13,1,1,18,65000,25500,[0,50000,0,0,0,15000],[0,21500,0,0,0,4000],null],[13,0,0,6,75000,31000,[0,25000,0,28000,0,22000],[0,11000,0,12000,0,8000],3],[13,1,0,7,70000,31000,[70000,0,0,0,0,0],[31000,0,0,0,0,0],null],[13,0,0,15,98000,44000,[73000,0,0,0,25000,0],[32500,0,0,0,11500,0],5],[13,0,1,8,94000,41000,[0,0,38000,56000,0,0],[0,0,17000,24000,0,0],null],[13,0,1,18,67000,32000,[42000,0,0,0,25000,0],[20500,0,0,0,11500,0],null],[13,1,0,6,234000,106000,[181000,25000,0,0,28000,0],[82000,11000,0,0,13000,0],5],[13,1,0,12,38000,17000,[38000,0,0,0,0,0],[17000,0,0,0,0,0],4],[13,1,0,8,46000,19500,[0,0,0,28000,18000,0],[0,0,0,12000,7500,0],null],[13,0,0,10,98000,45000,[42000,0,0,56000,0,0],[20500,0,0,24500,0,0],null],[13,0,0,11,46000,18000,[0,23000,0,0,0,23000],[0,9500,0,0,0,8500],2],[13,1,1,13,75000,34500,[75000,0,0,0,0,0],[34500,0,0,0,0,0],null],[13,1,1,7,111000,50000,[111000,0,0,0,0,0],[50000,0,0,0,0,0],null],[13,0,0,6,140000,60500,[76000,46000,0,0,18000,0],[34000,19000,0,0,7500,0],null],[13,1,1,11,73000,32500,[73000,0,0,0,0,0],[32500,0,0,0,0,0],4],[13,1,0,11,96000,39000,[0,50000,0,0,0,46000],[0,22000,0,0,0,17000],null],[13,1,1,15,60000,27000,[35000,0,0,0,25000,0],[15500,0,0,0,11500,0],null],[13,1,0,7,96000,40000,[35000,25000,0,0,36000,0],[15500,10500,0,0,14000,0],5],[13,1,0,5,80000,36000,[0,0,80000,0,0,0],[0,0,36000,0,0,0],5],[13,0,0,10,109000,48000,[0,0,0,84000,25000,0],[0,0,0,36500,11500,0],3],[14,0,0,10,18000,7500,[0,0,0,0,18000,0],[0,0,0,0,7500,0],null],[14,0,0,17,67000,30500,[0,0,42000,0,25000,0],[0,0,19000,0,11500,0],null],[14,1,1,7,134000,60000,[0,106000,0,28000,0,0],[0,48000,0,12000,0,0],null],[14,1,0,15,35000,15500,[35000,0,0,0,0,0],[15500,0,0,0,0,0],null],[14,0,0,11,80000,37500,[80000,0,0,0,0,0],[37500,0,0,0,0,0],null],[14,1,0,12,134000,60000,[0,106000,0,28000,0,0],[0,48000,0,12000,0,0],null],[14,0,0,18,41000,14500,[0,23000,0,0,0,18000],[0,9500,0,0,0,5000],null],[14,0,1,12,53000,24000,[0,53000,0,0,0,0],[0,24000,0,0,0,0],5],[14,0,1,14,92000,39500,[0,0,38000,0,54000,0],[0,0,17000,0,22500,0],5],[14,1,0,14,25000,11000,[0,25000,0,0,0,0],[0,11000,0,0,0,0],null],[14,1,0,18,137000,64000,[119000,0,0,0,18000,0],[56500,0,0,0,7500,0],null],[14,0,0,15,25000,11000,[0,25000,0,0,0,0],[0,11000,0,0,0,0],null],[14,0,0,16,81000,34500,[0,25000,0,56000,0,0],[0,10500,0,24000,0,0],4],[14,0,1,17,77000,35000,[35000,0,42000,0,0,0],[16000,0,19000,0,0,0],null],[14,1,0,11,15000,4000,[0,0,0,0,0,15000],[0,0,0,0,0,4000],4],[14,1,0,14,61000,25000,[0,25000,0,0,36000,0],[0,11000,0,0,14000,0],null],[14,1,1,5,25000,9000,[0,0,0,0,0,25000],[0,0,0,0,0,9000],null],[14,1,1,17,91000,40500,[0,25000,38000,28000,0,0],[0,11500,17000,12000,0,0],null],[14,0,1,8,60000,27000,[35000,0,0,0,25000,0],[15500,0,0,0,11500,0],null],[14,0,1,7,74000,29500,[0,0,0,28000,0,46000],[0,0,0,12500,0,17000],null],[14,0,1,17,43000,16000,[0,0,0,28000,0,15000],[0,0,0,12000,0,4000],null],[14,0,0,8,67000,30000,[0,25000,42000,0,0,0],[0,11000,19000,0,0,0],null],[14,0,1,11,132000,56500,[0,25000,0,84000,0,23000],[0,11000,0,37000,0,8500],null],[14,1,1,15,28000,13500,[0,28000,0,0,0,0],[0,13500,0,0,0,0],null],[14,1,0,10,88000,36000,[0,0,42000,0,0,46000],[0,0,19000,0,0,17000],null],[14,1,0,9,46000,17500,[0,0,0,28000,0,18000],[0,0,0,12500,0,5000],5],[14,0,0,21,116000,49500,[42000,0,0,56000,0,18000],[20500,0,0,24000,0,5000],null],[14,0,1,20,102000,46000,[84000,0,0,0,0,18000],[41000,0,0,0,0,5000],null],[14,0,0,7,25000,9000,[0,0,0,0,0,25000],[0,0,0,0,0,9000],null],[15,0,0,16,65000,28500,[0,23000,42000,0,0,0],[0,9500,19000,0,0,0],null],[15,0,0,9,18000,7500,[0,0,0,0,18000,0],[0,0,0,0,7500,0],null],[15,1,1,15,161000,75000,[80000,28000,0,0,53000,0],[37000,13500,0,0,24500,0],null],[15,0,0,8,40000,14500,[0,25000,0,0,0,15000],[0,10500,0,0,0,4000],null],[15,1,0,14,144000,63500,[70000,0,0,56000,18000,0],[32000,0,0,24000,7500,0],null],[15,0,0,9,65000,27500,[0,0,42000,0,0,23000],[0,0,19000,0,0,8500],null],[15,1,1,6,142000,64500,[114000,28000,0,0,0,0],[51000,13500,0,0,0,0],null],[15,0,0,13,75000,34000,[0,25000,0,0,50000,0],[0,11500,0,0,22500,0],4],[15,0,0,13,85000,37500,[35000,50000,0,0,0,0],[15500,22000,0,0,0,0],null],[15,1,0,10,18000,5000,[0,0,0,0,0,18000],[0,0,0,0,0,5000],5],[15,0,0,15,168000,75500,[70000,0,42000,56000,0,0],[32000,0,19000,24500,0,0],5],[15,1,0,13,75000,30000,[0,0,42000,0,18000,15000],[0,0,19000,0,7000,4000],4],[15,1,1,17,98000,44000,[70000,0,0,28000,0,0],[32000,0,0,12000,0,0],5],[15,0,0,10,97000,37000,[0,0,0,28000,0,69000],[0,0,0,12000,0,25000],3],[15,1,0,9,60000,27500,[42000,0,0,0,18000,0],[20500,0,0,0,7000,0],null],[15,0,1,13,43000,17000,[0,0,0,0,28000,15000],[0,0,0,0,13000,4000],null],[15,0,0,12,78000,35000,[35000,0,0,0,43000,0],[16000,0,0,0,19000,0],null],[15,0,0,5,15000,4000,[0,0,0,0,0,15000],[0,0,0,0,0,4000],5],[15,0,0,8,126000,57500,[80000,0,0,28000,18000,0],[37500,0,0,12500,7500,0],5],[15,0,0,8,200000,89500,[38000,50000,84000,28000,0,0],[17000,22000,38000,12500,0,0],null],[15,0,1,18,38000,17000,[0,0,38000,0,0,0],[0,0,17000,0,0,0],null],[15,0,0,16,72000,29000,[35000,0,0,0,22000,15000],[15500,0,0,0,9500,4000],4],[15,0,0,12,68000,27500,[0,50000,0,0,0,18000],[0,22500,0,0,0,5000],null],[15,0,1,7,93000,40000,[0,75000,0,0,18000,0],[0,33000,0,0,7000,0],null],[15,1,1,10,53000,24500,[0,53000,0,0,0,0],[0,24500,0,0,0,0],4],[15,0,1,9,133000,54000,[35000,50000,0,0,0,48000],[15500,21000,0,0,0,17500],null],[15,1,1,6,178000,79000,[105000,23000,0,0,50000,0],[46500,9500,0,0,23000,0],4],[15,1,0,10,132000,56000,[35000,51000,0,0,0,46000],[16000,23000,0,0,0,17000],null],[15,0,0,9,38000,17000,[0,0,38000,0,0,0],[0,0,17000,0,0,0],4],[16,1,0,12,50000,21500,[0,50000,0,0,0,0],[0,21500,0,0,0,0],3],[16,0,0,5,50000,22000,[0,50000,0,0,0,0],[0,22000,0,0,0,0],4],[16,1,1,12,56000,25000,[0,0,0,56000,0,0],[0,0,0,25000,0,0],null],[16,0,0,17,90000,38500,[0,0,0,0,68000,22000],[0,0,0,0,30500,8000],null],[16,1,1,13,97000,41000,[0,75000,0,0,0,22000],[0,33000,0,0,0,8000],4],[16,0,0,13,65000,27500,[40000,0,0,0,0,25000],[18500,0,0,0,0,9000],null],[16,1,0,14,67000,30000,[0,25000,42000,0,0,0],[0,11000,19000,0,0,0],null],[16,1,0,12,35000,16000,[35000,0,0,0,0,0],[16000,0,0,0,0,0],null],[16,0,1,6,148000,65000,[73000,50000,0,0,0,25000],[33000,23000,0,0,0,9000],5],[16,1,0,9,23000,9500,[0,23000,0,0,0,0],[0,9500,0,0,0,0],null],[16,0,0,12,98000,44500,[80000,0,0,0,18000,0],[37000,0,0,0,7500,0],4],[16,1,1,5,65000,26000,[0,25000,0,0,18000,22000],[0,10500,0,0,7500,8000],null],[16,0,0,16,168000,74500,[0,0,76000,0,92000,0],[0,0,34000,0,40500,0],null],[16,0,1,10,56000,26000,[0,0,0,0,56000,0],[0,0,0,0,26000,0],null],[16,0,0,13,70000,31500,[70000,0,0,0,0,0],[31500,0,0,0,0,0],null],[16,0,0,13,168000,75000,[105000,25000,38000,0,0,0],[47500,10500,17000,0,0,0],4],[16,0,0,11,118000,54500,[42000,0,76000,0,0,0],[20500,0,34000,0,0,0],null],[16,1,0,9,82000,36000,[0,0,38000,0,44000,0],[0,0,17000,0,19000,0],null],[16,1,0,14,159000,68000,[105000,0,0,0,54000,0],[47000,0,0,0,21000,0],4],[16,1,1,6,28000,13500,[0,28000,0,0,0,0],[0,13500,0,0,0,0],null],[16,0,0,11,66000,30500,[0,28000,38000,0,0,0],[0,13500,17000,0,0,0],null],[16,1,0,20,46000,20500,[0,28000,0,0,18000,0],[0,13500,0,0,7000,0],null],[16,0,0,15,193000,88000,[84000,0,84000,0,0,25000],[41000,0,38000,0,0,9000],4],[16,0,0,13,70000,32000,[0,0,42000,0,28000,0],[0,0,19000,0,13000,0],null],[16,1,0,17,22000,8000,[0,0,0,0,0,22000],[0,0,0,0,0,8000],null],[16,0,0,11,23000,9500,[0,23000,0,0,0,0],[0,9500,0,0,0,0],4],[16,0,0,11,56000,22000,[38000,0,0,0,0,18000],[17000,0,0,0,0,5000],4],[16,0,0,7,43000,15500,[0,25000,0,0,0,18000],[0,10500,0,0,0,5000],null],[17,1,0,10,86000,37000,[38000,25000,0,0,0,23000],[17000,11500,0,0,0,8500],4],[17,1,0,10,40000,18500,[40000,0,0,0,0,0],[18500,0,0,0,0,0],3],[17,0,1,11,35000,15500,[35000,0,0,0,0,0],[15500,0,0,0,0,0],4],[17,1,0,13,68000,27000,[0,46000,0,0,0,22000],[0,19000,0,0,0,8000],1],[17,0,0,13,35000,15500,[35000,0,0,0,0,0],[15500,0,0,0,0,0],null],[17,1,0,12,48000,20000,[0,0,0,0,25000,23000],[0,0,0,0,11500,8500],4],[17,0,0,18,130000,58000,[0,0,84000,28000,18000,0],[0,0,38000,12500,7500,0],5],[17,0,0,11,144000,64500,[42000,56000,0,28000,0,18000],[20500,27000,0,12000,0,5000],4],[17,0,0,15,35000,15500,[35000,0,0,0,0,0],[15500,0,0,0,0,0],null],[17,0,1,5,96000,38500,[38000,28000,0,0,0,30000],[17000,13500,0,0,0,8000],null],[17,0,0,8,25000,11000,[0,25000,0,0,0,0],[0,11000,0,0,0,0],5],[17,1,0,15,107000,47500,[0,23000,84000,0,0,0],[0,9500,38000,0,0,0],null],[17,0,0,9,84000,41000,[84000,0,0,0,0,0],[41000,0,0,0,0,0],null],[17,0,0,12,78000,34500,[0,50000,0,28000,0,0],[0,22000,0,12500,0,0],null],[17,1,0,16,132000,58000,[76000,0,0,56000,0,0],[34000,0,0,24000,0,0],null],[17,1,0,13,91000,43000,[35000,56000,0,0,0,0],[16000,27000,0,0,0,0],null],[17,0,0,13,70000,32500,[0,28000,42000,0,0,0],[0,13500,19000,0,0,0],null],[17,1,0,8,63000,28500,[38000,25000,0,0,0,0],[17000,11500,0,0,0,0],null],[17,0,1,18,152000,67000,[108000,0,0,0,44000,0],[48000,0,0,0,19000,0],null],[17,0,0,12,81000,34500,[38000,28000,0,0,0,15000],[17000,13500,0,0,0,4000],null],[17,0,0,14,80000,37500,[42000,0,38000,0,0,0],[20500,0,17000,0,0,0],null],[17,1,1,19,53000,22500,[0,25000,0,28000,0,0],[0,10500,0,12000,0,0],null],[17,0,0,7,123000,54500,[70000,25000,0,28000,0,0],[31000,11000,0,12500,0,0],null],[17,0,0,11,71000,29500,[0,71000,0,0,0,0],[0,29500,0,0,0,0],null],[17,1,0,11,73000,33000,[73000,0,0,0,0,0],[33000,0,0,0,0,0],null],[17,1,0,14,56000,25000,[0,0,0,56000,0,0],[0,0,0,25000,0,0],null],[17,0,0,20,92000,41500,[42000,50000,0,0,0,0],[20500,21000,0,0,0,0],null],[18,0,0,16,77000,36000,[77000,0,0,0,0,0],[36000,0,0,0,0,0],3],[18,1,1,15,51000,22500,[0,23000,0,0,28000,0],[0,9500,0,0,13000,0],null],[18,0,1,13,98000,35000,[35000,0,0,0,18000,45000],[15500,0,0,0,7500,12000],null],[18,0,0,10,110000,44000,[0,0,42000,28000,0,40000],[0,0,19000,12000,0,13000],3],[18,0,0,15,50000,18000,[0,0,0,0,0,50000],[0,0,0,0,0,18000],null],[18,1,0,5,81000,34000,[35000,0,0,0,28000,18000],[16000,0,0,0,13000,5000],null],[18,0,0,15,55000,22500,[40000,0,0,0,0,15000],[18500,0,0,0,0,4000],null],[18,0,0,13,100000,45000,[40000,0,42000,0,18000,0],[18500,0,19000,0,7500,0],null],[18,0,0,10,46000,19000,[0,0,0,28000,18000,0],[0,0,0,12000,7000,0],4],[18,1,0,12,22000,8000,[0,0,0,0,0,22000],[0,0,0,0,0,8000],null],[18,1,0,19,50000,23000,[0,50000,0,0,0,0],[0,23000,0,0,0,0],null],[18,0,0,16,127000,54000,[70000,0,42000,0,0,15000],[31000,0,19000,0,0,4000],5],[18,1,1,20,50000,22000,[0,25000,0,0,25000,0],[0,10500,0,0,11500,0],null],[18,1,1,11,98000,43500,[35000,25000,38000,0,0,0],[15500,11000,17000,0,0,0],5],[18,1,1,7,28000,13000,[0,0,0,0,28000,0],[0,0,0,0,13000,0],null],[18,1,0,6,81000,32500,[0,0,0,0,58000,23000],[0,0,0,0,24000,8500],null],[18,0,1,13,185000,87500,[119000,28000,38000,0,0,0],[57000,13500,17000,0,0,0],null],[18,0,0,9,149000,63500,[0,75000,38000,0,18000,18000],[0,34500,17000,0,7000,5000],null],[18,0,1,18,94000,41000,[0,50000,0,0,44000,0],[0,22000,0,0,19000,0],4],[18,0,1,16,53000,23000,[0,25000,0,28000,0,0],[0,11000,0,12000,0,0],5],[18,0,1,23,38000,17000,[38000,0,0,0,0,0],[17000,0,0,0,0,0],5],[18,0,0,6,129000,50000,[0,0,84000,0,0,45000],[0,0,38000,0,0,12000],4],[18,0,1,5,78000,31500,[35000,0,0,28000,0,15000],[15500,0,0,12000,0,4000],null],[18,1,1,12,40000,13000,[0,0,0,0,0,40000],[0,0,0,0,0,13000],5],[18,0,1,9,103000,46500,[40000,25000,38000,0,0,0],[18500,11000,17000,0,0,0],5],[18,1,0,14,47000,18500,[0,25000,0,0,0,22000],[0,10500,0,0,0,8000],null],[18,1,0,14,63000,29000,[35000,28000,0,0,0,0],[15500,13500,0,0,0,0],null],[19,0,0,9,68000,29500,[0,50000,0,0,18000,0],[0,22000,0,0,7500,0],null],[19,0,0,7,56000,24000,[0,0,38000,0,18000,0],[0,0,17000,0,7000,0],null],[19,1,0,14,74000,31000,[0,28000,0,28000,0,18000],[0,13500,0,12500,0,5000],5],[19,1,0,6,56000,27000,[0,56000,0,0,0,0],[0,27000,0,0,0,0],null],[19,0,0,14,78000,32500,[0,25000,0,28000,0,25000],[0,11000,0,12500,0,9000],null],[19,0,0,9,56000,24000,[0,0,0,56000,0,0],[0,0,0,24000,0,0],5],[19,1,1,11,140000,66000,[84000,0,0,28000,28000,0],[41000,0,0,12000,13000,0],null],[19,1,1,10,107000,39000,[0,23000,0,0,0,84000],[0,9500,0,0,0,29500],5],[19,0,0,20,70000,31000,[70000,0,0,0,0,0],[31000,0,0,0,0,0],5],[19,0,0,9,92000,43500,[42000,0,0,0,50000,0],[20500,0,0,0,23000,0],3],[19,0,0,7,100000,45500,[77000,23000,0,0,0,0],[36000,9500,0,0,0,0],5],[19,0,1,20,67000,30500,[0,25000,42000,0,0,0],[0,11500,19000,0,0,0],null],[19,1,0,19,43000,17000,[0,0,0,0,28000,15000],[0,0,0,0,13000,4000],null],[19,1,0,12,35000,16000,[35000,0,0,0,0,0],[16000,0,0,0,0,0],null],[19,0,1,21,174000,75500,[105000,0,0,28000,18000,23000],[48000,0,0,12000,7000,8500],null],[19,1,0,14,101000,45500,[35000,0,38000,0,28000,0],[15500,0,17000,0,13000,0],null],[19,0,0,8,56000,24500,[38000,0,0,0,18000,0],[17000,0,0,0,7500,0],null],[19,1,0,6,73000,30000,[40000,0,0,0,18000,15000],[18500,0,0,0,7500,4000],5],[19,0,0,16,114000,43500,[0,28000,38000,0,0,48000],[0,13500,17000,0,0,13000],null],[19,0,0,13,56000,25000,[0,0,0,56000,0,0],[0,0,0,25000,0,0],null],[19,1,0,10,113000,41500,[0,0,0,0,0,113000],[0,0,0,0,0,41500],null],[19,0,0,14,148000,63500,[75000,50000,0,0,0,23000],[34000,21000,0,0,0,8500],4],[19,0,0,13,38000,17000,[38000,0,0,0,0,0],[17000,0,0,0,0,0],4],[19,0,0,19,130000,55000,[0,0,84000,0,0,46000],[0,0,38000,0,0,17000],null],[19,1,0,12,23000,9500,[0,23000,0,0,0,0],[0,9500,0,0,0,0],null],[19,1,0,10,79000,32500,[0,0,42000,0,22000,15000],[0,0,19000,0,9500,4000],null],[19,0,1,16,62000,28000,[40000,0,0,0,22000,0],[18500,0,0,0,9500,0],5],[19,0,0,11,50000,21000,[0,50000,0,0,0,0],[0,21000,0,0,0,0],4],[19,0,0,10,139000,62500,[0,0,114000,0,25000,0],[0,0,51000,0,11500,0],null],[19,1,0,8,43000,19000,[0,0,0,0,43000,0],[0,0,0,0,19000,0],3],[19,1,0,5,71000,30500,[0,71000,0,0,0,0],[0,30500,0,0,0,0],null],[19,1,1,5,48000,20000,[0,48000,0,0,0,0],[0,20000,0,0,0,0],5],[19,0,1,11,61000,26500,[0,23000,38000,0,0,0],[0,9500,17000,0,0,0],null],[19,1,0,15,40000,15500,[0,0,0,0,18000,22000],[0,0,0,0,7500,8000],5],[20,1,1,14,38000,17000,[0,0,38000,0,0,0],[0,0,17000,0,0,0],5],[20,1,0,14,35000,15500,[35000,0,0,0,0,0],[15500,0,0,0,0,0],null],[20,1,0,8,72000,30500,[0,50000,0,0,0,22000],[0,22500,0,0,0,8000],null],[20,0,0,5,46000,18500,[0,28000,0,0,0,18000],[0,13500,0,0,0,5000],null],[20,1,0,5,68000,28000,[0,0,0,28000,25000,15000],[0,0,0,12500,11500,4000],null],[20,0,1,12,51000,23000,[0,51000,0,0,0,0],[0,23000,0,0,0,0],4],[20,1,1,14,88000,37000,[38000,25000,0,0,0,25000],[17000,11000,0,0,0,9000],null],[20,0,0,14,74000,31000,[0,46000,0,28000,0,0],[0,19000,0,12000,0,0],null],[20,1,0,5,56000,25500,[0,28000,0,28000,0,0],[0,13500,0,12000,0,0],null],[20,1,1,12,23000,8500,[0,0,0,0,0,23000],[0,0,0,0,0,8500],4],[20,0,1,10,58000,25000,[35000,23000,0,0,0,0],[15500,9500,0,0,0,0],5],[20,0,1,15,50000,23000,[0,50000,0,0,0,0],[0,23000,0,0,0,0],null],[20,1,0,9,35000,16000,[35000,0,0,0,0,0],[16000,0,0,0,0,0],null],[20,1,0,5,35000,16000,[35000,0,0,0,0,0],[16000,0,0,0,0,0],null],[20,1,0,13,130000,61000,[0,84000,0,0,46000,0],[0,40500,0,0,20500,0],4],[20,1,0,14,25000,11500,[0,25000,0,0,0,0],[0,11500,0,0,0,0],null],[20,0,1,7,112000,49500,[0,74000,38000,0,0,0],[0,32500,17000,0,0,0],null],[20,0,0,12,48000,20000,[0,48000,0,0,0,0],[0,20000,0,0,0,0],null],[20,0,0,13,82000,32000,[0,0,0,0,36000,46000],[0,0,0,0,15000,17000],2],[20,1,0,10,25000,11500,[0,25000,0,0,0,0],[0,11500,0,0,0,0],null],[20,0,0,5,46000,19000,[0,46000,0,0,0,0],[0,19000,0,0,0,0],null],[20,0,0,15,130000,57500,[0,0,80000,28000,22000,0],[0,0,36000,12000,9500,0],4],[20,0,0,16,58000,24000,[35000,0,0,0,0,23000],[15500,0,0,0,0,8500],null],[20,0,1,16,76000,29000,[35000,0,0,0,0,41000],[15500,0,0,0,0,13500],null],[20,1,0,9,70000,32000,[70000,0,0,0,0,0],[32000,0,0,0,0,0],5],[20,0,0,11,127000,58000,[35000,0,42000,0,50000,0],[16000,0,19000,0,23000,0],null],[20,0,0,7,25000,10500,[0,25000,0,0,0,0],[0,10500,0,0,0,0],null],[20,0,0,11,40000,13000,[0,0,0,0,0,40000],[0,0,0,0,0,13000],5],[20,0,0,8,28000,13500,[0,28000,0,0,0,0],[0,13500,0,0,0,0],null],[20,0,0,16,73000,32500,[73000,0,0,0,0,0],[32500,0,0,0,0,0],null],[20,1,1,13,88000,38500,[35000,25000,0,28000,0,0],[15500,10500,0,12500,0,0],null],[20,0,1,13,38000,17000,[38000,0,0,0,0,0],[17000,0,0,0,0,0],5],[21,1,0,5,78000,31000,[35000,25000,0,0,0,18000],[15500,10500,0,0,0,5000],null],[21,1,1,14,119000,50000,[76000,0,0,28000,0,15000],[34000,0,0,12000,0,4000],null],[21,1,1,16,25000,11000,[0,25000,0,0,0,0],[0,11000,0,0,0,0],1],[21,1,0,10,124000,51500,[35000,46000,0,0,25000,18000],[16000,19000,0,0,11500,5000],5],[21,0,1,17,63000,28500,[0,0,38000,0,25000,0],[0,0,17000,0,11500,0],null],[21,1,0,9,93000,40500,[0,75000,0,0,18000,0],[0,33000,0,0,7500,0],null],[21,0,0,10,60000,26500,[35000,25000,0,0,0,0],[16000,10500,0,0,0,0],2],[21,0,0,12,116000,51000,[35000,25000,0,56000,0,0],[16000,11000,0,24000,0,0],null],[21,0,0,8,163000,69500,[76000,0,0,28000,44000,15000],[34000,0,0,12500,19000,4000],null],[21,1,1,11,79000,33500,[0,23000,0,56000,0,0],[0,9500,0,24000,0,0],null],[21,1,0,11,62000,26500,[40000,0,0,0,0,22000],[18500,0,0,0,0,8000],null],[21,1,0,16,124000,49500,[0,0,38000,0,18000,68000],[0,0,17000,0,7500,25000],3],[21,0,1,5,124000,56000,[73000,51000,0,0,0,0],[33000,23000,0,0,0,0],null],[21,1,0,15,70000,31500,[0,0,42000,28000,0,0],[0,0,19000,12500,0,0],null],[21,0,0,11,88000,37500,[0,25000,38000,0,0,25000],[0,11500,17000,0,0,9000],null],[21,0,0,14,18000,7500,[0,0,0,0,18000,0],[0,0,0,0,7500,0],null],[21,0,0,11,58000,25500,[35000,23000,0,0,0,0],[16000,9500,0,0,0,0],1],[21,0,0,12,60000,26500,[35000,25000,0,0,0,0],[15500,11000,0,0,0,0],5],[21,1,0,15,61000,24500,[0,25000,0,0,36000,0],[0,10500,0,0,14000,0],null],[21,0,0,16,63000,27500,[35000,0,0,28000,0,0],[15500,0,0,12000,0,0],null],[21,1,0,14,18000,5000,[0,0,0,0,0,18000],[0,0,0,0,0,5000],5],[21,1,0,5,91000,41000,[35000,0,0,56000,0,0],[16000,0,0,25000,0,0],null],[21,1,0,8,50000,21000,[0,50000,0,0,0,0],[0,21000,0,0,0,0],null],[21,1,0,5,81000,36500,[35000,28000,0,0,18000,0],[16000,13500,0,0,7000,0],null],[21,1,1,15,78000,36000,[0,50000,0,0,28000,0],[0,23000,0,0,13000,0],null],[21,0,1,10,43000,19000,[0,25000,0,0,18000,0],[0,11500,0,0,7500,0],5],[22,0,1,10,25000,11500,[0,0,0,0,25000,0],[0,0,0,0,11500,0],4],[22,0,1,19,86000,32500,[38000,0,0,0,18000,30000],[17000,0,0,0,7500,8000],null],[22,1,1,15,63000,29000,[35000,28000,0,0,0,0],[15500,13500,0,0,0,0],null],[22,0,0,16,43000,15500,[0,25000,0,0,0,18000],[0,10500,0,0,0,5000],5],[22,1,0,13,74000,32500,[0,74000,0,0,0,0],[0,32500,0,0,0,0],null],[22,1,0,8,48000,21000,[0,23000,0,0,25000,0],[0,9500,0,0,11500,0],null],[22,0,1,13,42000,20500,[42000,0,0,0,0,0],[20500,0,0,0,0,0],null],[22,1,1,11,99000,45000,[0,25000,0,0,74000,0],[0,11500,0,0,33500,0],null],[22,0,0,8,25000,10500,[0,25000,0,0,0,0],[0,10500,0,0,0,0],4],[22,0,1,14,158000,72000,[112000,0,0,0,46000,0],[51500,0,0,0,20500,0],null],[22,0,0,14,116000,51000,[0,50000,38000,28000,0,0],[0,22000,17000,12000,0,0],null],[22,0,0,12,115000,52000,[35000,0,80000,0,0,0],[16000,0,36000,0,0,0],null],[22,0,0,11,38000,17000,[0,0,38000,0,0,0],[0,0,17000,0,0,0],null],[22,0,0,11,56000,24500,[0,0,0,56000,0,0],[0,0,0,24500,0,0],3],[22,0,0,9,76000,30500,[38000,23000,0,0,0,15000],[17000,9500,0,0,0,4000],null],[22,0,0,15,28000,13500,[0,28000,0,0,0,0],[0,13500,0,0,0,0],null],[22,0,1,17,157000,70000,[73000,28000,0,56000,0,0],[32500,13500,0,24000,0,0],null],[22,1,0,13,73000,33000,[35000,0,38000,0,0,0],[16000,0,17000,0,0,0],null],[22,0,0,15,65000,29500,[40000,25000,0,0,0,0],[18500,11000,0,0,0,0],null],[22,1,1,13,135000,60000,[120000,0,0,0,0,15000],[56000,0,0,0,0,4000],2],[22,0,0,6,18000,7500,[0,0,0,0,18000,0],[0,0,0,0,7500,0],null],[22,0,0,14,98000,33500,[0,0,0,28000,0,70000],[0,0,0,12500,0,21000],5],[22,0,1,13,70000,26500,[40000,0,0,0,0,30000],[18500,0,0,0,0,8000],4],[22,0,1,14,170000,76000,[0,0,126000,0,44000,0],[0,0,57000,0,19000,0],4],[22,1,0,17,107000,45500,[42000,50000,0,0,0,15000],[20500,21000,0,0,0,4000],null],[22,0,0,20,23000,9500,[0,23000,0,0,0,0],[0,9500,0,0,0,0],null],[22,1,1,12,43000,19000,[0,25000,0,0,18000,0],[0,11500,0,0,7500,0],null],[22,0,0,15,38000,17000,[0,0,38000,0,0,0],[0,0,17000,0,0,0],null],[23,1,1,14,25000,11500,[0,25000,0,0,0,0],[0,11500,0,0,0,0],4],[23,0,0,10,63000,28500,[35000,0,0,0,28000,0],[15500,0,0,0,13000,0],5],[23,1,0,9,64000,23500,[0,28000,0,0,0,36000],[0,13500,0,0,0,10000],null],[23,1,0,13,67000,32000,[42000,0,0,0,25000,0],[20500,0,0,0,11500,0],2],[23,0,0,10,83000,36500,[35000,23000,0,0,25000,0],[15500,9500,0,0,11500,0],null],[23,0,0,15,89000,38500,[0,25000,0,0,64000,0],[0,11500,0,0,27000,0],null],[23,1,1,17,55000,17000,[0,0,0,0,0,55000],[0,0,0,0,0,17000],null],[23,0,0,5,77000,34500,[35000,0,42000,0,0,0],[15500,0,19000,0,0,0],null],[23,1,0,17,36000,10000,[0,0,0,0,0,36000],[0,0,0,0,0,10000],4],[23,0,0,13,60000,25000,[38000,0,0,0,0,22000],[17000,0,0,0,0,8000],null],[23,1,0,7,76000,30500,[0,0,0,0,54000,22000],[0,0,0,0,22500,8000],2],[23,0,1,11,38000,17000,[0,0,38000,0,0,0],[0,0,17000,0,0,0],2],[23,0,0,17,84000,38000,[0,0,84000,0,0,0],[0,0,38000,0,0,0],4],[23,0,0,17,56000,24000,[0,0,0,56000,0,0],[0,0,0,24000,0,0],null],[23,0,0,9,56000,25500,[0,0,0,28000,28000,0],[0,0,0,12500,13000,0],null],[23,0,0,14,82000,34500,[0,0,42000,0,25000,15000],[0,0,19000,0,11500,4000],null],[23,0,0,15,81000,33500,[0,0,38000,0,25000,18000],[0,0,17000,0,11500,5000],null],[23,1,0,10,41000,17000,[0,23000,0,0,18000,0],[0,9500,0,0,7500,0],5],[23,0,0,14,50000,18000,[0,0,0,0,0,50000],[0,0,0,0,0,18000],4],[23,1,1,9,105000,46500,[105000,0,0,0,0,0],[46500,0,0,0,0,0],5],[23,1,0,18,136000,61500,[80000,0,0,56000,0,0],[37500,0,0,24000,0,0],null],[23,0,1,16,90000,38000,[0,50000,0,0,40000,0],[0,21000,0,0,17000,0],null],[23,1,0,18,63000,27500,[38000,25000,0,0,0,0],[17000,10500,0,0,0,0],null],[23,0,0,18,81000,37500,[0,25000,0,0,56000,0],[0,11500,0,0,26000,0],null],[23,0,0,20,46000,19000,[0,46000,0,0,0,0],[0,19000,0,0,0,0],null],[23,1,1,11,73000,31000,[0,0,0,0,50000,23000],[0,0,0,0,22500,8500],null],[23,0,0,14,88000,38500,[70000,0,0,0,18000,0],[31000,0,0,0,7500,0],4],[24,0,0,8,35000,16000,[35000,0,0,0,0,0],[16000,0,0,0,0,0],null],[24,1,1,11,68000,27000,[0,25000,0,28000,0,15000],[0,11000,0,12000,0,4000],null],[24,0,0,16,58000,20000,[0,0,0,0,18000,40000],[0,0,0,0,7000,13000],null],[24,0,0,17,28000,12000,[0,0,0,28000,0,0],[0,0,0,12000,0,0],null],[24,1,0,15,25000,10500,[0,25000,0,0,0,0],[0,10500,0,0,0,0],null],[24,0,0,15,25000,10500,[0,25000,0,0,0,0],[0,10500,0,0,0,0],1],[24,1,0,6,136000,53500,[70000,0,0,0,36000,30000],[31500,0,0,0,14000,8000],null],[24,1,0,16,25000,10500,[0,25000,0,0,0,0],[0,10500,0,0,0,0],null],[24,1,1,15,23000,9500,[0,23000,0,0,0,0],[0,9500,0,0,0,0],2],[24,0,0,9,40000,18500,[40000,0,0,0,0,0],[18500,0,0,0,0,0],5],[24,1,0,12,113000,49500,[35000,50000,0,28000,0,0],[15500,22000,0,12000,0,0],null],[24,0,1,12,160000,72000,[0,0,160000,0,0,0],[0,0,72000,0,0,0],5],[24,1,0,14,40000,18500,[40000,0,0,0,0,0],[18500,0,0,0,0,0],null],[24,0,0,11,64000,24500,[0,0,0,28000,18000,18000],[0,0,0,12500,7000,5000],4],[24,1,0,11,84000,34000,[38000,0,0,0,0,46000],[17000,0,0,0,0,17000],null],[24,1,0,8,50000,22000,[0,50000,0,0,0,0],[0,22000,0,0,0,0],null],[24,0,0,16,138000,59000,[42000,0,0,56000,22000,18000],[20500,0,0,24000,9500,5000],null],[24,0,1,13,89000,37500,[0,25000,0,28000,36000,0],[0,10500,0,12000,15000,0],4],[24,1,1,13,68000,32000,[40000,28000,0,0,0,0],[18500,13500,0,0,0,0],null],[24,0,0,16,94000,41500,[0,0,76000,0,18000,0],[0,0,34000,0,7500,0],null],[24,1,0,10,28000,12000,[0,0,0,28000,0,0],[0,0,0,12000,0,0],5],[24,0,1,16,99000,44000,[0,0,0,56000,43000,0],[0,0,0,25000,19000,0],4],[24,1,1,13,41000,14500,[0,23000,0,0,0,18000],[0,9500,0,0,0,5000],5],[24,1,0,15,35000,15500,[35000,0,0,0,0,0],[15500,0,0,0,0,0],null],[24,1,0,8,66000,18000,[0,0,0,0,0,66000],[0,0,0,0,0,18000],4],[24,1,1,5,36000,15000,[0,0,0,0,36000,0],[0,0,0,0,15000,0],null],[24,0,0,10,84000,34000,[38000,0,0,0,0,46000],[17000,0,0,0,0,17000],null],[25,1,1,5,47000,19500,[0,0,0,0,25000,22000],[0,0,0,0,11500,8000],5],[25,0,1,11,75000,34500,[0,75000,0,0,0,0],[0,34500,0,0,0,0],null],[25,1,0,8,86000,37500,[35000,23000,0,28000,0,0],[15500,9500,0,12500,0,0],null],[25,0,1,14,74000,32000,[0,46000,0,0,28000,0],[0,19000,0,0,13000,0],null],[25,1,0,15,88000,34500,[0,50000,0,0,0,38000],[0,22000,0,0,0,12500],null],[25,0,0,9,140000,63500,[0,28000,84000,28000,0,0],[0,13500,38000,12000,0,0],null],[25,0,1,11,63000,27500,[35000,0,0,28000,0,0],[15500,0,0,12000,0,0],4],[25,1,0,5,18000,7000,[0,0,0,0,18000,0],[0,0,0,0,7000,0],null],[25,0,0,13,122000,58000,[84000,0,38000,0,0,0],[41000,0,17000,0,0,0],null],[25,1,0,16,25000,11000,[0,25000,0,0,0,0],[0,11000,0,0,0,0],4],[25,0,0,13,101000,43000,[0,0,76000,0,0,25000],[0,0,34000,0,0,9000],null],[25,1,0,12,66000,29000,[0,0,38000,28000,0,0],[0,0,17000,12000,0,0],1],[25,0,0,16,88000,37000,[35000,0,38000,0,0,15000],[16000,0,17000,0,0,4000],null],[25,1,1,10,118000,53000,[0,23000,42000,0,53000,0],[0,9500,19000,0,24500,0],3],[25,0,0,9,38000,17000,[0,0,38000,0,0,0],[0,0,17000,0,0,0],5],[25,0,0,15,98000,43000,[70000,0,0,28000,0,0],[31000,0,0,12000,0,0],null],[25,0,0,17,50000,22000,[0,50000,0,0,0,0],[0,22000,0,0,0,0],null],[25,1,0,8,53000,23500,[0,25000,0,0,28000,0],[0,10500,0,0,13000,0],null],[25,1,0,12,83000,36500,[35000,48000,0,0,0,0],[15500,21000,0,0,0,0],null],[25,1,1,13,123000,54500,[35000,50000,38000,0,0,0],[15500,22000,17000,0,0,0],null],[25,1,1,5,36000,15000,[0,0,0,0,36000,0],[0,0,0,0,15000,0],null],[25,0,1,16,88000,36500,[35000,0,38000,0,0,15000],[15500,0,17000,0,0,4000],5],[25,1,1,15,53000,21000,[38000,0,0,0,0,15000],[17000,0,0,0,0,4000],null],[25,0,0,10,156000,70000,[0,0,156000,0,0,0],[0,0,70000,0,0,0],null],[25,0,1,11,173000,78500,[120000,25000,0,28000,0,0],[55500,11000,0,12000,0,0],null],[25,0,0,11,50000,22000,[0,0,0,28000,22000,0],[0,0,0,12500,9500,0],4],[25,1,0,11,86000,33500,[35000,0,0,0,36000,15000],[15500,0,0,0,14000,4000],4],[25,1,1,15,129000,54500,[35000,50000,0,0,0,44000],[15500,23000,0,0,0,16000],null],[26,0,0,10,23000,9500,[0,23000,0,0,0,0],[0,9500,0,0,0,0],null],[26,1,0,11,38000,17000,[38000,0,0,0,0,0],[17000,0,0,0,0,0],null],[26,0,0,5,25000,11500,[0,0,0,0,25000,0],[0,0,0,0,11500,0],4],[26,0,0,12,140000,63500,[40000,0,0,0,100000,0],[18500,0,0,0,45000,0],null],[26,0,0,11,98000,40500,[0,53000,0,0,0,45000],[0,24000,0,0,0,16500],null],[26,0,1,16,130000,59500,[105000,0,0,0,25000,0],[48000,0,0,0,11500,0],null],[26,1,1,12,38000,17000,[0,0,38000,0,0,0],[0,0,17000,0,0,0],null],[26,0,1,14,42000,20500,[42000,0,0,0,0,0],[20500,0,0,0,0,0],5],[26,0,0,10,86000,37000,[0,48000,38000,0,0,0],[0,20000,17000,0,0,0],null],[26,0,0,10,18000,5000,[0,0,0,0,0,18000],[0,0,0,0,0,5000],null],[26,1,1,11,69000,28500,[0,69000,0,0,0,0],[0,28500,0,0,0,0],null],[26,0,1,15,147000,62000,[0,0,76000,56000,0,15000],[0,0,34000,24000,0,4000],5],[26,1,0,10,65000,28500,[0,23000,42000,0,0,0],[0,9500,19000,0,0,0],5],[26,1,0,15,98000,45000,[70000,28000,0,0,0,0],[31500,13500,0,0,0,0],null],[26,0,1,14,33000,9000,[0,0,0,0,0,33000],[0,0,0,0,0,9000],4],[26,0,1,8,38000,17000,[0,0,38000,0,0,0],[0,0,17000,0,0,0],4],[26,1,0,10,114000,49000,[35000,23000,0,56000,0,0],[15500,9500,0,24000,0,0],null],[26,1,0,12,53000,22500,[0,25000,0,28000,0,0],[0,10500,0,12000,0,0],null],[26,0,1,11,15000,4000,[0,0,0,0,0,15000],[0,0,0,0,0,4000],null],[26,0,0,14,105000,47000,[105000,0,0,0,0,0],[47000,0,0,0,0,0],null],[26,0,1,16,124000,54000,[0,48000,76000,0,0,0],[0,20000,34000,0,0,0],4],[26,0,0,14,28000,12500,[0,0,0,28000,0,0],[0,0,0,12500,0,0],4],[26,0,0,13,78000,35500,[0,78000,0,0,0,0],[0,35500,0,0,0,0],null],[26,0,1,13,65000,27500,[0,0,42000,0,0,23000],[0,0,19000,0,0,8500],4],[26,1,0,9,105000,47000,[105000,0,0,0,0,0],[47000,0,0,0,0,0],1],[26,0,0,17,58000,24000,[35000,0,0,0,0,23000],[15500,0,0,0,0,8500],null],[26,1,1,18,25000,11000,[0,25000,0,0,0,0],[0,11000,0,0,0,0],null],[26,0,0,15,109000,49000,[0,25000,84000,0,0,0],[0,11000,38000,0,0,0],5],[26,1,0,20,64000,24000,[0,46000,0,0,0,18000],[0,19000,0,0,0,5000],null],[26,0,1,22,38000,17000,[0,0,38000,0,0,0],[0,0,17000,0,0,0],null],[26,0,1,7,100000,46000,[0,56000,0,0,44000,0],[0,27000,0,0,19000,0],5],[26,0,1,13,104000,45500,[0,48000,0,56000,0,0],[0,20500,0,25000,0,0],5],[26,0,0,11,46000,18000,[0,23000,0,0,0,23000],[0,9500,0,0,0,8500],4],[27,1,1,15,93000,39500,[70000,0,0,0,0,23000],[31000,0,0,0,0,8500],1],[27,0,1,8,25000,11500,[0,25000,0,0,0,0],[0,11500,0,0,0,0],null],[27,0,0,11,25000,11000,[0,25000,0,0,0,0],[0,11000,0,0,0,0],4],[27,1,0,8,62000,28000,[40000,0,0,0,22000,0],[18500,0,0,0,9500,0],null],[27,0,0,14,22000,9500,[0,0,0,0,22000,0],[0,0,0,0,9500,0],null],[27,0,0,12,103000,44500,[0,0,0,0,78000,25000],[0,0,0,0,35500,9000],null],[27,1,1,6,154000,67000,[73000,25000,0,56000,0,0],[32500,10500,0,24000,0,0],null],[27,1,0,5,105000,46500,[105000,0,0,0,0,0],[46500,0,0,0,0,0],3],[27,0,0,8,28000,13500,[0,28000,0,0,0,0],[0,13500,0,0,0,0],4],[27,0,0,16,38000,17000,[0,0,38000,0,0,0],[0,0,17000,0,0,0],null],[27,1,0,12,104000,41000,[35000,0,0,0,0,69000],[16000,0,0,0,0,25000],null],[27,0,0,9,72000,29000,[0,25000,0,0,22000,25000],[0,10500,0,0,9500,9000],null],[27,0,0,8,42000,19000,[0,0,42000,0,0,0],[0,0,19000,0,0,0],null],[27,1,0,5,65000,23500,[35000,0,0,0,0,30000],[15500,0,0,0,0,8000],3],[27,0,1,8,25000,9000,[0,0,0,0,0,25000],[0,0,0,0,0,9000],5],[27,1,1,10,60000,27500,[42000,0,0,0,18000,0],[20500,0,0,0,7000,0],3],[27,1,0,9,79000,31500,[35000,0,0,0,0,44000],[15500,0,0,0,0,16000],null],[27,0,1,11,60000,27000,[35000,25000,0,0,0,0],[15500,11500,0,0,0,0],5],[27,0,0,15,18000,7500,[0,0,0,0,18000,0],[0,0,0,0,7500,0],null],[27,1,1,11,83000,35500,[0,23000,42000,0,18000,0],[0,9500,19000,0,7000,0],null],[27,1,0,12,18000,7500,[0,0,0,0,18000,0],[0,0,0,0,7500,0],1],[27,1,0,10,88000,38500,[70000,0,0,0,18000,0],[31000,0,0,0,7500,0],5],[27,0,0,12,101000,45000,[73000,0,0,28000,0,0],[33000,0,0,12000,0,0],4],[27,0,0,5,85000,37000,[35000,50000,0,0,0,0],[15500,21500,0,0,0,0],5],[27,0,0,5,118000,54500,[118000,0,0,0,0,0],[54500,0,0,0,0,0],null],[27,0,0,7,53000,21500,[0,0,0,28000,0,25000],[0,0,0,12500,0,9000],null],[27,0,0,15,71000,30000,[0,28000,0,0,18000,25000],[0,13500,0,0,7500,9000],null],[27,0,0,12,105000,48000,[77000,0,0,28000,0,0],[36000,0,0,12000,0,0],null],[27,1,0,9,113000,52000,[35000,78000,0,0,0,0],[15500,36500,0,0,0,0],4],[27,0,0,14,56000,26000,[0,28000,0,28000,0,0],[0,13500,0,12500,0,0],null],[27,0,0,16,127000,51500,[0,79000,0,0,18000,30000],[0,36500,0,0,7000,8000],3],[27,1,0,10,38000,17000,[0,0,38000,0,0,0],[0,0,17000,0,0,0],3],[27,1,0,9,60000,27500,[35000,25000,0,0,0,0],[16000,11500,0,0,0,0],null],[27,0,0,15,88000,39000,[35000,25000,0,28000,0,0],[16000,10500,0,12500,0,0],3],[28,1,0,11,42000,19000,[0,0,42000,0,0,0],[0,0,19000,0,0,0],4],[28,0,0,21,61000,26500,[0,23000,38000,0,0,0],[0,9500,17000,0,0,0],3],[28,1,1,17,66000,29500,[38000,0,0,28000,0,0],[17000,0,0,12500,0,0],null],[28,1,0,9,78000,35000,[0,50000,0,0,28000,0],[0,22000,0,0,13000,0],null],[28,1,1,5,15000,4000,[0,0,0,0,0,15000],[0,0,0,0,0,4000],null],[28,1,0,8,120000,55500,[120000,0,0,0,0,0],[55500,0,0,0,0,0],5],[28,1,0,14,42000,20500,[42000,0,0,0,0,0],[20500,0,0,0,0,0],3],[28,0,0,8,52000,17500,[0,0,0,0,22000,30000],[0,0,0,0,9500,8000],5],[28,1,0,14,280000,125000,[0,23000,126000,56000,75000,0],[0,9500,57000,24000,34500,0],null],[28,0,1,5,38000,17000,[0,0,38000,0,0,0],[0,0,17000,0,0,0],5],[28,0,0,13,53000,21000,[0,0,38000,0,0,15000],[0,0,17000,0,0,4000],null],[28,0,1,14,120000,52000,[70000,50000,0,0,0,0],[31000,21000,0,0,0,0],null],[28,0,0,12,85000,37500,[35000,50000,0,0,0,0],[15500,22000,0,0,0,0],null],[28,1,1,17,53000,21500,[0,0,0,28000,0,25000],[0,0,0,12500,0,9000],null],[28,1,0,13,145000,63000,[0,0,76000,0,46000,23000],[0,0,34000,0,20500,8500],null],[28,0,0,17,64000,24500,[0,0,0,28000,18000,18000],[0,0,0,12000,7500,5000],null],[28,1,0,13,23000,8500,[0,0,0,0,0,23000],[0,0,0,0,0,8500],null],[28,1,0,7,63000,29000,[35000,28000,0,0,0,0],[15500,13500,0,0,0,0],null],[28,0,0,13,134000,60500,[119000,0,0,0,0,15000],[56500,0,0,0,0,4000],null],[28,1,0,11,66000,27000,[0,25000,0,0,18000,23000],[0,11000,0,0,7500,8500],null],[28,1,1,16,131000,54000,[0,79000,0,0,22000,30000],[0,36500,0,0,9500,8000],null],[28,1,1,8,81000,33000,[38000,25000,0,0,0,18000],[17000,11000,0,0,0,5000],2],[28,1,0,12,109000,48000,[35000,0,0,56000,18000,0],[16000,0,0,25000,7000,0],null],[28,1,0,7,43000,18000,[0,25000,0,0,18000,0],[0,10500,0,0,7500,0],null],[28,1,1,10,111000,41500,[38000,25000,0,0,0,48000],[17000,11500,0,0,0,13000],4],[28,1,0,15,51000,22000,[0,23000,0,28000,0,0],[0,9500,0,12500,0,0],1],[28,0,1,19,44000,16000,[0,0,0,0,0,44000],[0,0,0,0,0,16000],null],[28,0,0,17,75000,34000,[75000,0,0,0,0,0],[34000,0,0,0,0,0],5],[29,0,1,12,56000,26000,[0,28000,0,28000,0,0],[0,13500,0,12500,0,0],null],[29,0,1,12,66000,30000,[0,0,38000,0,28000,0],[0,0,17000,0,13000,0],5],[29,0,0,11,92000,41000,[0,50000,42000,0,0,0],[0,22000,19000,0,0,0],5],[29,1,0,9,53000,21000,[35000,0,0,0,0,18000],[16000,0,0,0,0,5000],null],[29,0,0,18,121000,54000,[0,51000,42000,28000,0,0],[0,23000,19000,12000,0,0],null],[29,0,0,14,28000,12500,[0,0,0,28000,0,0],[0,0,0,12500,0,0],null],[29,1,0,11,137000,61500,[0,25000,0,56000,56000,0],[0,11500,0,24000,26000,0],null],[29,1,0,11,36000,15000,[0,0,0,0,36000,0],[0,0,0,0,15000,0],5],[29,0,0,11,73000,32500,[73000,0,0,0,0,0],[32500,0,0,0,0,0],null],[29,1,0,15,38000,12500,[0,0,0,0,0,38000],[0,0,0,0,0,12500],null],[29,0,0,17,124000,55000,[0,48000,76000,0,0,0],[0,21000,34000,0,0,0],5],[29,1,0,12,38000,17000,[0,0,38000,0,0,0],[0,0,17000,0,0,0],4],[29,0,1,17,54000,22500,[0,0,0,0,54000,0],[0,0,0,0,22500,0],null],[29,0,1,12,102000,44000,[0,56000,0,0,0,46000],[0,27000,0,0,0,17000],4],[29,1,0,7,123000,52500,[105000,0,0,0,0,18000],[47500,0,0,0,0,5000],null],[29,0,1,17,172000,76000,[0,46000,126000,0,0,0],[0,19000,57000,0,0,0],null],[29,0,0,12,38000,17000,[0,0,38000,0,0,0],[0,0,17000,0,0,0],3],[29,1,0,16,158000,71500,[105000,53000,0,0,0,0],[46500,25000,0,0,0,0],null],[29,1,0,7,105000,48000,[77000,0,0,28000,0,0],[36000,0,0,12000,0,0],4],[29,1,1,12,78000,32000,[35000,0,0,28000,0,15000],[16000,0,0,12000,0,4000],null],[29,0,0,15,70000,32500,[42000,0,0,28000,0,0],[20500,0,0,12000,0,0],4],[29,1,1,16,51000,21500,[0,23000,0,28000,0,0],[0,9500,0,12000,0,0],4],[29,0,0,11,23000,8500,[0,0,0,0,0,23000],[0,0,0,0,0,8500],4],[29,1,1,13,88000,39000,[35000,25000,0,28000,0,0],[16000,10500,0,12500,0,0],null],[29,1,1,13,78000,35000,[0,56000,0,0,0,22000],[0,27000,0,0,0,8000],null],[29,0,1,12,203000,96000,[161000,0,42000,0,0,0],[77000,0,19000,0,0,0],null],[29,1,1,10,96000,40000,[0,96000,0,0,0,0],[0,40000,0,0,0,0],null],[29,1,1,9,98000,44000,[35000,25000,38000,0,0,0],[16000,11000,17000,0,0,0],3],[30,1,0,5,105000,48000,[80000,25000,0,0,0,0],[37000,11000,0,0,0,0],null],[30,0,0,7,80000,34000,[42000,23000,0,0,0,15000],[20500,9500,0,0,0,4000],5],[30,0,1,8,23000,8500,[0,0,0,0,0,23000],[0,0,0,0,0,8500],null],[30,1,0,11,28000,12000,[0,0,0,28000,0,0],[0,0,0,12000,0,0],null],[30,1,0,11,124000,59500,[124000,0,0,0,0,0],[59500,0,0,0,0,0],null],[30,1,0,13,80000,37500,[42000,0,38000,0,0,0],[20500,0,17000,0,0,0],null],[30,1,0,5,28000,12500,[0,0,0,28000,0,0],[0,0,0,12500,0,0],4],[30,1,0,13,78000,36000,[0,50000,0,0,28000,0],[0,23000,0,0,13000,0],4],[30,1,0,12,60000,27000,[35000,25000,0,0,0,0],[15500,11500,0,0,0,0],5],[30,1,0,7,25000,11000,[0,25000,0,0,0,0],[0,11000,0,0,0,0],null],[30,0,0,13,38000,17000,[0,0,38000,0,0,0],[0,0,17000,0,0,0],4],[30,0,0,11,63000,26000,[38000,0,0,0,0,25000],[17000,0,0,0,0,9000],null],[30,1,1,17,68000,27000,[0,0,0,28000,22000,18000],[0,0,0,12500,9500,5000],5],[30,1,0,15,70000,31000,[70000,0,0,0,0,0],[31000,0,0,0,0,0],null],[30,1,1,21,53000,21000,[38000,0,0,0,0,15000],[17000,0,0,0,0,4000],null],[30,0,1,11,53000,22500,[0,25000,0,28000,0,0],[0,10500,0,12000,0,0],null],[30,0,0,13,123000,54000,[105000,0,0,0,18000,0],[46500,0,0,0,7500,0],5],[30,1,0,15,18000,7500,[0,0,0,0,18000,0],[0,0,0,0,7500,0],null],[30,0,1,13,127000,57000,[38000,25000,42000,0,22000,0],[17000,11500,19000,0,9500,0],5],[30,0,0,15,86000,38000,[0,48000,38000,0,0,0],[0,21000,17000,0,0,0],null],[30,1,0,10,98000,44000,[73000,25000,0,0,0,0],[33000,11000,0,0,0,0],null],[30,1,1,17,78000,30000,[0,0,0,28000,0,50000],[0,0,0,12000,0,18000],null],[30,1,0,12,143000,63000,[40000,75000,0,28000,0,0],[18500,32500,0,12000,0,0],null],[30,1,1,17,61000,25000,[0,25000,0,0,36000,0],[0,11000,0,0,14000,0],null],[30,1,0,9,149000,64500,[76000,73000,0,0,0,0],[34000,30500,0,0,0,0],3],[30,0,0,9,116000,49000,[73000,0,0,0,25000,18000],[32500,0,0,0,11500,5000],null],[30,0,0,8,116000,49500,[35000,0,0,56000,0,25000],[15500,0,0,25000,0,9000],null]];
+var FOOTER_TXT="";
+
+/* ================= STATE ================= */
+var state={
+  page:"dashboard",
+  branch:"B001",
+  filter:{start:1,end:30,branch:"ALL",category:"ALL"},
+  extraRevenue:0, extraOrders:0, extraProfit:0, extraPrep:0, nextOrderNum:901,
+  orderFilter:"all", orderSearch:"", orderPage:1, selectedOrder:null, floorBranch:"B001",
+  tablesBranch:"B001", tablesCap:"all", selectedTable:null, cleaned:{},
+  kitchenStation:"all", kitchenDone:{}, kitchenSelected:null,
+  invCat:"all", invRestocked:{},
+  revMode:"daily", catFilter:null,
+  fcTab:"overview", fcFilter:"all",
+  search:""
+};
+var activities=[
+ {icon:"check",bg:"var(--olivebg)",fg:"#7E4A54",text:"<b>ORD00900</b> selesai tepat waktu (8 mnt) — B001, Meja T04, Rp 116.000.",time:"30 Sep • 21:06"},
+ {icon:"clock",bg:"var(--redbg)",fg:"#542333",text:"<b>ORD00886</b> terlambat, prep 17 menit — B002, Takeaway, Rp 68.000.",time:"30 Sep • 19:19"},
+ {icon:"warn",bg:"var(--amberbg)",fg:"#8A6A24",text:"Stok <b>Noodles B001 kritis</b> — tersisa 11,96 pack (reorder 35).",time:"30 Sep • Snapshot stok"},
+ {icon:"clock",bg:"var(--redbg)",fg:"#542333",text:"<b>ORD00888</b> terlambat, prep 21 menit — terlama di order terakhir.",time:"30 Sep • 18:28"},
+ {icon:"star",bg:"#F3EAD9",fg:"#542333",text:"Ulasan 5★ baru: <i>“Pelayanan cepat, bakal balik lagi.”</i>",time:"Sep 2026 • 299 ulasan"}
+];
+
+/* ================= UTILS ================= */
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function fmtRp(n){return "Rp "+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,".");}
+function fmtNum(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,".");}
+function fmtDec(n){return n.toFixed(2).replace(".","," );}
+function fmtShort(n){if(n>=1000000)return "Rp "+(n/1000000).toFixed(2).replace(".",",")+" jt";if(n>=1000)return "Rp "+Math.round(n/1000)+" rb";return "Rp "+n;}
+function iconSvg(name,color,size){
+  size=size||17; color=color||"currentColor";
+  var p={
+   check:'<path d="M4 12.5l5 5L20 6.5"/>',
+   clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+   warn:'<path d="M12 3L2 20h20z"/><path d="M12 10v4M12 17.5v.5"/>',
+   star:'<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.2 9.4l6.1-.8z"/>',
+   money:'<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="3"/>',
+   cart:'<path d="M4 5h2l2.4 11h10.4l2-8H7"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/>',
+   box:'<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
+   flame:'<path d="M12 3c1 3-2.5 4.8-2.5 7.5a2.5 2.5 0 0 0 5 0c0-1-.5-1.8-1-2.5 2 1.2 3.5 3.2 3.5 5.5A5 5 0 0 1 7 14c0-4.5 4-6.5 5-11z"/>'
+  };
+  return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="'+color+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(p[name]||"")+"</svg>";
+}
+var toastTimer=null;
+function toast(msg){
+  var t=$("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove("show");},3400);
+}
+function addActivity(icon,bg,fg,html){
+  activities.unshift({icon:icon,bg:bg,fg:fg,text:html,time:"Baru saja • sesi ini"});
+  if(activities.length>12)activities.pop();
+  renderActivities();
+}
+function orderStatus(o){return o.prep>15?{label:"Terlambat",cls:"red"}:{label:"Selesai",cls:"green"};}
+function orderStation(o){var first=o.items[0][0];return MENU_CAT[first]||"Side Dish";}
+function tableCap(t){var n=parseInt(t.slice(1),10);return n<=4?2:(n<=9?4:6);}
+function tableName(i){return "T"+(i<9?"0":"")+(i+1);}
+function invStatus(it){return it[3]<it[4]*0.5?{label:"Kritis",cls:"red"}:{label:"Aman",cls:"green"};}
+function lastOrderFor(branch,table){
+  for(var i=0;i<ORDERS.length;i++){if(ORDERS[i].branch===branch&&ORDERS[i].table===table)return ORDERS[i];}
+  return null;
+}
+
+/* ================= SVG CHART HELPERS ================= */
+function niceMax(v){var p=Math.pow(10,Math.floor(Math.log10(v)));var m=v/p;if(m<=1)return p;if(m<=1.5)return 1.5*p;if(m<=2)return 2*p;if(m<=2.5)return 2.5*p;if(m<=5)return 5*p;return 10*p;}
+function barChart(el,labels,values,opts){
+  opts=opts||{};var W=opts.w||680,H=opts.h||250,pl=44,pr=8,pt=16,pb=30;
+  var max=niceMax(Math.max.apply(null,values.concat([1])));
+  var iw=W-pl-pr,ih=H-pt-pb,bw=iw/values.length;
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Bar chart">';
+  for(var g=0;g<=4;g++){var y=pt+ih-(ih*g/4);var val=max*g/4;
+    s+='<line x1="'+pl+'" y1="'+y+'" x2="'+(W-pr)+'" y2="'+y+'" stroke="#EFE7D6" stroke-width="1"/>';
+    s+='<text x="'+(pl-6)+'" y="'+(y+4)+'" font-size="10.5" fill="#7d6a5c" text-anchor="end">'+(opts.fmtY?opts.fmtY(val):Math.round(val))+'</text>';}
+  values.forEach(function(v,i){
+    var h=Math.max(2,ih*v/max),x=pl+bw*i+bw*0.18,y=pt+ih-h;
+    var col=opts.colorFn?opts.colorFn(i,v):(opts.color||"#542333");
+    s+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+(bw*0.64).toFixed(1)+'" height="'+h.toFixed(1)+'" rx="4" fill="'+col+'"><title>'+esc(labels[i])+": "+(opts.fmtTip?opts.fmtTip(v):v)+'</title></rect>';
+    if(opts.showVal)s+='<text x="'+(pl+bw*i+bw/2)+'" y="'+(y-5)+'" font-size="10.5" font-weight="700" fill="#542333" text-anchor="middle">'+v+'</text>';
+    s+='<text x="'+(pl+bw*i+bw/2)+'" y="'+(H-10)+'" font-size="10.5" fill="#7d6a5c" text-anchor="middle">'+esc(labels[i])+'</text>';
+  });
+  s+="</svg>"; el.innerHTML=s;
+}
+function lineChart(el,series,labels,opts){
+  opts=opts||{};var W=opts.w||680,H=opts.h||260,pl=52,pr=12,pt=16,pb=30;
+  var all=[];series.forEach(function(sr){all=all.concat(sr.data);});
+  var max=niceMax(Math.max.apply(null,all.concat([1]))),min=0;
+  var iw=W-pl-pr,ih=H-pt-pb,n=series[0].data.length;
+  function X(i){return pl+(n===1?iw/2:iw*i/(n-1));}
+  function Y(v){return pt+ih-ih*(v-min)/(max-min);}
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Line chart">';
+  for(var g=0;g<=4;g++){var y=pt+ih-(ih*g/4);var val=min+(max-min)*g/4;
+    s+='<line x1="'+pl+'" y1="'+y+'" x2="'+(W-pr)+'" y2="'+y+'" stroke="#EFE7D6"/>';
+    s+='<text x="'+(pl-6)+'" y="'+(y+4)+'" font-size="10.5" fill="#7d6a5c" text-anchor="end">'+(opts.fmtY?opts.fmtY(val):Math.round(val))+'</text>';}
+  series.forEach(function(sr){
+    var pts=sr.data.map(function(v,i){return X(i).toFixed(1)+","+Y(v).toFixed(1);}).join(" ");
+    if(sr.fill)s+='<polygon points="'+pl+","+(pt+ih)+" "+pts+" "+(pl+iw)+","+(pt+ih)+'" fill="'+sr.color+'" opacity="0.10"/>';
+    s+='<polyline points="'+pts+'" fill="none" stroke="'+sr.color+'" stroke-width="2.4" stroke-linejoin="round"/>';
+    sr.data.forEach(function(v,i){s+='<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="3" fill="#fff" stroke="'+sr.color+'" stroke-width="2"><title>'+esc(labels[i])+": "+(opts.fmtTip?opts.fmtTip(v):v)+'</title></circle>';});
+  });
+  var step=Math.max(1,Math.ceil(n/10));
+  labels.forEach(function(l,i){if(i%step===0||i===n-1)s+='<text x="'+X(i)+'" y="'+(H-10)+'" font-size="10.5" fill="#7d6a5c" text-anchor="middle">'+esc(l)+'</text>';});
+  s+="</svg>"; el.innerHTML=s;
+}
+function groupedBar(el,labels,groups,opts){
+  opts=opts||{};var W=opts.w||680,H=opts.h||250,pl=44,pr=8,pt=16,pb=30;
+  var all=[];groups.forEach(function(g){all=all.concat(g.data);});
+  var max=niceMax(Math.max.apply(null,all.concat([1])));
+  var iw=W-pl-pr,ih=H-pt-pb,slot=iw/labels.length,bw=Math.min(30,(slot*0.72)/groups.length);
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Grouped bar chart">';
+  for(var g=0;g<=4;g++){var y=pt+ih-(ih*g/4);
+    s+='<line x1="'+pl+'" y1="'+y+'" x2="'+(W-pr)+'" y2="'+y+'" stroke="#EFE7D6"/>';
+    s+='<text x="'+(pl-6)+'" y="'+(y+4)+'" font-size="10.5" fill="#7d6a5c" text-anchor="end">'+Math.round(max*g/4)+'</text>';}
+  labels.forEach(function(l,i){
+    var cx=pl+slot*i+slot/2,totalW=bw*groups.length+4*(groups.length-1),x0=cx-totalW/2;
+    groups.forEach(function(gr,j){
+      var v=gr.data[i],h=Math.max(2,ih*v/max),x=x0+j*(bw+4),y=pt+ih-h;
+      s+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+bw+'" height="'+h.toFixed(1)+'" rx="4" fill="'+gr.color+'"><title>'+esc(l)+" — "+esc(gr.name)+": "+v+" order</title></rect>";
+      s+='<text x="'+(x+bw/2)+'" y="'+(y-5)+'" font-size="10.5" font-weight="700" fill="#542333" text-anchor="middle">'+v+'</text>';
+    });
+    s+='<text x="'+cx+'" y="'+(H-10)+'" font-size="10.5" fill="#7d6a5c" text-anchor="middle">'+esc(l)+'</text>';
+  });
+  s+="</svg>"; el.innerHTML=s;
+}
+function donut(el,segments,opts){
+  opts=opts||{};var size=opts.size||210,cx=size/2,cy=size/2,r=size/2-8,ir=r*0.58;
+  var total=segments.reduce(function(a,s){return a+s.value;},0)||1;
+  var s='<svg viewBox="0 0 '+size+' '+size+'" role="img" aria-label="Donut chart">';
+  if(segments.length===1||total<=0){
+    s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+(segments[0]?segments[0].color:"#E9DCCB")+'"/>';
+  }else{
+    var a0=-Math.PI/2;
+    segments.forEach(function(sg){
+      if(sg.value<=0)return;
+      var a1=a0+(sg.value/total)*Math.PI*2;
+      var large=(a1-a0)>Math.PI?1:0;
+      var x0=cx+r*Math.cos(a0),y0=cy+r*Math.sin(a0),x1=cx+r*Math.cos(a1),y1=cy+r*Math.sin(a1);
+      var xi1=cx+ir*Math.cos(a1),yi1=cy+ir*Math.sin(a1),xi0=cx+ir*Math.cos(a0),yi0=cy+ir*Math.sin(a0);
+      var path="M"+x0.toFixed(1)+" "+y0.toFixed(1)+" A"+r+" "+r+" 0 "+large+" 1 "+x1.toFixed(1)+" "+y1.toFixed(1)+" L"+xi1.toFixed(1)+" "+yi1.toFixed(1)+" A"+ir+" "+ir+" 0 "+large+" 0 "+xi0.toFixed(1)+" "+yi0.toFixed(1)+" Z";
+      s+='<path d="'+path+'" fill="'+sg.color+'" stroke="#fff" stroke-width="2" style="cursor:'+(opts.onClick?"pointer":"default")+'" data-donut="'+esc(sg.name)+'"><title>'+esc(sg.name)+": "+(opts.fmtVal?opts.fmtVal(sg.value):sg.value)+" ("+(sg.value/total*100).toFixed(1).replace(".",",")+"%)</title></path>";
+      a0=a1;
+    });
+  }
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(ir-2)+'" fill="#fff"/>';
+  s+='<text x="'+cx+'" y="'+(cy-4)+'" font-size="17" font-weight="800" fill="#542333" text-anchor="middle">'+esc(opts.centerTop||"")+'</text>';
+  s+='<text x="'+cx+'" y="'+(cy+15)+'" font-size="10.5" fill="#7d6a5c" text-anchor="middle">'+esc(opts.centerSub||"")+'</text>';
+  s+="</svg>"; el.innerHTML=s;
+  if(opts.onClick){
+    var paths=el.querySelectorAll("[data-donut]");
+    for(var i=0;i<paths.length;i++){paths[i].addEventListener("click",function(){opts.onClick(this.getAttribute("data-donut"));});}
+  }
+}
+function legendHtml(items){
+  return items.map(function(it){return '<span><i style="background:'+it.color+'"></i>'+esc(it.name)+(it.extra?" — "+it.extra:"")+"</span>";}).join("");
+}
+</script>
+
+<script>
+/* ================= NAVIGATION ================= */
+function goTo(page){
+  state.page=page;
+  var pages=document.querySelectorAll(".page");
+  for(var i=0;i<pages.length;i++)pages[i].classList.toggle("active",pages[i].id==="page-"+page);
+  var btns=document.querySelectorAll("#mainNav button");
+  for(var j=0;j<btns.length;j++)btns[j].classList.toggle("active",btns[j].getAttribute("data-page")===page);
+  window.scrollTo({top:0,behavior:"smooth"});
+  applySearch();
+}
+document.querySelectorAll("[data-goto]").forEach(function(b){
+  b.addEventListener("click",function(){goTo(b.getAttribute("data-goto"));});
+});
+document.querySelectorAll("#mainNav button").forEach(function(b){
+  b.addEventListener("click",function(){goTo(b.getAttribute("data-page"));});
+});
+
+/* branch picker cards (top of Dashboard) */
+document.querySelectorAll("[data-bpick]").forEach(function(b){
+  b.addEventListener("click",function(){setBranch(b.getAttribute("data-bpick"));});
+});
+function setBranch(br){
+  state.branch=br; state.floorBranch=br; state.tablesBranch=br;
+  document.querySelectorAll("[data-bpick]").forEach(function(x){x.classList.toggle("selected",x.getAttribute("data-bpick")===br);});
+  document.querySelectorAll("#floorBranchSeg button").forEach(function(x){x.classList.toggle("active",x.getAttribute("data-fbranch")===br);});
+  document.querySelectorAll("#tablesBranchSeg button").forEach(function(x){x.classList.toggle("active",x.getAttribute("data-tbranch")===br);});
+  $("fBranch").value=br; onFilterChange();
+  renderOrdersFloor(); renderTablesPage();
+  toast("Cabang aktif: "+br+" — "+(br==="B001"?"Padang Center":"Padang Campus")+". Filter & KPI mengikuti cabang ini.");
+}
+$("btnSettings").addEventListener("click",function(){toast("Pengaturan: panel pengaturan demo — tidak ada perubahan yang disimpan pada versi laporan ini.");});
+$("btnLogout").addEventListener("click",function(){toast("Keluar: sesi demo tidak benar-benar keluar. Dashboard tetap terbuka untuk presentasi.");});
+$("bellBtn").addEventListener("click",function(e){e.stopPropagation();$("notifPanel").classList.toggle("open");});
+document.addEventListener("click",function(e){
+  if(!$("notifPanel").contains(e.target)&&e.target!==$("bellBtn"))$("notifPanel").classList.remove("open");
+});
+/* notifications: 5 unread at load; clicking one marks it read and opens its page */
+function refreshNotifBadge(){
+  var n=document.querySelectorAll("#notifList .notif-item:not(.read)").length;
+  var b=$("bellBadge"); b.textContent=n; b.style.display=n>0?"flex":"none";
+  var nb=$("navAlertBadge"); if(nb){nb.textContent=n; nb.style.display=n>0?"flex":"none";}
+}
+document.querySelectorAll("#notifList .notif-item").forEach(function(it){
+  it.addEventListener("click",function(){
+    var wasRead=it.classList.contains("read");
+    it.classList.add("read"); refreshNotifBadge();
+    $("notifPanel").classList.remove("open");
+    goTo(it.getAttribute("data-notif-page"));
+    if(!wasRead)toast("Notifikasi ditandai sudah dibaca.");
+  });
+});
+$("btnMarkAllRead").addEventListener("click",function(e){
+  e.stopPropagation();
+  document.querySelectorAll("#notifList .notif-item").forEach(function(it){it.classList.add("read");});
+  refreshNotifBadge();
+  toast("Semua notifikasi ditandai sudah dibaca.");
+});
+
+/* ================= GLOBAL FILTERS ================= */
+function fillDaySelects(){
+  var s=$("fStart"),e=$("fEnd"),htmlS="",htmlE="";
+  for(var d=1;d<=30;d++){htmlS+='<option value="'+d+'">'+d+' Sep 2026</option>';htmlE+='<option value="'+d+'">'+d+' Sep 2026</option>';}
+  s.innerHTML=htmlS; e.innerHTML=htmlE; s.value="1"; e.value="30";
+}
+/* v5: KPI dihitung persis dari ORDERS_V5 (876 order Completed), bukan perkiraan */
+function catIdxOf(name){return name==="ALL"?-1:CAT_NAMES.indexOf(name);}
+function scopeOrders(ignoreBranch,ignoreCategory){
+  var f=state.filter,ci=catIdxOf(f.category);
+  var bi=f.branch==="B001"?0:f.branch==="B002"?1:-1;
+  return ORDERS_V5.filter(function(o){
+    if(o[0]<f.start||o[0]>f.end)return false;
+    if(!ignoreBranch&&bi>=0&&o[1]!==bi)return false;
+    if(!ignoreCategory&&ci>=0&&!(o[6][ci]>0))return false;
+    return true;
+  });
+}
+function aggOrders(rows){
+  var ci=catIdxOf(state.filter.category);
+  var rev=0,cost=0,prep=0,delayed=0,rsum=0,rcount=0;
+  for(var i=0;i<rows.length;i++){
+    var o=rows[i];
+    rev+=ci>=0?o[6][ci]:o[4];
+    cost+=ci>=0?o[7][ci]:o[5];
+    prep+=o[3];
+    if(o[3]>15)delayed++;
+    if(o[8]!==null&&o[8]!==undefined){rsum+=o[8];rcount++;}
+  }
+  var n=rows.length;
+  return {orders:n,revenue:rev,profit:rev-cost,margin:rev?(rev-cost)/rev*100:0,delayed:delayed,ontime:n-delayed,
+    delayedPct:n?delayed/n*100:0,avgPrep:n?prep/n:0,prepSum:prep,aov:n?rev/n:0,
+    rating:rcount?rsum/rcount:0,ratedCount:rcount};
+}
+function filteredDaily(){
+  var f=state.filter,ci=catIdxOf(f.category);
+  var rows=scopeOrders(false,false);
+  var out=[];
+  for(var d=f.start;d<=f.end;d++)out.push({day:d,value:0});
+  rows.forEach(function(o){out[o[0]-f.start].value+=ci>=0?o[6][ci]:o[4];});
+  return out;
+}
+function filteredTotals(){
+  var a=aggOrders(scopeOrders(false,false));
+  a.days=filteredDaily();
+  if(isDefaultFilter()&&state.extraOrders>0){
+    a.avgPrep=(a.prepSum+state.extraPrep)/(a.orders+state.extraOrders);
+    a.revenue+=state.extraRevenue; a.profit+=state.extraProfit; a.orders+=state.extraOrders;
+    a.delayedPct=a.orders?a.delayed/a.orders*100:0;
+    a.margin=a.revenue?a.profit/a.revenue*100:0;
+    a.aov=a.orders?a.revenue/a.orders:0;
+  }
+  return a;
+}
+function isDefaultFilter(){
+  var f=state.filter; return f.start===1&&f.end===30&&f.branch==="ALL"&&f.category==="ALL";
+}
+function onFilterChange(){
+  var s=parseInt($("fStart").value,10),e=parseInt($("fEnd").value,10);
+  if(s>e){var t=s;s=e;e=t;$("fStart").value=s;$("fEnd").value=e;}
+  state.filter.start=s; state.filter.end=e;
+  state.filter.branch=$("fBranch").value; state.filter.category=$("fCategory").value;
+  renderDashboard(); renderSales();
+}
+["fStart","fEnd","fBranch","fCategory"].forEach(function(id){$(id).addEventListener("change",onFilterChange);});
+$("btnResetFilter").addEventListener("click",function(){
+  $("fStart").value="1";$("fEnd").value="30";$("fBranch").value="ALL";$("fCategory").value="ALL";
+  onFilterChange(); toast("Filter direset ke 1–30 Sep 2026, semua cabang & kategori.");
+});
+
+/* ================= DASHBOARD ================= */
+function renderBranchCards(){
+  var rows=scopeOrders(true,false);
+  [0,1].forEach(function(b){
+    var a=aggOrders(rows.filter(function(o){return o[1]===b;}));
+    var sfx=b===0?"B001":"B002";
+    $("bpRev"+sfx).textContent=fmtRp(a.revenue);
+    $("bpOrd"+sfx).textContent=fmtNum(a.orders);
+    $("bpLate"+sfx).textContent=fmtNum(a.delayed)+" ("+a.delayedPct.toFixed(1).replace(".",",")+"%)";
+  });
+}
+function renderDashboard(){
+  var t=filteredTotals(), f=state.filter;
+  var def=isDefaultFilter();
+  var rev=t.revenue;
+  var ord=t.orders;
+  var delayed=t.delayed;
+  var pctTotal=t.delayedPct;
+  var prepTxt=t.avgPrep.toFixed(1).replace(".",",");
+  var ratingTxt=t.rating.toFixed(2).replace(".",",");
+  var kpis=[
+    {label:"Total Pendapatan",value:fmtRp(rev),sub:def?"order Selesai, Sep 2026":"sesuai filter aktif",pct:Math.min(100,rev/66434000*100),page:"sales",icon:"money",bg:"var(--redbg)",fg:"#542333"},
+    {label:"Total Order Selesai",value:fmtNum(ord)+(def?" / 900":""),sub:def?"876 Selesai dari 900 order":"order Selesai sesuai filter aktif",pct:Math.min(100,ord/900*100),page:"orders",icon:"cart",bg:"var(--olivebg)",fg:"#7E4A54"},
+    {label:"Rata-Rata Waktu Prep",value:prepTxt+" mnt",sub:t.avgPrep<=15?"target ≤15 mnt — tercapai":"target ≤15 mnt — belum tercapai",pct:Math.min(100,Math.round(t.avgPrep/15*100)),page:"kitchen",icon:"clock",bg:"#F3EAD9",fg:"#542333"},
+    {label:"Order Terlambat",value:fmtNum(delayed),sub:pctTotal.toFixed(1).replace(".",",")+"% — target <10%, "+(pctTotal<10?"tercapai":"belum tercapai"),pct:Math.min(100,pctTotal*3),red:true,alert:true,page:"kitchen",icon:"warn",bg:"var(--redbg)",fg:"#542333"},
+    {label:"Rating Pelanggan",value:ratingTxt+" / 5",sub:def?"dari 299 ulasan • 223 beri ≥4★":"dari "+fmtNum(t.ratedCount)+" ulasan pada order terfilter",pct:Math.round(t.rating/5*100),page:"sales",icon:"star",bg:"var(--amberbg)",fg:"#8A6A24"}
+  ];
+  $("dashKpis").innerHTML=kpis.map(function(k){
+    return '<button class="kpi'+(k.alert?" alert":"")+'" data-kpage="'+k.page+'">'
+      +'<span class="k-head"><span class="k-label">'+k.label+'</span><span class="k-ic" style="background:'+k.bg+'">'+iconSvg(k.icon,k.fg,18)+'</span></span>'
+      +'<span class="k-value" style="display:block">'+k.value+'</span>'
+      +'<span class="k-sub" style="display:block">'+k.sub+'</span>'
+      +'<span class="progress" style="display:block"><i class="'+(k.red?"red":"")+'" style="width:'+k.pct+'%"></i></span></button>';
+  }).join("");
+  document.querySelectorAll("#dashKpis [data-kpage]").forEach(function(b){
+    b.addEventListener("click",function(){goTo(b.getAttribute("data-kpage"));});
+  });
+  var scopeTxt=(f.branch==="ALL"?"semua cabang":"cabang "+f.branch)+" • "+(f.category==="ALL"?"semua kategori":f.category);
+  $("filterNote").textContent="Filter aktif: "+f.start+"–"+f.end+" Sep 2026 • "+scopeTxt+". Pendapatan "+fmtRp(rev)+", "+fmtNum(ord)+" order selesai, laba kotor "+fmtRp(t.profit)+" (margin "+t.margin.toFixed(1).replace(".",",")+"%).";
+  $("dashDailyTitle").textContent="Tren Pendapatan Harian — "+f.start+" s.d. "+f.end+" Sep 2026";
+  var labels=t.days.map(function(o){return ""+o.day;});
+  var vals=t.days.map(function(o){return o.value;});
+  lineChart($("dashDailyChart"),[{data:vals,color:"#542333",fill:true}],labels,{fmtY:function(v){return fmtShort(v);},fmtTip:function(v){return fmtRp(v);}});
+  renderBranchCards();
+  renderHourly();
+}
+function renderHourly(){
+  var mode=$("hourlyMode").value;
+  var data= mode==="today"?HOURLY_TODAY:HOURLY_SEP;
+  $("hourlyTitle").textContent= mode==="today" ? "Ringkasan Penjualan — Hari Ini, 30 Sep 2026" : "Ringkasan Penjualan — September 2026";
+  barChart($("hourlyChart"),HOURLY_LABELS.map(function(h){return h+".00";}),data,{
+    color:"#542333",showVal:true,h:230,
+    colorFn:function(i,v){return v===Math.max.apply(null,data)?"#542333":"#542333";},
+    fmtTip:function(v){return v+" order selesai";}
+  });
+}
+$("hourlyMode").addEventListener("change",renderHourly);
+function renderRecent(){
+  var rows=ORDERS.slice(0,5);
+  $("recentTbody").innerHTML=rows.map(function(o){
+    var st=orderStatus(o);
+    return '<tr class="clickable" data-rid="'+o.id+'"><td><b>'+o.id+'</b></td><td>'+o.time+'</td><td>'+o.branch+'</td><td>'+o.prep+' mnt</td><td class="num"><b>'+fmtRp(o.total)+'</b></td><td><span class="tag '+st.cls+'">'+st.label+'</span></td></tr>';
+  }).join("");
+  $("recentTbody").querySelectorAll("tr[data-rid]").forEach(function(tr){
+    tr.addEventListener("click",function(){goTo("orders");selectOrder(tr.getAttribute("data-rid"));});
+  });
+  $("topMenuList").innerHTML=TOP_SELLING.slice(0,5).map(function(r,i){
+    return '<div class="dl-row" style="display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed #F0E8D5;padding:7px 0"><span><b>'+(i+1)+'. '+esc(r[0])+'</b><br><small style="color:var(--muted)">'+r[1]+' • '+r[2]+' porsi</small></span><b>'+fmtRp(r[3])+'</b></div>';
+  }).join("");
+}
+function renderActivities(){
+  $("activityList").innerHTML=activities.slice(0,7).map(function(a){
+    return '<div class="activity-item"><div class="a-ic" style="background:'+a.bg+'">'+iconSvg(a.icon,a.fg,17)+'</div><div><p>'+a.text+'</p><small>'+a.time+'</small></div></div>';
+  }).join("");
+}
+</script>
+
+<script>
+/* ================= ORDERS PAGE ================= */
+function orderMatchesSearch(o){
+  if(!state.search)return true;
+  var hay=(o.id+" "+o.branch+" "+o.table+" "+o.type+" "+o.pay+" "+o.items.map(function(i){return i[0];}).join(" ")).toLowerCase();
+  return hay.indexOf(state.search)>=0;
+}
+function renderOrders(){
+  var mode=state.orderFilter;
+  var rows=ORDERS.filter(function(o){
+    if(mode==="ontime"&&o.prep>15)return false;
+    if(mode==="late"&&o.prep<=15)return false;
+    if(mode==="cancelled")return false;
+    return orderMatchesSearch(o);
+  });
+  var PAGE_SIZE=5;
+  var totalPages=Math.max(1,Math.ceil(rows.length/PAGE_SIZE));
+  if(state.orderPage>totalPages)state.orderPage=totalPages;
+  if(state.orderPage<1)state.orderPage=1;
+  var pageRows= mode==="cancelled" ? [] : rows.slice((state.orderPage-1)*PAGE_SIZE,state.orderPage*PAGE_SIZE);
+  var tb=$("ordersTbody");
+  tb.innerHTML=pageRows.map(function(o){
+    var st=orderStatus(o);
+    return '<tr class="clickable'+(state.selectedOrder===o.id?" selected":"")+'" data-oid="'+o.id+'">'
+      +"<td><b>"+o.id+"</b><br><small style='color:var(--muted)'>30 Sep 2026</small></td>"
+      +"<td>"+o.time+"</td>"
+      +"<td>"+o.branch+(o.table!=="-"?" • "+o.table:"")+"</td>"
+      +"<td>"+o.type+"</td><td>"+o.pay+"</td>"
+      +"<td>"+o.prep+" mnt</td>"
+      +'<td class="num"><b>'+fmtRp(o.total)+"</b></td>"
+      +'<td><span class="tag '+st.cls+'">'+st.label+"</span></td></tr>";
+  }).join("");
+  var empty=$("ordersEmpty");
+  if(mode==="cancelled"){
+    empty.style.display="block";
+    empty.textContent="Ada 24 order dibatalkan selama Sep 2026 (2,67% dari 900), tetapi order batal tidak termasuk dalam daftar 14 order Selesai terakhir di atas.";
+    tb.innerHTML="";
+  }else if(rows.length===0){
+    empty.style.display="block";
+    empty.textContent="Tidak ada order yang cocok dengan filter / pencarian saat ini.";
+  }else{empty.style.display="none";}
+  tb.querySelectorAll("tr[data-oid]").forEach(function(tr){
+    tr.addEventListener("click",function(){selectOrder(tr.getAttribute("data-oid"));});
+  });
+  var pager=$("ordersPager");
+  if(mode==="cancelled"||rows.length===0){pager.style.display="none";}
+  else{
+    pager.style.display="flex";
+    $("ordersPageInfo").textContent="Halaman "+state.orderPage+" dari "+totalPages+" • "+rows.length+" order pada filter ini (5 per halaman)";
+    $("btnPagePrev").disabled= state.orderPage<=1;
+    $("btnPageNext").disabled= state.orderPage>=totalPages;
+  }
+  var note=$("ordersTableFilterNote");
+  if(state.search){note.innerHTML='<p class="filter-note">Pencarian "'+esc(state.search)+'" diterapkan pada tabel order.</p>';}
+  else note.innerHTML="";
+}
+$("btnPagePrev").addEventListener("click",function(){if(state.orderPage>1){state.orderPage--;renderOrders();}});
+$("btnPageNext").addEventListener("click",function(){state.orderPage++;renderOrders();});
+function selectOrder(id){
+  state.selectedOrder=id;
+  var o=null; ORDERS.forEach(function(x){if(x.id===id)o=x;});
+  if(!o)return;
+  renderOrders();
+  var st=orderStatus(o);
+  var itemsHtml=o.items.map(function(it){
+    var price=MENU_PRICE[it[0]]||0;
+    return '<div class="dl-row"><span class="dl-k">'+esc(it[0])+" × "+it[1]+'</span><b>'+fmtRp(price*it[1])+"</b></div>";
+  }).join("");
+  $("orderDetail").innerHTML=
+    '<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:16px">'+o.id+'</b><span class="tag '+st.cls+'">'+st.label+'</span></div>'
+    +'<div class="detail-list">'
+    +'<div class="dl-row"><span class="dl-k">Tanggal & waktu</span><b>30 Sep 2026 • '+o.time+'</b></div>'
+    +'<div class="dl-row"><span class="dl-k">Cabang</span><b>'+o.branch+" — "+(o.branch==="B001"?"Padang Center":"Padang Campus")+'</b></div>'
+    +'<div class="dl-row"><span class="dl-k">Meja / Tipe</span><b>'+(o.table!=="-"?o.table+" • ":"")+o.type+'</b></div>'
+    +'<div class="dl-row"><span class="dl-k">Pembayaran</span><b>'+o.pay+'</b></div>'
+    +'<div class="dl-row"><span class="dl-k">Waktu prep</span><b>'+o.prep+' menit'+(o.prep>15?" (terlambat)":"")+'</b></div>'
+    +itemsHtml
+    +'<div class="dl-row" style="border-bottom:none"><span class="dl-k"><b>Total</b></span><b style="color:var(--chili-dark)">'+fmtRp(o.total)+'</b></div>'
+    +'</div>'
+    +'<button class="btn olive small" style="margin-top:12px" onclick="goTo(\'kitchen\')">Lihat di Dapur</button>';
+}
+document.querySelectorAll("#orderPills .pill").forEach(function(p){
+  p.addEventListener("click",function(){
+    document.querySelectorAll("#orderPills .pill").forEach(function(x){x.classList.remove("active");});
+    p.classList.add("active"); state.orderFilter=p.getAttribute("data-ofilter"); state.orderPage=1; renderOrders();
+  });
+});
+/* orders floor (mini) */
+document.querySelectorAll("#floorBranchSeg button").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll("#floorBranchSeg button").forEach(function(x){x.classList.remove("active");});
+    b.classList.add("active"); state.floorBranch=b.getAttribute("data-fbranch"); renderOrdersFloor();
+  });
+});
+function floorClass(use,cleaned){if(cleaned)return " cleaned";if(use>=30)return " hot";if(use>=20)return " mid";return "";}
+function renderOrdersFloor(){
+  var br=state.floorBranch, uses=TABLE_USE[br];
+  $("floorBranchLabel").textContent="Cabang "+br+" — warna menurut pemakaian Sep 2026";
+  $("ordersFloor").innerHTML=uses.map(function(u,i){
+    var t=tableName(i), key=br+"-"+t;
+    return '<button class="floor-table'+floorClass(u,state.cleaned[key])+(state.selectedTable===key?" selected":"")+'" data-ftable="'+key+'"><div class="ft-n">'+t+'</div><div class="ft-u">'+u+'× dipakai • '+tableCap(t)+' kursi</div></button>';
+  }).join("");
+  $("ordersFloor").querySelectorAll("[data-ftable]").forEach(function(b){
+    b.addEventListener("click",function(){showFloorTableDetail(b.getAttribute("data-ftable"));});
+  });
+}
+function showFloorTableDetail(key){
+  state.selectedTable=key; renderOrdersFloor(); renderTablesPage();
+  var parts=key.split("-"), br=parts[0], t=parts[1];
+  var idx=parseInt(t.slice(1),10)-1, use=TABLE_USE[br][idx];
+  var last=lastOrderFor(br,t);
+  $("floorTableDetail").innerHTML='<div class="detail-list">'
+    +'<div class="dl-row"><span class="dl-k">Meja</span><b>'+t+" — "+br+'</b></div>'
+    +'<div class="dl-row"><span class="dl-k">Kapasitas</span><b>'+tableCap(t)+' kursi</b></div>'
+    +'<div class="dl-row"><span class="dl-k">Dipakai Sep 2026</span><b>'+use+'×</b></div>'
+    +'<div class="dl-row"><span class="dl-k">Order terakhir</span><b>'+(last?last.id+" • "+last.time:"Tidak ada di 14 order terakhir")+'</b></div></div>'
+    +'<button class="btn small" style="margin-top:10px" onclick="goTo(\'tables\')">Buka di Halaman Tables</button>';
+}
+
+/* ================= TABLES PAGE ================= */
+document.querySelectorAll("#tablesBranchSeg button").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll("#tablesBranchSeg button").forEach(function(x){x.classList.remove("active");});
+    b.classList.add("active"); state.tablesBranch=b.getAttribute("data-tbranch"); renderTablesPage();
+  });
+});
+document.querySelectorAll("#tablesCapSeg button").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll("#tablesCapSeg button").forEach(function(x){x.classList.remove("active");});
+    b.classList.add("active"); state.tablesCap=b.getAttribute("data-cap"); renderTablesPage();
+  });
+});
+function renderTablesPage(){
+  var br=state.tablesBranch, uses=TABLE_USE[br];
+  $("tablesFloorTitle").textContent="Denah Lantai — "+br+" "+(br==="B001"?"Padang Center":"Padang Campus");
+  var html="";
+  uses.forEach(function(u,i){
+    var t=tableName(i), cap=tableCap(t), key=br+"-"+t;
+    if(state.tablesCap!=="all"&&cap!==parseInt(state.tablesCap,10))return;
+    html+='<button class="floor-table'+floorClass(u,state.cleaned[key])+(state.selectedTable===key?" selected":"")+'" data-ttable="'+key+'"><div class="ft-n">'+t+'</div><div class="ft-u">'+cap+' kursi • '+u+'× dipakai</div>'+(state.cleaned[key]?'<div class="ft-u" style="color:var(--olive-dark);font-weight:700">Sudah dibersihkan</div>':"")+'</button>';
+  });
+  $("tablesFloor").innerHTML=html||'<div class="empty-note">Tidak ada meja pada filter ini.</div>';
+  $("tablesFloor").querySelectorAll("[data-ttable]").forEach(function(b){
+    b.addEventListener("click",function(){showTableDetail(b.getAttribute("data-ttable"));});
+  });
+}
+function showTableDetail(key){
+  state.selectedTable=key; renderTablesPage(); renderOrdersFloor();
+  var parts=key.split("-"), br=parts[0], t=parts[1];
+  var idx=parseInt(t.slice(1),10)-1, use=TABLE_USE[br][idx];
+  var last=lastOrderFor(br,t);
+  var cleaned=!!state.cleaned[key];
+  $("tableDetail").innerHTML=
+    '<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:16px">Meja '+t+'</b><span class="tag '+(cleaned?"green":use>=30?"red":"beige")+'">'+(cleaned?"Sudah dibersihkan":use>=30?"Sangat sibuk":"Normal")+'</span></div>'
+    +'<div class="detail-list">'
+    +'<div class="dl-row"><span class="dl-k">Cabang</span><b>'+br+" — "+(br==="B001"?"Padang Center":"Padang Campus")+'</b></div>'
+    +'<div class="dl-row"><span class="dl-k">Kapasitas</span><b>'+tableCap(t)+' kursi</b></div>'
+    +'<div class="dl-row"><span class="dl-k">Dipakai Sep 2026</span><b>'+use+'×</b></div>'
+    +'<div class="dl-row"><span class="dl-k">Order terakhir</span><b>'+(last?last.id+" • 30 Sep "+last.time+" • "+fmtRp(last.total):"Tidak ada di 14 order terakhir")+'</b></div></div>'
+    +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">'
+    +'<button class="btn small" id="tdViewOrders">Lihat Order</button>'
+    +'<button class="btn olive small" id="tdClean">'+(cleaned?"Sudah Bersih ✓":"Tandai Selesai / Bersihkan")+'</button></div>';
+  $("tdViewOrders").addEventListener("click",function(){
+    goTo("orders");
+    state.search=t.toLowerCase(); $("globalSearch").value=t; renderOrders();
+    toast("Orders difilter ke meja "+t+" ("+br+"). Kosongkan kotak Search untuk melihat semua order.");
+  });
+  $("tdClean").addEventListener("click",function(){
+    if(state.cleaned[key])return;
+    state.cleaned[key]=true; renderTablesPage(); renderOrdersFloor(); showTableDetail(key);
+    addActivity("check","var(--olivebg)","#7E4A54","Meja <b>"+t+" ("+br+")</b> ditandai selesai &amp; dibersihkan.","");
+    activities[0].time="Baru saja • sesi ini";
+    toast("Meja "+t+" ("+br+") ditandai selesai/dibersihkan.");
+  });
+}
+</script>
+
+<script>
+/* ================= KITCHEN PAGE ================= */
+function renderKitchen(){
+  var cols=STATIONS.concat(["Selesai"]);
+  var html="";
+  cols.forEach(function(st){
+    if(state.kitchenStation!=="all"&&st!==state.kitchenStation&&st!=="Selesai")return;
+    var cards=ORDERS.filter(function(o){
+      if(st==="Selesai")return !!state.kitchenDone[o.id];
+      return !state.kitchenDone[o.id]&&orderStation(o)===st;
+    });
+    html+='<div class="kcol'+(st==="Selesai"?" done":"")+'"><h3>'+st+'<span class="kcount">'+cards.length+'</span></h3>';
+    if(cards.length===0)html+='<p style="font-size:12.5px;color:var(--muted);margin-top:10px">Tidak ada order.</p>';
+    cards.forEach(function(o){
+      var stt=orderStatus(o);
+      html+='<button class="kcard'+(state.kitchenSelected===o.id?" selected":"")+'" data-koid="'+o.id+'">'
+        +'<span class="kc-id">'+o.id+'</span> <span class="tag '+stt.cls+'" style="float:right">'+stt.label+'</span>'
+        +'<div class="kc-items">'+o.items.map(function(i){return esc(i[0])+" ×"+i[1];}).join(", ")+'</div>'
+        +'<div class="kc-meta"><span class="tag beige">'+o.branch+(o.table!=="-"?" • "+o.table:" • Takeaway")+'</span><span class="tag '+(o.prep>15?"red":"beige")+'">'+o.prep+' mnt</span><span class="tag beige">'+o.time+'</span></div>'
+        +"</button>";
+    });
+    html+="</div>";
+  });
+  $("kanban").innerHTML=html;
+  $("kanban").querySelectorAll("[data-koid]").forEach(function(c){
+    c.addEventListener("click",function(){selectKitchenOrder(c.getAttribute("data-koid"));});
+  });
+}
+function selectKitchenOrder(id){
+  state.kitchenSelected=id; renderKitchen();
+  var o=null; ORDERS.forEach(function(x){if(x.id===id)o=x;});
+  if(!o)return;
+  var done=!!state.kitchenDone[id];
+  var stt=orderStatus(o);
+  var steps=["Memasak","Siap","Disajikan","Diantar"];
+  var activeCount= done?4:1;
+  var stepsHtml='<div class="steps">'+steps.map(function(s,i){
+    return '<div class="step'+(i<activeCount?" on":"")+'"><div class="s-dot">'+(i<activeCount?"✓":(i+1))+'</div><div class="s-l">'+s+'</div></div>';
+  }).join("")+"</div>";
+  $("kitchenDetail").innerHTML=
+    '<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:16px">'+o.id+'</b><span class="tag '+stt.cls+'">'+stt.label+'</span></div>'
+    +'<div class="detail-list">'
+    +'<div class="dl-row"><span class="dl-k">Stasiun</span><b>'+orderStation(o)+'</b></div>'
+    +'<div class="dl-row"><span class="dl-k">Cabang / Meja</span><b>'+o.branch+(o.table!=="-"?" • "+o.table:" • Takeaway")+'</b></div>'
+    +'<div class="dl-row"><span class="dl-k">Item</span><b>'+o.items.map(function(i){return esc(i[0])+" ×"+i[1];}).join(", ")+'</b></div>'
+    +'<div class="dl-row"><span class="dl-k">Waktu prep</span><b>'+o.prep+' menit</b></div>'
+    +'<div class="dl-row"><span class="dl-k">Total</span><b>'+fmtRp(o.total)+'</b></div></div>'
+    +stepsHtml
+    +(done
+      ? '<p style="font-size:13.5px;color:var(--olive-dark);font-weight:700">Order ini sudah ditandai Siap &amp; selesai di papan dapur sesi ini.</p>'
+      : '<button class="btn olive" id="btnMarkReady" style="width:100%">Tandai Siap</button>');
+  var btn=$("btnMarkReady");
+  if(btn)btn.addEventListener("click",function(){
+    state.kitchenDone[id]=true; renderKitchen(); selectKitchenOrder(id);
+    addActivity("check","var(--olivebg)","#7E4A54","Order <b>"+id+"</b> ditandai <b>Siap</b> di Dapur ("+orderStation(o)+").","");
+    activities[0].time="Baru saja • sesi ini";
+    toast(id+" dipindahkan ke kolom Selesai.");
+  });
+}
+document.querySelectorAll("#kitchenPills .pill").forEach(function(p){
+  p.addEventListener("click",function(){
+    document.querySelectorAll("#kitchenPills .pill").forEach(function(x){x.classList.remove("active");});
+    p.classList.add("active"); state.kitchenStation=p.getAttribute("data-station"); renderKitchen();
+  });
+});
+
+/* ================= INVENTORY PAGE ================= */
+function renderInventory(){
+  var rows=INV.map(function(it,idx){return {it:it,idx:idx};}).filter(function(r){
+    if(state.invCat!=="all"&&r.it[2]!==state.invCat)return false;
+    if(state.search){
+      var hay=(r.it[0]+" "+r.it[1]+" "+r.it[2]).toLowerCase();
+      if(hay.indexOf(state.search)<0)return false;
+    }
+    return true;
+  });
+  $("invTbody").innerHTML=rows.map(function(r){
+    var it=r.it, st=invStatus(it);
+    return "<tr><td><b>"+esc(it[0])+"</b></td><td>"+it[1]+"</td><td>"+it[2]+'</td>'
+      +'<td class="num">'+fmtDec(it[3])+" "+it[5]+'</td><td class="num">'+fmtDec(it[4])+" "+it[5]+"</td>"
+      +'<td><span class="tag '+st.cls+'">'+st.label+'</span></td>'
+      +'<td><button class="btn ghost small" data-restock="'+r.idx+'">Isi Ulang +10</button></td></tr>';
+  }).join("");
+  $("invEmpty").style.display=rows.length===0?"block":"none";
+  $("invTbody").querySelectorAll("[data-restock]").forEach(function(b){
+    b.addEventListener("click",function(){restock(parseInt(b.getAttribute("data-restock"),10));});
+  });
+  /* KPI + donut mengikuti filter */
+  var crit=rows.filter(function(r){return invStatus(r.it).label==="Kritis";}).length;
+  var safe=rows.length-crit;
+  var kpis=[
+    {label:"Total Bahan",value:rows.length+""},
+    {label:"Stok Rendah",value:crit+"",sub:"stok di bawah 50% titik reorder"},
+    {label:"Kritis",value:crit+"",sub:crit?"Noodles — perlu pesanan pembelian":"tidak ada item kritis"},
+    {label:"Jenis Bahan",value:"12",sub:"jenis bahan di semua cabang"}
+  ];
+  $("invKpis").innerHTML=kpis.map(function(k){
+    return '<div class="kpi"><div class="k-head"><span class="k-label">'+k.label+'</span></div><div class="k-value">'+k.value+'</div>'+(k.sub?'<div class="k-sub">'+k.sub+'</div>':"")+"</div>";
+  }).join("");
+  donut($("invDonut"),[
+    {name:"Aman",value:safe,color:"#A96D78"},
+    {name:"Kritis",value:crit,color:"#542333"}
+  ],{centerTop:rows.length+" item",centerSub:"sesuai filter"});
+  $("invDonutLegend").innerHTML=legendHtml([{name:"Aman",color:"#A96D78",extra:safe+" item"},{name:"Kritis",color:"#542333",extra:crit+" item"}]);
+}
+function restock(idx){
+  var it=INV[idx];
+  it[3]=Math.round((it[3]+10)*100)/100;
+  state.invRestocked[idx]=true;
+  var st=invStatus(it);
+  renderInventory();
+  addActivity("box","var(--olivebg)","#7E4A54","Isi Ulang <b>"+esc(it[0])+" ("+it[1]+")</b> +10 "+it[5]+" → stok sekarang "+fmtDec(it[3])+" "+it[5]+" ("+st.label+").","");
+  activities[0].time="Baru saja • sesi ini";
+  toast(it[0]+" "+it[1]+" diisi ulang +10 → "+fmtDec(it[3])+" "+it[5]+" ("+st.label+").");
+}
+document.querySelectorAll("#invPills .pill").forEach(function(p){
+  p.addEventListener("click",function(){
+    document.querySelectorAll("#invPills .pill").forEach(function(x){x.classList.remove("active");});
+    p.classList.add("active"); state.invCat=p.getAttribute("data-icat"); renderInventory();
+  });
+});
+$("btnPO").addEventListener("click",function(){
+  addActivity("cart","#F3EAD9","#542333","<b>Pesanan Pembelian dibuat untuk Noodles</b> — restock kedua cabang (B001 &amp; B002).","");
+  activities[0].time="Baru saja • sesi ini";
+  toast("Pesanan Pembelian untuk Noodles dibuat & dicatat di Aktivitas Terbaru.");
+});
+</script>
+
+<script>
+/* ================= SALES / REPORTS PAGE ================= */
+function weeklyAgg(arr){
+  var w=[0,0,0,0];
+  arr.forEach(function(v,i){w[Math.min(3,Math.floor(i/7))]+=v;});
+  return w;
+}
+function renderSales(){
+  var t=filteredTotals(), def=isDefaultFilter(), f=state.filter;
+  var rev=t.revenue;
+  var ord=t.orders;
+  var kpis=[
+    {label:"Total Pendapatan",value:fmtRp(rev)},
+    {label:"Total Order Selesai",value:fmtNum(ord)},
+    {label:"AOV (Rata-Rata Nilai Order)",value:fmtRp(ord?rev/ord:0)},
+    {label:"Rata-Rata Waktu Prep",value:t.avgPrep.toFixed(1).replace(".",",")+" mnt"},
+    {label:"Pembatalan",value:"2,67%",sub:"24 dari 900 order dibatalkan"}
+  ];
+  $("salesKpis").innerHTML=kpis.map(function(k){
+    return '<div class="kpi"><div class="k-head"><span class="k-label">'+k.label+'</span></div><div class="k-value">'+k.value+'</div>'+(k.sub?'<div class="k-sub">'+k.sub+'</div>':"")+"</div>";
+  }).join("");
+  $("salesFilterNote").textContent="Filter aktif: "+f.start+"–"+f.end+" Sep 2026 • "+(f.branch==="ALL"?"semua cabang":f.branch)+" • "+(f.category==="ALL"?"semua kategori":f.category)+". Atur di panel filter halaman Dashboard.";
+  /* revenue chart */
+  var days=filteredDaily();
+  if(state.revMode==="daily"){
+    $("revChartTitle").textContent="Pendapatan Harian — "+f.start+" s.d. "+f.end+" Sep 2026";
+    lineChart($("revChart"),[{data:days.map(function(o){return o.value;}),color:"#542333",fill:true}],days.map(function(o){return ""+o.day;}),{fmtY:function(v){return fmtShort(v);},fmtTip:function(v){return fmtRp(v);}});
+  }else{
+    var wk=[],wl=[];
+    for(var wi=0;wi<days.length;wi+=7){
+      var ws=0; for(var wj=wi;wj<Math.min(wi+7,days.length);wj++)ws+=days[wj].value;
+      wk.push(ws); wl.push("Minggu "+(wk.length+1)+" ("+(f.start+wi)+"–"+(f.start+Math.min(wi+6,days.length-1))+")");
+    }
+    $("revChartTitle").textContent=def?"Pendapatan Mingguan — September 2026":"Pendapatan Mingguan — "+f.start+" s.d. "+f.end+" Sep 2026";
+    barChart($("revChart"),wl,wk,{color:"#542333",showVal:false,fmtY:function(v){return fmtShort(v);},fmtTip:function(v){return fmtRp(v);}});
+  }
+  /* category donut */
+  /* category donut — dihitung ulang dari order hasil saringan tanggal & cabang */
+  var dRows=scopeOrders(false,true);
+  var catTotals={}; CAT_NAMES.forEach(function(nm){catTotals[nm]=0;});
+  dRows.forEach(function(o){for(var ci2=0;ci2<6;ci2++)catTotals[CAT_NAMES[ci2]]+=o[6][ci2];});
+  var catTotal=CAT_NAMES.reduce(function(a,nm){return a+catTotals[nm];},0);
+  donut($("catDonut"),CAT_SALES.map(function(c){return {name:c[0],value:catTotals[c[0]],color:CAT_COLORS[c[0]]};}),{
+    centerTop:def?"Rp 66,4 jt":fmtShort(catTotal),centerSub:def?"total Sep 2026":"total sesuai filter",fmtVal:function(v){return fmtRp(v);},
+    onClick:function(name){state.catFilter= state.catFilter===name?null:name; renderSales();}
+  });
+  $("catDonutLegend").innerHTML=legendHtml(CAT_SALES.map(function(c){return {name:c[0],color:CAT_COLORS[c[0]],extra:fmtShort(catTotals[c[0]])+" ("+(catTotal?Math.round(catTotals[c[0]]/catTotal*100):0)+"%)"};}));
+  $("catFilterNote").innerHTML= state.catFilter
+    ? '<span class="tag red">Filter: '+esc(state.catFilter)+'</span> <button class="btn ghost small" id="clearCatFilter" style="margin-left:6px">Hapus filter</button>'
+    : '<span style="font-size:12.5px;color:var(--muted)">Belum ada filter kategori — klik segmen donut.</span>';
+  var ccf=$("clearCatFilter");
+  if(ccf)ccf.addEventListener("click",function(){state.catFilter=null;renderSales();});
+  /* top selling */
+  var rows=TOP_SELLING.filter(function(r){
+    if(state.catFilter&&r[1]!==state.catFilter)return false;
+    if(state.search&&(r[0]+" "+r[1]).toLowerCase().indexOf(state.search)<0)return false;
+    return true;
+  });
+  $("topTbody").innerHTML=rows.map(function(r){
+    return "<tr><td><b>"+esc(r[0])+"</b></td><td>"+r[1]+'</td><td class="num">'+r[2]+' porsi</td><td class="num"><b>'+fmtRp(r[3])+"</b></td></tr>";
+  }).join("");
+  $("topEmpty").style.display=rows.length===0?"block":"none";
+  /* orders trend */
+  var weekOrders=weeklyAgg(DAILY_TOTAL).map(function(v){return Math.round(v/75838);});
+  var dine=weekOrders.map(function(o){return Math.round(o*596/880);});
+  var take=weekOrders.map(function(o,i){return o-dine[i];});
+  groupedBar($("trendChart"),["Minggu 1","Minggu 2","Minggu 3","Minggu 4"],[
+    {name:"Dine-in",data:dine,color:"#542333"},
+    {name:"Takeaway",data:take,color:"#A96D78"}
+  ],{});
+  /* best performing branches — dihitung ulang dari order hasil saringan (filter cabang diabaikan agar kedua cabang bisa dibandingkan) */
+  var bRows=scopeOrders(true,false);
+  var ba=[0,1].map(function(b){return aggOrders(bRows.filter(function(o){return o[1]===b;}));});
+  $("sbRevB001").textContent=fmtRp(ba[0].revenue);
+  $("sbOrdB001").textContent=fmtNum(ba[0].orders)+" order • "+fmtRp(ba[0].aov);
+  $("sbRevB002").textContent=fmtRp(ba[1].revenue);
+  $("sbOrdB002").textContent=fmtNum(ba[1].orders)+" order • "+fmtRp(ba[1].aov);
+  var totB=ba[0].revenue+ba[1].revenue;
+  var shareB1=totB?ba[0].revenue/totB*100:0;
+  $("sbBar").style.width=shareB1+"%";
+  var leadI=ba[0].revenue>=ba[1].revenue?0:1;
+  var leadShare=leadI===0?shareB1:100-shareB1;
+  var aovDiff=Math.abs(Math.round(ba[0].aov)-Math.round(ba[1].aov));
+  var aovCmp=Math.round(ba[leadI].aov)>=Math.round(ba[1-leadI].aov)?"juga lebih tinggi ":"lebih rendah ";
+  $("sbNote").textContent=(leadI===0?"B001":"B002")+" menyumbang "+leadShare.toFixed(1).replace(".",",")+"% pendapatan — "+(leadI===0?"cabang utama tetap yang terkuat":"cabang ini memimpin pada filter aktif")+", AOV-nya "+aovCmp+fmtRp(aovDiff)+".";
+  /* rating bars */
+  var maxR=116;
+  $("ratingBars").innerHTML=RATINGS.map(function(r){
+    return '<div class="rate-row"><span style="width:34px;font-weight:700">'+r[0]+' ★</span><div class="rbar"><i style="width:'+(r[1]/maxR*100)+'%"></i></div><span style="width:44px;text-align:right">'+r[1]+'</span></div>';
+  }).join("");
+}
+document.querySelectorAll("#revModeSeg button").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll("#revModeSeg button").forEach(function(x){x.classList.remove("active");});
+    b.classList.add("active"); state.revMode=b.getAttribute("data-rmode"); renderSales();
+  });
+});
+
+/* ================= FOOD COST PAGE ================= */
+function renderFoodCost(){
+  /* menu items table */
+  var items=MENU.map(function(m){return {name:m[0],cat:m[1],price:m[2],cost:m[3],margin:(m[2]-m[3])/m[2]*100};});
+  var sorted=items.slice().sort(function(a,b){return b.margin-a.margin;});
+  var show=items;
+  if(state.fcFilter==="top")show=sorted.slice(0,8);
+  if(state.fcFilter==="low")show=sorted.slice(-8).reverse();
+  if(state.search)show=show.filter(function(m){return (m.name+" "+m.cat).toLowerCase().indexOf(state.search)>=0;});
+  $("fcTbody").innerHTML=show.map(function(m){
+    return "<tr><td><b>"+esc(m.name)+"</b></td><td>"+m.cat+'</td><td class="num">'+fmtRp(m.price)+'</td><td class="num">'+fmtRp(m.cost)+'</td><td class="num">'+fmtRp(m.price-m.cost)+"</td>"
+      +'<td><div style="display:flex;align-items:center;gap:8px"><div class="rbar" style="flex:1;height:9px;background:#F0E7D3;border-radius:99px;overflow:hidden"><i style="display:block;height:100%;width:'+m.margin+'%;background:'+(m.margin<54?"#542333":"#A96D78")+'"></i></div><b>'+m.margin.toFixed(1).replace(".",",")+'%</b></div></td></tr>';
+  }).join("")||'<tr><td colspan="6"><div class="empty-note">Tidak ada menu yang cocok dengan pencarian.</div></td></tr>';
+  /* ingredients summary */
+  var names=[]; INV.forEach(function(it){if(names.indexOf(it[0])<0)names.push(it[0]);});
+  $("fcIngTbody").innerHTML=names.map(function(n){
+    var b1=null,b2=null; INV.forEach(function(it){if(it[0]===n){if(it[1]==="B001")b1=it;else b2=it;}});
+    var st=(invStatus(b1).label==="Kritis"||invStatus(b2).label==="Kritis")?{label:"Kritis",cls:"red"}:{label:"Aman",cls:"green"};
+    return "<tr><td><b>"+esc(n)+"</b></td><td>"+b1[2]+'</td><td class="num">'+fmtDec(b1[3])+" "+b1[5]+'</td><td class="num">'+fmtDec(b2[3])+" "+b2[5]+'</td><td class="num">'+fmtDec(b1[4])+" "+b1[5]+'</td><td><span class="tag '+st.cls+'">'+st.label+"</span></td></tr>";
+  }).join("");
+  /* overview charts */
+  var labels=DAILY_TOTAL.map(function(_,i){return ""+(i+1);});
+  lineChart($("fcLineChart"),[
+    {data:DAILY_TOTAL,color:"#542333"},
+    {data:DAILY_TOTAL.map(function(v){return Math.round(v*0.4324);}),color:"#A96D78"}
+  ],labels,{fmtY:function(v){return fmtShort(v);},fmtTip:function(v){return fmtRp(v);}});
+  donut($("fcDonut"),CAT_COST.map(function(c){return {name:c[0],value:c[1],color:CAT_COLORS[c[0]]};}),{centerTop:"Rp 28,7 jt",centerSub:"total biaya bahan",fmtVal:function(v){return fmtRp(v);}});
+  $("fcDonutLegend").innerHTML=legendHtml(CAT_COST.map(function(c){return {name:c[0],color:CAT_COLORS[c[0]],extra:fmtShort(c[1])};}));
+  /* cost analysis bars */
+  $("fcCatBars").innerHTML=CAT_SALES.map(function(c,i){
+    var cost=CAT_COST[i][1], ratio=cost/c[1]*100;
+    return '<div class="rate-row"><span style="width:130px;font-weight:600">'+c[0]+'</span><div class="rbar"><i style="width:'+ratio+'%;background:#542333"></i></div><span style="width:52px;text-align:right"><b>'+ratio.toFixed(1).replace(".",",")+'%</b></span></div>';
+  }).join("");
+}
+document.querySelectorAll("#fcTabs .pill").forEach(function(p){
+  p.addEventListener("click",function(){
+    document.querySelectorAll("#fcTabs .pill").forEach(function(x){x.classList.remove("active");});
+    p.classList.add("active"); state.fcTab=p.getAttribute("data-fctab");
+    ["overview","menu","ingredients","analysis"].forEach(function(t){
+      $("fc-"+t).style.display= state.fcTab===t?"block":"none";
+    });
+  });
+});
+document.querySelectorAll("#fcMenuPills .pill").forEach(function(p){
+  p.addEventListener("click",function(){
+    document.querySelectorAll("#fcMenuPills .pill").forEach(function(x){x.classList.remove("active");});
+    p.classList.add("active"); state.fcFilter=p.getAttribute("data-fcfilter"); renderFoodCost();
+  });
+});
+
+/* ================= SEARCH ================= */
+function applySearch(){
+  state.search=$("globalSearch").value.trim().toLowerCase();
+  if(state.page==="orders"){state.orderPage=1;renderOrders();}
+  if(state.page==="inventory")renderInventory();
+  if(state.page==="sales")renderSales();
+  if(state.page==="foodcost")renderFoodCost();
+}
+$("globalSearch").addEventListener("input",applySearch);
+
+/* ================= NEW ORDER MODAL ================= */
+function fillOrderForm(){
+  var tbl='<option value="-">Takeaway</option>';
+  for(var i=1;i<=12;i++){var t=tableName(i-1);tbl+='<option value="'+t+'">Meja '+t+'</option>';}
+  $("noTable").innerHTML=tbl;
+  $("noMenu").innerHTML=MENU.map(function(m){return '<option value="'+esc(m[0])+'">'+esc(m[0])+" — "+fmtRp(m[2])+"</option>";}).join("");
+  updateOrderTotal();
+}
+function updateOrderTotal(){
+  var price=MENU_PRICE[$("noMenu").value]||0;
+  var qty=Math.max(1,parseInt($("noQty").value,10)||1);
+  $("noTotal").textContent=fmtRp(price*qty);
+}
+["noMenu","noQty"].forEach(function(id){$(id).addEventListener("change",updateOrderTotal);$(id).addEventListener("input",updateOrderTotal);});
+function openModal(){fillOrderForm();$("orderModalBack").classList.add("open");}
+function closeModal(){$("orderModalBack").classList.remove("open");}
+$("qaNewOrder").addEventListener("click",openModal);
+$("modalClose").addEventListener("click",closeModal);
+$("modalCancel").addEventListener("click",closeModal);
+$("orderModalBack").addEventListener("click",function(e){if(e.target===this)closeModal();});
+$("modalSave").addEventListener("click",function(){
+  var branch=$("noBranch").value, table=$("noTable").value, menu=$("noMenu").value;
+  var qty=Math.max(1,parseInt($("noQty").value,10)||1), pay=$("noPay").value;
+  var total=(MENU_PRICE[menu]||0)*qty;
+  var id="ORD00"+state.nextOrderNum; state.nextOrderNum++;
+  var now=new Date();
+  var hh=("0"+now.getHours()).slice(-2), mm=("0"+now.getMinutes()).slice(-2);
+  ORDERS.unshift({id:id,time:hh+":"+mm,branch:branch,table:table,type:table==="-"?"Takeaway":"Dine-in",pay:pay,prep:10,total:total,items:[[menu,qty]]});
+  state.extraRevenue+=total; state.extraOrders+=1; state.extraPrep+=10; state.extraProfit+=(total-(MENU_COST[menu]||0)*qty);
+  closeModal();
+  renderDashboard(); renderRecent(); renderOrders(); renderKitchen();
+  addActivity("cart","var(--redbg)","#542333","Order baru <b>"+id+"</b> — "+esc(menu)+" ×"+qty+", "+branch+(table!=="-"?" "+table:" Takeaway")+", "+fmtRp(total)+".","");
+  activities[0].time="Baru saja • sesi ini";
+  goTo("orders"); selectOrder(id);
+  toast("Order "+id+" tersimpan — "+fmtRp(total)+". KPI & Aktivitas Terbaru diperbarui.");
+});
+
+/* ================= INIT ================= */
+fillDaySelects();
+renderDashboard();
+renderRecent();
+renderActivities();
+renderOrders();
+renderOrdersFloor();
+renderTablesPage();
+renderKitchen();
+renderInventory();
+renderSales();
+renderFoodCost();
+</script>
+</body>
+</html>

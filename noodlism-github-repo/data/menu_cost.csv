@@ -1,0 +1,26 @@
+﻿menu_id,menu_name,category,selling_price,food_cost,profit_per_item,gross_margin_pct
+M001,Chicken Shoyu Ramen,Japanese Noodles,38000,17000,21000,55.3
+M002,Spicy Miso Ramen,Japanese Noodles,42000,19000,23000,54.8
+M003,Mie Goreng Jawa,Indonesian Noodles,28000,12000,16000,57.1
+M004,Mie Godok Jawa,Indonesian Noodles,28000,12500,15500,55.4
+M005,Indomie Carbonara,Indomie Series,25000,11000,14000,56.0
+M006,Indomie Chili Oil,Indomie Series,23000,9500,13500,58.7
+M007,Indomie Tek-Tek,Indomie Series,25000,10500,14500,58.0
+M008,Indomie Geprek,Indomie Series,28000,13500,14500,51.8
+M009,Indomie Kuah Susu,Indomie Series,25000,11500,13500,54.0
+M010,Korean Spicy Ramyeon,Korean Noodles,35000,15500,19500,55.7
+M011,Jajangmyeon,Korean Noodles,38000,17000,21000,55.3
+M012,Buldak Creamy Noodles,Korean Noodles,35000,16000,19000,54.3
+M013,Cheese Tteok-Ramyeon,Korean Noodles,40000,18500,21500,53.8
+M014,Korean Soy Garlic Noodles,Korean Noodles,35000,15500,19500,55.7
+M015,Beef Bulgogi Noodles,Korean Noodles,42000,20500,21500,51.2
+M016,Chicken Karaage,Side Dish,25000,11500,13500,54.0
+M017,Gyoza,Side Dish,22000,9500,12500,56.8
+M018,Korean Fried Chicken,Side Dish,28000,13000,15000,53.6
+M019,Crispy Enoki,Side Dish,18000,7000,11000,61.1
+M020,French Fries,Side Dish,18000,7500,10500,58.3
+M021,Lychee Tea,Beverages,18000,5000,13000,72.2
+M022,Matcha Latte,Beverages,25000,9000,16000,64.0
+M023,Lemon Tea,Beverages,15000,4000,11000,73.3
+M024,Iced Chocolate,Beverages,22000,8000,14000,63.6
+M025,Brown Sugar Milk,Beverages,23000,8500,14500,63.0

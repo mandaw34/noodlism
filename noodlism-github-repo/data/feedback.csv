@@ -1,0 +1,300 @@
+﻿feedback_id,order_id,rating,review_text,feedback_date
+FB00001,ORD00007,5,"Pelayanan cepat, bakal balik lagi.",2026-09-01
+FB00002,ORD00008,2,Perlu peningkatan pelayanan.,2026-09-01
+FB00003,ORD00010,4,"Enak, mungkin bisa sedikit lebih cepat.",2026-09-01
+FB00004,ORD00013,3,Waktu tunggu agak lama.,2026-09-01
+FB00005,ORD00016,4,"Enak, mungkin bisa sedikit lebih cepat.",2026-09-01
+FB00006,ORD00020,3,"Rasa cukup enak, tapi biasa saja.",2026-09-01
+FB00007,ORD00023,4,"Enak, mungkin bisa sedikit lebih cepat.",2026-09-01
+FB00008,ORD00026,5,Tempat nyaman untuk makan bareng.,2026-09-01
+FB00009,ORD00032,3,Porsi bisa ditingkatkan sedikit.,2026-09-02
+FB00010,ORD00035,3,Waktu tunggu agak lama.,2026-09-02
+FB00011,ORD00036,5,Tempat nyaman untuk makan bareng.,2026-09-02
+FB00012,ORD00037,3,Porsi bisa ditingkatkan sedikit.,2026-09-02
+FB00013,ORD00038,5,"Rasanya konsisten, suka banget.",2026-09-02
+FB00014,ORD00039,4,"Overall puas, pilihan menu menarik.",2026-09-02
+FB00015,ORD00052,4,Rasanya oke dan tempatnya nyaman.,2026-09-02
+FB00016,ORD00057,5,"Pelayanan cepat, bakal balik lagi.",2026-09-02
+FB00017,ORD00077,4,"Overall puas, pilihan menu menarik.",2026-09-03
+FB00018,ORD00081,2,Rasa kurang sesuai ekspektasi.,2026-09-03
+FB00019,ORD00083,1,Pesanan tidak sesuai.,2026-09-03
+FB00020,ORD00084,2,Perlu peningkatan pelayanan.,2026-09-03
+FB00021,ORD00089,4,Rasanya oke dan tempatnya nyaman.,2026-09-04
+FB00022,ORD00094,5,Tempat nyaman untuk makan bareng.,2026-09-04
+FB00023,ORD00098,2,Rasa kurang sesuai ekspektasi.,2026-09-04
+FB00024,ORD00100,3,Porsi bisa ditingkatkan sedikit.,2026-09-04
+FB00025,ORD00109,5,Tempat nyaman untuk makan bareng.,2026-09-04
+FB00026,ORD00111,2,Pesanan cukup lama datangnya.,2026-09-04
+FB00027,ORD00116,4,"Enak, mungkin bisa sedikit lebih cepat.",2026-09-04
+FB00028,ORD00117,2,Pesanan cukup lama datangnya.,2026-09-05
+FB00029,ORD00120,4,"Enak, mungkin bisa sedikit lebih cepat.",2026-09-05
+FB00030,ORD00121,3,Waktu tunggu agak lama.,2026-09-05
+FB00031,ORD00126,2,Rasa kurang sesuai ekspektasi.,2026-09-05
+FB00032,ORD00129,5,Mienya enak dan porsinya pas!,2026-09-05
+FB00033,ORD00135,4,Rasanya oke dan tempatnya nyaman.,2026-09-05
+FB00034,ORD00137,4,"Overall puas, pilihan menu menarik.",2026-09-05
+FB00035,ORD00142,3,Porsi bisa ditingkatkan sedikit.,2026-09-05
+FB00036,ORD00143,5,Mienya enak dan porsinya pas!,2026-09-05
+FB00037,ORD00144,3,Porsi bisa ditingkatkan sedikit.,2026-09-05
+FB00038,ORD00146,4,Rasanya oke dan tempatnya nyaman.,2026-09-05
+FB00039,ORD00147,4,"Overall puas, pilihan menu menarik.",2026-09-05
+FB00040,ORD00151,5,Tempat nyaman untuk makan bareng.,2026-09-06
+FB00041,ORD00152,4,"Overall puas, pilihan menu menarik.",2026-09-06
+FB00042,ORD00154,5,"Pelayanan cepat, bakal balik lagi.",2026-09-06
+FB00043,ORD00158,4,"Enak, mungkin bisa sedikit lebih cepat.",2026-09-06
+FB00044,ORD00164,5,Mienya enak dan porsinya pas!,2026-09-06
+FB00045,ORD00167,4,"Enak, mungkin bisa sedikit lebih cepat.",2026-09-06
+FB00046,ORD00171,4,"Overall puas, pilihan menu menarik.",2026-09-06
+FB00047,ORD00174,3,Porsi bisa ditingkatkan sedikit.,2026-09-06
+FB00048,ORD00175,3,Waktu tunggu agak lama.,2026-09-06
+FB00049,ORD00183,3,"Rasa cukup enak, tapi biasa saja.",2026-09-06
+FB00050,ORD00184,5,Tempat nyaman untuk makan bareng.,2026-09-06
+FB00051,ORD00185,4,"Enak, mungkin bisa sedikit lebih cepat.",2026-09-07
+FB00052,ORD00191,5,"Pelayanan cepat, bakal balik lagi.",2026-09-07
+FB00053,ORD00192,4,"Enak, mungkin bisa sedikit lebih cepat.",2026-09-07
+FB00054,ORD00193,5,Tempat nyaman untuk makan bareng.,2026-09-07
+FB00055,ORD00194,4,"Enak, mungkin bisa sedikit lebih cepat.",2026-09-07
+FB00056,ORD00196,4,Rasanya oke dan tempatnya nyaman.,2026-09-07
+FB00057,ORD00197,5,Tempat nyaman untuk makan bareng.,2026-09-07
+FB00058,ORD00198,3,Waktu tunggu agak lama.,2026-09-07
+FB00059,ORD00199,5,"Rasanya konsisten, suka banget.",2026-09-07
+FB00060,ORD00204,4,"Enak, mungkin bisa sedikit lebih cepat.",2026-09-07
+FB00061,ORD00205,5,"Rasanya konsisten, suka banget.",2026-09-07
+FB00062,ORD00208,4,"Enak, mungkin bisa sedikit lebih cepat.",2026-09-07
+FB00063,ORD00209,5,"Pelayanan cepat, bakal balik lagi.",2026-09-07
+FB00064,ORD00216,4,"Overall puas, pilihan menu menarik.",2026-09-08
+FB00065,ORD00217,5,Tempat nyaman untuk makan bareng.,2026-09-08
+FB00066,ORD00228,5,Tempat nyaman untuk makan bareng.,2026-09-08
+FB00067,ORD00229,4,Rasanya oke dan tempatnya nyaman.,2026-09-08
+FB00068,ORD00234,2,Pesanan cukup lama datangnya.,2026-09-08
+FB00069,ORD00238,4,"Overall puas, pilihan menu menarik.",2026-09-08
+FB00070,ORD00242,2,Perlu peningkatan pelayanan.,2026-09-08
+FB00071,ORD00244,5,"Pelayanan cepat, bakal balik lagi.",2026-09-09
+FB00072,ORD00245,4,"Overall puas, pilihan menu menarik.",2026-09-09
+FB00073,ORD00251,5,"Rasanya konsisten, suka banget.",2026-09-09
+FB00074,ORD00252,2,Pesanan cukup lama datangnya.,2026-09-09
+FB00075,ORD00259,5,Tempat nyaman untuk makan bareng.,2026-09-09
+FB00076,ORD00262,5,"Pelayanan cepat, bakal balik lagi.",2026-09-09
+FB00077,ORD00263,4,"Overall puas, pilihan menu menarik.",2026-09-09
+FB00078,ORD00264,5,Mienya enak dan porsinya pas!,2026-09-09
+FB00079,ORD00267,3,Waktu tunggu agak lama.,2026-09-09
+FB00080,ORD00270,5,Mienya enak dan porsinya pas!,2026-09-09
+FB00081,ORD00274,1,Makanan datang terlalu lama.,2026-09-10
+FB00082,ORD00279,2,Pesanan cukup lama datangnya.,2026-09-10
+FB00083,ORD00281,4,"Enak, mungkin bisa sedikit lebih cepat.",2026-09-10
+FB00084,ORD00284,4,"Overall puas, pilihan menu menarik.",2026-09-10
+FB00085,ORD00291,4,"Enak, mungkin bisa sedikit lebih cepat.",2026-09-10
+FB00086,ORD00292,4,Rasanya oke dan tempatnya nyaman.,2026-09-10
+FB00087,ORD00297,3,Porsi bisa ditingkatkan sedikit.,2026-09-10
+FB00088,ORD00301,4,Rasanya oke dan tempatnya nyaman.,2026-09-11
+FB00089,ORD00304,3,Porsi bisa ditingkatkan sedikit.,2026-09-11
+FB00090,ORD00308,5,Mienya enak dan porsinya pas!,2026-09-11
+FB00091,ORD00310,4,"Overall puas, pilihan menu menarik.",2026-09-11
+FB00092,ORD00312,5,"Pelayanan cepat, bakal balik lagi.",2026-09-11
+FB00093,ORD00313,5,Tempat nyaman untuk makan bareng.,2026-09-11
+FB00094,ORD00315,2,Pesanan cukup lama datangnya.,2026-09-11
+FB00095,ORD00317,4,"Overall puas, pilihan menu menarik.",2026-09-11
+FB00096,ORD00321,4,"Enak, mungkin bisa sedikit lebih cepat.",2026-09-11
+FB00097,ORD00322,4,"Overall puas, pilihan menu menarik.",2026-09-11
+FB00098,ORD00323,5,Mienya enak dan porsinya pas!,2026-09-11
+FB00099,ORD00327,4,"Overall puas, pilihan menu menarik.",2026-09-11
+FB00100,ORD00328,2,Rasa kurang sesuai ekspektasi.,2026-09-11
+FB00101,ORD00331,4,"Overall puas, pilihan menu menarik.",2026-09-12
+FB00102,ORD00333,1,Makanan datang terlalu lama.,2026-09-12
+FB00103,ORD00338,4,"Enak, mungkin bisa sedikit lebih cepat.",2026-09-12
+FB00104,ORD00339,4,"Overall puas, pilihan menu menarik.",2026-09-12
+FB00105,ORD00340,5,Mienya enak dan porsinya pas!,2026-09-12
+FB00106,ORD00341,2,Perlu peningkatan pelayanan.,2026-09-12
+FB00107,ORD00342,3,Porsi bisa ditingkatkan sedikit.,2026-09-12
+FB00108,ORD00347,4,"Enak, mungkin bisa sedikit lebih cepat.",2026-09-12
+FB00109,ORD00355,5,"Rasanya konsisten, suka banget.",2026-09-12
+FB00110,ORD00358,4,"Enak, mungkin bisa sedikit lebih cepat.",2026-09-12
+FB00111,ORD00364,4,Rasanya oke dan tempatnya nyaman.,2026-09-13
+FB00112,ORD00368,4,Rasanya oke dan tempatnya nyaman.,2026-09-13
+FB00113,ORD00376,3,Porsi bisa ditingkatkan sedikit.,2026-09-13
+FB00114,ORD00378,3,"Rasa cukup enak, tapi biasa saja.",2026-09-13
+FB00115,ORD00380,5,Tempat nyaman untuk makan bareng.,2026-09-13
+FB00116,ORD00384,5,Tempat nyaman untuk makan bareng.,2026-09-13
+FB00117,ORD00385,4,"Overall puas, pilihan menu menarik.",2026-09-13
+FB00118,ORD00388,2,Rasa kurang sesuai ekspektasi.,2026-09-13
+FB00119,ORD00392,4,"Enak, mungkin bisa sedikit lebih cepat.",2026-09-13
+FB00120,ORD00395,5,"Pelayanan cepat, bakal balik lagi.",2026-09-13
+FB00121,ORD00396,5,"Rasanya konsisten, suka banget.",2026-09-13
+FB00122,ORD00397,3,"Rasa cukup enak, tapi biasa saja.",2026-09-13
+FB00123,ORD00405,5,Mienya enak dan porsinya pas!,2026-09-14
+FB00124,ORD00406,5,Tempat nyaman untuk makan bareng.,2026-09-14
+FB00125,ORD00410,4,Rasanya oke dan tempatnya nyaman.,2026-09-14
+FB00126,ORD00412,4,Rasanya oke dan tempatnya nyaman.,2026-09-14
+FB00127,ORD00423,5,Tempat nyaman untuk makan bareng.,2026-09-14
+FB00128,ORD00434,4,Rasanya oke dan tempatnya nyaman.,2026-09-15
+FB00129,ORD00436,5,Tempat nyaman untuk makan bareng.,2026-09-15
+FB00130,ORD00437,5,Tempat nyaman untuk makan bareng.,2026-09-15
+FB00131,ORD00438,4,Rasanya oke dan tempatnya nyaman.,2026-09-15
+FB00132,ORD00439,5,Mienya enak dan porsinya pas!,2026-09-15
+FB00133,ORD00440,3,"Rasa cukup enak, tapi biasa saja.",2026-09-15
+FB00134,ORD00444,5,"Pelayanan cepat, bakal balik lagi.",2026-09-15
+FB00135,ORD00445,5,"Pelayanan cepat, bakal balik lagi.",2026-09-15
+FB00136,ORD00448,4,"Enak, mungkin bisa sedikit lebih cepat.",2026-09-15
+FB00137,ORD00451,4,"Enak, mungkin bisa sedikit lebih cepat.",2026-09-15
+FB00138,ORD00453,4,Rasanya oke dan tempatnya nyaman.,2026-09-15
+FB00139,ORD00455,4,"Enak, mungkin bisa sedikit lebih cepat.",2026-09-15
+FB00140,ORD00456,3,"Rasa cukup enak, tapi biasa saja.",2026-09-16
+FB00141,ORD00457,4,"Overall puas, pilihan menu menarik.",2026-09-16
+FB00142,ORD00460,4,"Overall puas, pilihan menu menarik.",2026-09-16
+FB00143,ORD00464,5,"Pelayanan cepat, bakal balik lagi.",2026-09-16
+FB00144,ORD00466,4,"Overall puas, pilihan menu menarik.",2026-09-16
+FB00145,ORD00471,4,"Overall puas, pilihan menu menarik.",2026-09-16
+FB00146,ORD00474,4,"Overall puas, pilihan menu menarik.",2026-09-16
+FB00147,ORD00478,4,"Enak, mungkin bisa sedikit lebih cepat.",2026-09-16
+FB00148,ORD00481,4,Rasanya oke dan tempatnya nyaman.,2026-09-16
+FB00149,ORD00482,4,"Overall puas, pilihan menu menarik.",2026-09-16
+FB00150,ORD00485,4,"Overall puas, pilihan menu menarik.",2026-09-17
+FB00151,ORD00486,3,Porsi bisa ditingkatkan sedikit.,2026-09-17
+FB00152,ORD00487,4,Rasanya oke dan tempatnya nyaman.,2026-09-17
+FB00153,ORD00488,1,Pengalaman kurang memuaskan.,2026-09-17
+FB00154,ORD00490,4,Rasanya oke dan tempatnya nyaman.,2026-09-17
+FB00155,ORD00491,5,"Pelayanan cepat, bakal balik lagi.",2026-09-17
+FB00156,ORD00492,4,"Overall puas, pilihan menu menarik.",2026-09-17
+FB00157,ORD00495,5,"Pelayanan cepat, bakal balik lagi.",2026-09-17
+FB00158,ORD00513,3,"Rasa cukup enak, tapi biasa saja.",2026-09-18
+FB00159,ORD00516,3,Porsi bisa ditingkatkan sedikit.,2026-09-18
+FB00160,ORD00521,4,Rasanya oke dan tempatnya nyaman.,2026-09-18
+FB00161,ORD00525,5,Mienya enak dan porsinya pas!,2026-09-18
+FB00162,ORD00527,5,Tempat nyaman untuk makan bareng.,2026-09-18
+FB00163,ORD00532,4,Rasanya oke dan tempatnya nyaman.,2026-09-18
+FB00164,ORD00533,5,Mienya enak dan porsinya pas!,2026-09-18
+FB00165,ORD00534,5,"Pelayanan cepat, bakal balik lagi.",2026-09-18
+FB00166,ORD00535,4,"Overall puas, pilihan menu menarik.",2026-09-18
+FB00167,ORD00537,5,"Rasanya konsisten, suka banget.",2026-09-18
+FB00168,ORD00538,5,"Pelayanan cepat, bakal balik lagi.",2026-09-18
+FB00169,ORD00543,5,"Rasanya konsisten, suka banget.",2026-09-19
+FB00170,ORD00546,5,Mienya enak dan porsinya pas!,2026-09-19
+FB00171,ORD00548,5,Mienya enak dan porsinya pas!,2026-09-19
+FB00172,ORD00549,5,Tempat nyaman untuk makan bareng.,2026-09-19
+FB00173,ORD00550,3,Waktu tunggu agak lama.,2026-09-19
+FB00174,ORD00551,5,Tempat nyaman untuk makan bareng.,2026-09-19
+FB00175,ORD00558,5,Tempat nyaman untuk makan bareng.,2026-09-19
+FB00176,ORD00562,4,"Enak, mungkin bisa sedikit lebih cepat.",2026-09-19
+FB00177,ORD00563,4,"Overall puas, pilihan menu menarik.",2026-09-19
+FB00178,ORD00567,5,Mienya enak dan porsinya pas!,2026-09-19
+FB00179,ORD00568,4,"Overall puas, pilihan menu menarik.",2026-09-19
+FB00180,ORD00570,3,"Rasa cukup enak, tapi biasa saja.",2026-09-19
+FB00181,ORD00572,5,"Rasanya konsisten, suka banget.",2026-09-19
+FB00182,ORD00574,5,Tempat nyaman untuk makan bareng.,2026-09-19
+FB00183,ORD00575,5,"Rasanya konsisten, suka banget.",2026-09-20
+FB00184,ORD00580,4,"Enak, mungkin bisa sedikit lebih cepat.",2026-09-20
+FB00185,ORD00584,4,Rasanya oke dan tempatnya nyaman.,2026-09-20
+FB00186,ORD00586,5,"Rasanya konsisten, suka banget.",2026-09-20
+FB00187,ORD00590,4,Rasanya oke dan tempatnya nyaman.,2026-09-20
+FB00188,ORD00594,2,Perlu peningkatan pelayanan.,2026-09-20
+FB00189,ORD00597,4,"Enak, mungkin bisa sedikit lebih cepat.",2026-09-20
+FB00190,ORD00600,5,Mienya enak dan porsinya pas!,2026-09-20
+FB00191,ORD00604,5,"Rasanya konsisten, suka banget.",2026-09-20
+FB00192,ORD00608,5,Tempat nyaman untuk makan bareng.,2026-09-20
+FB00193,ORD00611,1,Makanan datang terlalu lama.,2026-09-21
+FB00194,ORD00612,5,Mienya enak dan porsinya pas!,2026-09-21
+FB00195,ORD00615,2,Pesanan cukup lama datangnya.,2026-09-21
+FB00196,ORD00621,3,Waktu tunggu agak lama.,2026-09-21
+FB00197,ORD00627,1,Makanan datang terlalu lama.,2026-09-21
+FB00198,ORD00628,5,Mienya enak dan porsinya pas!,2026-09-21
+FB00199,ORD00631,5,"Pelayanan cepat, bakal balik lagi.",2026-09-21
+FB00200,ORD00636,5,"Rasanya konsisten, suka banget.",2026-09-21
+FB00201,ORD00637,4,"Overall puas, pilihan menu menarik.",2026-09-22
+FB00202,ORD00640,5,Mienya enak dan porsinya pas!,2026-09-22
+FB00203,ORD00645,4,"Enak, mungkin bisa sedikit lebih cepat.",2026-09-22
+FB00204,ORD00650,3,Waktu tunggu agak lama.,2026-09-22
+FB00205,ORD00656,2,Rasa kurang sesuai ekspektasi.,2026-09-22
+FB00206,ORD00658,5,Tempat nyaman untuk makan bareng.,2026-09-22
+FB00207,ORD00659,4,Rasanya oke dan tempatnya nyaman.,2026-09-22
+FB00208,ORD00660,4,"Overall puas, pilihan menu menarik.",2026-09-22
+FB00209,ORD00665,4,Rasanya oke dan tempatnya nyaman.,2026-09-23
+FB00210,ORD00666,5,"Pelayanan cepat, bakal balik lagi.",2026-09-23
+FB00211,ORD00668,2,Pesanan cukup lama datangnya.,2026-09-23
+FB00212,ORD00673,4,"Overall puas, pilihan menu menarik.",2026-09-23
+FB00213,ORD00675,2,Perlu peningkatan pelayanan.,2026-09-23
+FB00214,ORD00676,2,Perlu peningkatan pelayanan.,2026-09-23
+FB00215,ORD00677,4,"Overall puas, pilihan menu menarik.",2026-09-23
+FB00216,ORD00682,5,"Pelayanan cepat, bakal balik lagi.",2026-09-23
+FB00217,ORD00683,4,"Enak, mungkin bisa sedikit lebih cepat.",2026-09-23
+FB00218,ORD00684,5,"Pelayanan cepat, bakal balik lagi.",2026-09-23
+FB00219,ORD00692,4,Rasanya oke dan tempatnya nyaman.,2026-09-23
+FB00220,ORD00698,1,Pesanan tidak sesuai.,2026-09-24
+FB00221,ORD00701,2,Perlu peningkatan pelayanan.,2026-09-24
+FB00222,ORD00702,5,"Pelayanan cepat, bakal balik lagi.",2026-09-24
+FB00223,ORD00704,5,"Pelayanan cepat, bakal balik lagi.",2026-09-24
+FB00224,ORD00706,4,"Enak, mungkin bisa sedikit lebih cepat.",2026-09-24
+FB00225,ORD00710,4,"Overall puas, pilihan menu menarik.",2026-09-24
+FB00226,ORD00713,5,Tempat nyaman untuk makan bareng.,2026-09-24
+FB00227,ORD00715,4,Rasanya oke dan tempatnya nyaman.,2026-09-24
+FB00228,ORD00716,5,"Pelayanan cepat, bakal balik lagi.",2026-09-24
+FB00229,ORD00718,4,Rasanya oke dan tempatnya nyaman.,2026-09-24
+FB00230,ORD00721,5,"Rasanya konsisten, suka banget.",2026-09-25
+FB00231,ORD00727,4,Rasanya oke dan tempatnya nyaman.,2026-09-25
+FB00232,ORD00730,4,"Enak, mungkin bisa sedikit lebih cepat.",2026-09-25
+FB00233,ORD00732,1,Makanan datang terlalu lama.,2026-09-25
+FB00234,ORD00734,3,Waktu tunggu agak lama.,2026-09-25
+FB00235,ORD00735,5,Mienya enak dan porsinya pas!,2026-09-25
+FB00236,ORD00742,5,Tempat nyaman untuk makan bareng.,2026-09-25
+FB00237,ORD00746,4,"Overall puas, pilihan menu menarik.",2026-09-25
+FB00238,ORD00747,4,"Overall puas, pilihan menu menarik.",2026-09-25
+FB00239,ORD00751,4,"Overall puas, pilihan menu menarik.",2026-09-26
+FB00240,ORD00756,5,Mienya enak dan porsinya pas!,2026-09-26
+FB00241,ORD00761,5,Mienya enak dan porsinya pas!,2026-09-26
+FB00242,ORD00762,5,Mienya enak dan porsinya pas!,2026-09-26
+FB00243,ORD00764,4,"Enak, mungkin bisa sedikit lebih cepat.",2026-09-26
+FB00244,ORD00765,4,"Overall puas, pilihan menu menarik.",2026-09-26
+FB00245,ORD00770,4,"Overall puas, pilihan menu menarik.",2026-09-26
+FB00246,ORD00771,4,Rasanya oke dan tempatnya nyaman.,2026-09-26
+FB00247,ORD00773,4,"Overall puas, pilihan menu menarik.",2026-09-26
+FB00248,ORD00774,1,Makanan datang terlalu lama.,2026-09-26
+FB00249,ORD00777,5,Mienya enak dan porsinya pas!,2026-09-26
+FB00250,ORD00780,5,"Rasanya konsisten, suka banget.",2026-09-26
+FB00251,ORD00781,5,Mienya enak dan porsinya pas!,2026-09-26
+FB00252,ORD00782,4,Rasanya oke dan tempatnya nyaman.,2026-09-26
+FB00253,ORD00783,1,Pengalaman kurang memuaskan.,2026-09-27
+FB00254,ORD00785,4,"Overall puas, pilihan menu menarik.",2026-09-27
+FB00255,ORD00790,3,"Rasa cukup enak, tapi biasa saja.",2026-09-27
+FB00256,ORD00791,4,Rasanya oke dan tempatnya nyaman.,2026-09-27
+FB00257,ORD00796,3,"Rasa cukup enak, tapi biasa saja.",2026-09-27
+FB00258,ORD00797,5,Mienya enak dan porsinya pas!,2026-09-27
+FB00259,ORD00798,3,Waktu tunggu agak lama.,2026-09-27
+FB00260,ORD00800,5,Mienya enak dan porsinya pas!,2026-09-27
+FB00261,ORD00803,1,Pengalaman kurang memuaskan.,2026-09-27
+FB00262,ORD00804,5,"Pelayanan cepat, bakal balik lagi.",2026-09-27
+FB00263,ORD00805,4,"Enak, mungkin bisa sedikit lebih cepat.",2026-09-27
+FB00264,ORD00806,5,"Rasanya konsisten, suka banget.",2026-09-27
+FB00265,ORD00811,4,"Enak, mungkin bisa sedikit lebih cepat.",2026-09-27
+FB00266,ORD00813,3,"Rasa cukup enak, tapi biasa saja.",2026-09-27
+FB00267,ORD00814,3,"Rasa cukup enak, tapi biasa saja.",2026-09-27
+FB00268,ORD00816,3,Porsi bisa ditingkatkan sedikit.,2026-09-27
+FB00269,ORD00817,4,Rasanya oke dan tempatnya nyaman.,2026-09-28
+FB00270,ORD00818,3,Porsi bisa ditingkatkan sedikit.,2026-09-28
+FB00271,ORD00822,5,Mienya enak dan porsinya pas!,2026-09-28
+FB00272,ORD00823,3,"Rasa cukup enak, tapi biasa saja.",2026-09-28
+FB00273,ORD00824,5,"Rasanya konsisten, suka banget.",2026-09-28
+FB00274,ORD00826,5,Tempat nyaman untuk makan bareng.,2026-09-28
+FB00275,ORD00838,2,Perlu peningkatan pelayanan.,2026-09-28
+FB00276,ORD00841,4,Rasanya oke dan tempatnya nyaman.,2026-09-28
+FB00277,ORD00842,1,Pengalaman kurang memuaskan.,2026-09-28
+FB00278,ORD00844,5,"Rasanya konsisten, suka banget.",2026-09-28
+FB00279,ORD00846,5,Mienya enak dan porsinya pas!,2026-09-29
+FB00280,ORD00847,5,"Pelayanan cepat, bakal balik lagi.",2026-09-29
+FB00281,ORD00852,5,"Rasanya konsisten, suka banget.",2026-09-29
+FB00282,ORD00855,5,"Pelayanan cepat, bakal balik lagi.",2026-09-29
+FB00283,ORD00856,4,"Enak, mungkin bisa sedikit lebih cepat.",2026-09-29
+FB00284,ORD00858,4,"Enak, mungkin bisa sedikit lebih cepat.",2026-09-29
+FB00285,ORD00861,3,Porsi bisa ditingkatkan sedikit.,2026-09-29
+FB00286,ORD00863,4,Rasanya oke dan tempatnya nyaman.,2026-09-29
+FB00287,ORD00865,4,Rasanya oke dan tempatnya nyaman.,2026-09-29
+FB00288,ORD00866,4,Rasanya oke dan tempatnya nyaman.,2026-09-29
+FB00289,ORD00867,4,Rasanya oke dan tempatnya nyaman.,2026-09-29
+FB00290,ORD00872,3,Waktu tunggu agak lama.,2026-09-29
+FB00291,ORD00875,5,"Rasanya konsisten, suka banget.",2026-09-30
+FB00292,ORD00880,4,Rasanya oke dan tempatnya nyaman.,2026-09-30
+FB00293,ORD00881,4,"Overall puas, pilihan menu menarik.",2026-09-30
+FB00294,ORD00882,5,Tempat nyaman untuk makan bareng.,2026-09-30
+FB00295,ORD00884,4,"Enak, mungkin bisa sedikit lebih cepat.",2026-09-30
+FB00296,ORD00886,5,"Rasanya konsisten, suka banget.",2026-09-30
+FB00297,ORD00890,5,"Rasanya konsisten, suka banget.",2026-09-30
+FB00298,ORD00892,5,"Rasanya konsisten, suka banget.",2026-09-30
+FB00299,ORD00898,3,"Rasa cukup enak, tapi biasa saja.",2026-09-30
